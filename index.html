@@ -1124,13 +1124,13 @@ const GUIDES = {
     gStep(4,'儲存', gC(gR(`${gB('💾 儲存稽核紀錄',{dk:1,hl:1,n:1})}`)),
       `<p>按「💾 儲存稽核紀錄」${gN(1)}。紀錄存在 claude.ai 的共用資料，品管人員和管理者馬上看得到；卡片上會更新「今年自主稽核幾次、最近一次」。</p>`)
   ]},
-  team: { t:'人員設定怎麼用（只有管理者、授權者看得到）', steps:() => [
+  team: { t:'人員設定怎麼用（只有管理者、被授權者看得到）', steps:() => [
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（授權者／品管人員／管衛人員／組長；授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p>`),
-    gStep(3,'各身分能做什麼', gC(gR(`${gB('授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
-      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p><b>授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p>`),
+    gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
+      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
@@ -2538,7 +2538,7 @@ function loadMap(raw){ let o = {}; try{ o = JSON.parse(raw!==undefined ? raw : (
   const A = k => Array.isArray(o[k]) ? o[k] : [];
   return { maps:A('maps'), areas:A('areas'), locs:A('locs'), items:A('items'), zones:A('zones'), flows:A('flows'), marks:A('marks'), frags:A('frags'), pests:A('pests'), fragCfg:o.fragCfg||{}, colors:o.colors||{}, zoneAlpha:o.zoneAlpha, zoneMul:o.zoneMul, pestCustom:A('pestCustom'), pestCodeV:o.pestCodeV }; }
 let MAPD = loadMap();
-function saveMap(){ if(SH.on && !canSet()){ say('廠區地圖、稽核重點只有管理者、授權者能修改。'); shMapRevert(); return false; } try{ localStorage.setItem(KEY_M, JSON.stringify(MAPD)); shMapQueue(); return true; }catch(e){ say('廠區地圖存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
+function saveMap(){ if(SH.on && !canSet()){ say('廠區地圖、稽核重點只有管理者、被授權者能修改。'); shMapRevert(); return false; } try{ localStorage.setItem(KEY_M, JSON.stringify(MAPD)); shMapQueue(); return true; }catch(e){ say('廠區地圖存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
 const mapUid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const MV = { mapId:'', mode:'view', tool:'', zoom:1, sel:null };
 let REP = new Set();
@@ -2696,7 +2696,7 @@ function mapScaleUpd(){ const i = $('#mapInner'); if(i) i.style.setProperty('--m
 window.addEventListener('resize', () => { if(!$('#mapInner')) return; if(mapZoomMode()==='screen') mapFitScreen(true); else mapScaleUpd(); });
 
 function mapGuideHTML(){
-  return guideBox('map', `<div class="notice warn small" style="margin:10px 0 0"><b>注意：</b>${SH.on ? `地圖、平面圖、稽核紀錄和照片是<b>共用資料</b>，存在 claude.ai，分享名單上的人都看得到；${canSet()?'只有管理者、授權者能改地圖、區域和稽核重點，改完約 2 秒會自動更新給大家。':'地圖、區域和稽核重點只有管理者、授權者能改，你可以查看、做稽核。'}平面圖屬公司內部資料，不會送給 AI；` : `地圖和平面圖只存在<b>此裝置此瀏覽器</b>，不會自動同步到其他電腦，請定期「下載備份」。平面圖屬公司內部資料，不會上傳也不會送給 AI；`}截圖給別人前請先確認可以外流。畫區域建議用電腦，手機適合查看。</div>`);
+  return guideBox('map', `<div class="notice warn small" style="margin:10px 0 0"><b>注意：</b>${SH.on ? `地圖、平面圖、稽核紀錄和照片是<b>共用資料</b>，存在 claude.ai，分享名單上的人都看得到；${canSet()?'只有管理者、被授權者能改地圖、區域和稽核重點，改完約 2 秒會自動更新給大家。':'地圖、區域和稽核重點只有管理者、被授權者能改，你可以查看、做稽核。'}平面圖屬公司內部資料，不會送給 AI；` : `地圖和平面圖只存在<b>此裝置此瀏覽器</b>，不會自動同步到其他電腦，請定期「下載備份」。平面圖屬公司內部資料，不會上傳也不會送給 AI；`}截圖給別人前請先確認可以外流。畫區域建議用電腦，手機適合查看。</div>`);
 }
 /* 右邊資料面板 */
 function mapRecTable(rs){
@@ -5604,9 +5604,9 @@ const isLead = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='lead';
 const isHyg = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='hyg';
 const isLim = () => isLead() || isHyg();  /* 組長、管衛：缺失只能填③、只能匯出 */
 const isAuth = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='auth';
-const isMgr = () => SH.on && (SH.owner || isAuth());   /* 管理者（擁有者）＋授權者：可以改地圖、人員設定、匯入 */
+const isMgr = () => SH.on && (SH.owner || isAuth());   /* 管理者（擁有者）＋被授權者：可以改地圖、人員設定、匯入 */
 const canSet = () => !SH.on || SH.owner || isAuth();
-const ROLE_T = { auth:'授權者', qa:'品管人員', hyg:'管衛人員', lead:'組長' };
+const ROLE_T = { auth:'被授權者', qa:'品管人員', hyg:'管衛人員', lead:'組長' };
 function shErr(e){ if(SH.err++ < 3) say('共用資料存不進去' + (e && e.code==='quota_exceeded' ? '：共用空間已滿，請通知管理者。' : e && e.code==='not_granted' ? '：你的分享權限不能寫入，請管理者把你設成「編輯者」。' : '，請檢查網路後再試一次。')); }
 async function shBoot(){
   if(typeof claude==='undefined' || !claude || !claude.use) return '';
@@ -5814,10 +5814,10 @@ async function renderTeam(){
   const localA = loadAudits().filter(a => !SH.audRaw.has(a.id)), localC = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   let use = ''; try{ if(SH.assets){ const u = (await SH.assets.list()).usage; use = `照片空間：已用 ${u.files} 張、${(u.bytes/1048576).toFixed(1)} MB；上限 ${u.maxFiles} 張、${Math.round(u.maxBytes/1048576)} MB`; } }catch(e){}
   $('#app').innerHTML = `<div id="teamPage">
-    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是授權者、品管人員、管衛人員、哪個單位的組長；只有管理者、授權者看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
+    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是被授權者、品管人員、管衛人員、哪個單位的組長；只有管理者、被授權者看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
     ${guideBox('team')}
     <div class="card"><h2 style="margin-top:0">⏳ 等待設定（${rq.length}）</h2>
-      ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option>${SH.owner?'<option value="auth">授權者</option>':''}<option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
+      ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option>${SH.owner?'<option value="auth">被授權者</option>':''}<option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
       ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
@@ -5839,7 +5839,7 @@ async function renderTeam(){
 async function teamRolesSave(m){ try{ await SH.db.doc('cfg/roles').set({m, at:Date.now()}); SH.roles = m; return true; }catch(e){ shErr(e); return false; } }
 async function teamSet(id){
   const r = $('#tr_'+id).value, u = $('#tu_'+id).value;
-  if(!r){ say('請選身分。'); return; } if(r==='lead' && !u){ say('組長請選單位。'); return; } if(r==='auth' && !SH.owner){ say('只有管理者能指定授權者。'); return; }
+  if(!r){ say('請選身分。'); return; } if(r==='lead' && !u){ say('組長請選單位。'); return; } if(r==='auth' && !SH.owner){ say('只有管理者能指定被授權者。'); return; }
   const m = Object.assign({}, SH.roles, {[id]: r==='lead' ? {r, unit:u} : {r}});
   if(!(await teamRolesSave(m))) return;
   SH.db.doc('req/'+id).delete().catch(()=>{}); SH.reqs = SH.reqs.filter(x=>x.id!==id); shBadge();
@@ -5847,7 +5847,7 @@ async function teamSet(id){
 }
 async function teamIgnore(id){ if(!(await ask('忽略這個人？（他打開工具時會再出現在這裡）'))) return; SH.db.doc('req/'+id).delete().catch(()=>{}); SH.reqs = SH.reqs.filter(x=>x.id!==id); shBadge(); renderTeam(); }
 async function teamDel(id){
-  if(!SH.owner && SH.roles[id] && SH.roles[id].r==='auth'){ say('只有管理者能改授權者。'); return; }
+  if(!SH.owner && SH.roles[id] && SH.roles[id].r==='auth'){ say('只有管理者能改被授權者。'); return; }
   if(!(await ask(`把「${SH.names[id]||'這個人'}」放回「等待設定」重新選身分？\n（重新設定好之前，他打開工具只會看到「請等管理者設定身分」）`))) return;
   const m = Object.assign({}, SH.roles); delete m[id];
   if(await teamRolesSave(m)){ try{ await SH.db.doc('req/'+id).set({at:Date.now()}); }catch(e){} if(!SH.reqs.some(x=>x.id===id)) SH.reqs.push({id, at:Date.now()}); shBadge(); flash('已放回等待設定'); renderTeam(); }
@@ -5867,7 +5867,7 @@ async function teamMoveAud(){
 async function teamMoveCases(){
   const list = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   if(!list.length) return;
-  if(!(await ask(`把這台電腦的 ${list.length} 筆缺失案件（含照片、最近刪除）放到共用資料？\n放上去後，管理者、授權者、品管人員、管衛人員看得到全部，組長看得到自己單位的。`))) return;
+  if(!(await ask(`把這台電腦的 ${list.length} 筆缺失案件（含照片、最近刪除）放到共用資料？\n放上去後，管理者、被授權者、品管人員、管衛人員看得到全部，組長看得到自己單位的。`))) return;
   flash('搬移中，請不要關閉頁面…');
   try{
     for(const r0 of list){ const r = Object.assign(blankRecord(), migrate(r0));
