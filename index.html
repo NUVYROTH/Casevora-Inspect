@@ -674,7 +674,7 @@ main:has(.split){max-width:1320px}
 #ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
 .ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ntk{font-size:12px;border-radius:10px;padding:1px 8px;color:#fff;background:#c0392b;white-space:nowrap}.ntk.rep{background:#2e7d4f}
-.ttbl .tml{width:100%;min-width:170px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--brand);border:1px solid var(--brand);color:#fff;cursor:pointer}
+.ttbl .tml{width:100%;min-width:170px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--card);border:1px solid var(--field);color:var(--ink);cursor:pointer}.mlbox a.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.mlvia{justify-content:flex-end}
 #side .nb{margin-left:auto;background:#c0392b;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;min-width:8px}#side .nb:empty{display:none}
 body.sh-wait #side button[data-v]{display:none}
 .ldlock{opacity:.85}.ldlock .pzone,.ldlock .phrases,.ldlock .x,.ldlock .combo-btn{display:none}.ldlock h2::after{content:'（只能看）';font-size:13px;font-weight:400;color:#8a7d6a;margin-left:6px}
@@ -1169,8 +1169,8 @@ const GUIDES = {
       `<p>「匯出報表」${gN(1)}：選年月、狀態，公司表單或完整資料。</p><p>「改善前後報告」${gN(2)}會下載一個網頁檔，用瀏覽器打開後列印或存成 PDF；「改善通知單 Excel」${gN(3)}照公司通知單格式含照片。有勾選案件時只做勾選的；沒勾選時，依<b>目前的分頁和篩選</b>（例：只選「打漿組」，就是打漿組的報告，可以直接交給該單位）。</p>`),
     gStep(8,'備份（每兩週到一個月）', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}${gB('從備份還原',{n:2})}`)) + `<div class="gx-warn">⚠ 清除瀏覽資料、無痕視窗 → 資料會不見</div>`,
       `<p>按「下載備份」${gN(1)}會存成<b>一個檔案</b>（Casevoras_完整備份_日期.json），建議存到雲端硬碟。裡面有全部資料：</p><p>✔ 案件與照片（含「最近刪除」）<br>✔ 常用選項<br>✔ 廠區地圖所有圖層（缺失區域、清潔分區、易碎品、動線、病媒防治、平面圖與參考照片）<br>✔ 稽核紀錄、易碎品檢查紀錄<br>✔ 畫面設定（風險顏色、磁鐵、地圖高度…）</p><p>換電腦時用「從備份還原」${gN(2)}，<b>會取代目前的資料</b>（常用選項是合併）。網址版和 claude.ai 版的資料分開存，要各自下載備份。</p>`),
-    ...(SH.on ? [gStep(9,'🔔 通知與 📧 Email', gC(`<div class="ntr" style="border:0"><span class="ntk">新缺失</span><b>QA-…-001</b><span class="ntd">包裝區（假）・地面積水</span></div>`)+gC(gR(`${gN(1)}${gB('不用通知')}${gB('複製內容')}${gB('📧 打開郵件程式',{dk:1,hl:1})}`)),
-      `<p><b>🔔 通知</b>：左邊「缺失清單」旁的紅色數字，和清單最上面的「🔔 通知」列出還沒看過的事：<b>組長</b>看到品管開給自己單位的新缺失；<b>管理者、被授權者、品管人員</b>看到組長、管衛人員填好的改善情形。點一筆打開就算看過；也可以按「全部標為已讀」。只算開始使用這個功能之後的新事件，舊案件不會跳出來。</p><p><b>📧 Email</b>${gN(1)}：品管存新缺失、組長或管衛人員存改善情形後，會問要不要寄 Email。按「📧 打開郵件程式」，信件內容已經填好，<b>你自己按「寄出」才會寄</b>；不想通知就按「不用通知」。沒跳出郵件程式時，按「複製內容」貼到公司信箱寄。收件人是「👥 人員設定」裡填的公司信箱。</p>`)] : [])
+    ...(SH.on ? [gStep(9,'🔔 通知與 📧 Email', gC(`<div class="ntr" style="border:0"><span class="ntk">新缺失</span><b>QA-…-001</b><span class="ntd">包裝區（假）・地面積水</span></div>`)+gC(gR(`${gN(1)}${gB('不用通知')}${gB('複製內容')}${gB('📧 用 Gmail 寫信',{dk:1,hl:1})}`)),
+      `<p><b>🔔 通知</b>：左邊「缺失清單」旁的紅色數字，和清單最上面的「🔔 通知」列出還沒看過的事：<b>組長</b>看到品管開給自己單位的新缺失；<b>管理者、被授權者、品管人員</b>看到組長、管衛人員填好的改善情形。點一筆打開就算看過；也可以按「全部標為已讀」。只算開始使用這個功能之後的新事件，舊案件不會跳出來。</p><p><b>📧 Email</b>${gN(1)}：品管存新缺失、組長或管衛人員存改善情形後，會問要不要寄 Email。選「📧 用 Gmail 寫信」或「📧 用 Outlook 寫信」（看公司信箱是哪一種），會開新分頁、信件內容已經填好，<b>你自己按「傳送」才會寄</b>；不想通知就按「不用通知」。上次選的會記住、下次排在亮的按鈕。都打不開時按「複製內容」貼到信箱寄。收件人是「👥 人員設定」裡填的公司信箱。</p>`)] : [])
   ]},
   stats: { t:'統計分析使用說明', steps:() => [
     gStep(1,'選期間', gC(gR(`${gN(1)}<span class="gx-seg"><i>年度</i><i>每季</i><i class="on">每月</i></span>`)+gR(`${gN(2)}<span style="display:flex;gap:4px;align-items:center;box-shadow:0 0 0 2px var(--gold);border-radius:6px;padding:2px"><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">◀</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">2026 年 ▾</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">10 月 ▾</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">▶</span></span>`)),
@@ -6003,19 +6003,24 @@ function mlText(kind, r){
 function mlOffer(r, kind){
   const to = mlTo(kind, r); if(!to.length) return;
   const {subj, body} = mlText(kind, r);
-  const href = 'mailto:' + to.map(encodeURIComponent).join(',') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  const E = encodeURIComponent, H = {
+    gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to.map(E).join(',') + '&su=' + E(subj) + '&body=' + E(body),
+    outlook: 'https://outlook.office.com/mail/deeplink/compose?to=' + to.map(E).join(';') + '&subject=' + E(subj) + '&body=' + E(body),
+    app: 'mailto:' + to.map(E).join(',') + '?subject=' + E(subj) + '&body=' + E(body) };
+  let pick = 'gmail'; try{ pick = localStorage.getItem('qaHygieneTracker_v1_mailVia') || 'gmail'; }catch(e){}
   const m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = `<div class="box mlbox" role="dialog" aria-modal="true"><b style="font-size:16px">📧 要寄 Email 通知嗎？</b>
-    <p class="small" style="margin:6px 0">${kind==='new'?'寄給這個單位的組長':'寄給管理者、被授權者、品管人員'}。按「打開郵件程式」後，內容已經填好，<b>你按「寄出」才會寄</b>；不想通知就按「不用通知」。</p>
+    <p class="small" style="margin:6px 0">${kind==='new'?'寄給這個單位的組長':'寄給管理者、被授權者、品管人員'}。選你公司用的信箱，會開一個新分頁，內容已經填好，<b>你按「傳送」才會寄</b>；不想通知就按「不用通知」。</p>
     <div class="small"><b>收件人：</b><span class="mlto"></span></div><div class="small"><b>主旨：</b><span class="mlsj"></span></div>
     <textarea class="mlbd" rows="7" readonly style="margin-top:6px"></textarea>
-    <div class="small muted mlmsg" style="margin-top:4px">沒有跳出郵件程式：按「複製內容」，貼到公司信箱寄出。</div>
-    <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="mlno">不用通知</button><button class="mlcp">複製內容</button><a class="btn primary mlgo" target="_blank" rel="noopener">📧 打開郵件程式</a></div></div>`;
+    <div class="small muted mlmsg" style="margin-top:4px">Gmail（含公司用 Google 信箱）選「Gmail」；Microsoft 365 公司信箱選「Outlook」；電腦有裝郵件軟體才選「郵件軟體」。都不行就按「複製內容」，貼到信箱寄出。</div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="mlno">不用通知</button><button class="mlcp">複製內容</button></div>
+    <div class="row mlvia" style="margin-top:8px;flex-wrap:wrap">${[['gmail','📧 用 Gmail 寫信'],['outlook','📧 用 Outlook 寫信'],['app','郵件軟體']].map(([k,t]) => `<a class="btn ${k===pick?'primary':'lite'}" data-k="${k}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>`;
   m.querySelector('.mlto').textContent = to.join('、'); m.querySelector('.mlsj').textContent = subj;
-  m.querySelector('.mlbd').value = body; m.querySelector('.mlgo').href = href;
+  m.querySelector('.mlbd').value = body;
+  m.querySelectorAll('.mlvia a').forEach(a => { a.href = H[a.dataset.k]; a.addEventListener('click', () => { try{ localStorage.setItem('qaHygieneTracker_v1_mailVia', a.dataset.k); }catch(e){} setTimeout(close, 800); }); });
   const close = () => m.remove();
   m.querySelector('.mlno').onclick = close;
-  m.querySelector('.mlgo').addEventListener('click', () => setTimeout(close, 800));
   m.querySelector('.mlcp').onclick = () => { const t = `收件人：${to.join(', ')}\n主旨：${subj}\n\n${body}`, msg = m.querySelector('.mlmsg'), ok = () => msg.textContent = '已複製，貼到公司信箱寄出就好。';
     const fb = () => { const ta = m.querySelector('.mlbd'); ta.value = t; ta.removeAttribute('readonly'); ta.select(); try{ document.execCommand('copy') ? ok() : (msg.textContent = '請手動全選複製'); }catch(e){ msg.textContent = '請手動全選複製'; } };
     if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb(); };
