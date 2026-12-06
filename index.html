@@ -671,6 +671,10 @@ main:has(.split){max-width:1320px}
 .trow select{width:auto;min-width:130px;flex:0 0 auto}
 .ttbl{width:100%;border-collapse:collapse}.ttbl th,.ttbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line,#dde2e8)}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}.qgrid figure{margin:0;border:1px dashed #999;border-radius:8px;padding:6px;background:#fff}.qgrid img{width:100%;display:block}
+#ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
+.ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntk{font-size:12px;border-radius:10px;padding:1px 8px;color:#fff;background:#c0392b;white-space:nowrap}.ntk.rep{background:#2e7d4f}
+.ttbl .tml{width:100%;min-width:170px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--brand);border:1px solid var(--brand);color:#fff;cursor:pointer}
 #side .nb{margin-left:auto;background:#c0392b;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;min-width:8px}#side .nb:empty{display:none}
 body.sh-wait #side button[data-v]{display:none}
 .ldlock{opacity:.85}.ldlock .pzone,.ldlock .phrases,.ldlock .x,.ldlock .combo-btn{display:none}.ldlock h2::after{content:'（只能看）';font-size:13px;font-weight:400;color:#8a7d6a;margin-left:6px}
@@ -1040,7 +1044,7 @@ async function showList(){
     <div class="hcard">
       <div class="hc-top">
         <div class="ptitle big"><h1>衛生缺失管理工作台</h1><div class="eyebrow eb2">HYGIENE INSPECTION MANAGEMENT</div><span class="muted">從巡檢發現、改善追蹤到複查結案，讓每一筆缺失都有紀錄、有進度、有結果。</span></div>
-        <span class="lbadge">● 本機資料模式</span>
+        <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
       <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
@@ -1055,6 +1059,7 @@ async function showList(){
         </div>
       </div>
     </div>
+    ${ntHTML()}
     ${kpiHTML()}
     <div class="dgrid">
     <div class="card">
@@ -1091,7 +1096,16 @@ async function showList(){
     </div>
 
     ${flowHTML()}
-    ${guideBox('list', `<div class="small gsafe"><h4 class="gh">資料保存與安全</h4>
+    ${guideBox('list', SH.on ? `<div class="small gsafe"><h4 class="gh">資料保存與安全（共用資料模式）</h4>
+          <p>claude.ai 版改成<b>共用資料</b>：缺失案件、稽核紀錄、廠區地圖、照片都存在 <b>claude.ai（Anthropic 的伺服器）</b>，分享名單上的人用自己的帳號打開，看到的是同一份資料；換電腦、換手機、清除瀏覽資料都不會不見。</p>
+          <ul>
+            <li>照片會自動壓縮（長邊約 1600 像素），上傳到這個工具專用的<b>照片空間</b>，<b>不會送給 AI</b>。</li>
+            <li>📦 照片與平面圖空間：<b id="shUse">讀取中…</b>（缺失、稽核的文字另外存，不算在這裡）</li>
+            <li>誰看得到：管理者、被授權者、品管人員、管衛人員看得到全部；組長只看得到自己單位的。沒被設定身分的人什麼都看不到。</li>
+            <li>邀請同事：右上角「分享」→ 權限要選「<b>編輯者</b>」（檢視者、留言者不能存檔）。</li>
+            <li>管理者、被授權者請<b>每兩週至一個月按一次「下載備份」</b>，存到公司的雲端硬碟，萬一被誤刪可以還原。</li>
+            <li>網址版（GitHub）不是共用的：資料仍只存在那台電腦的瀏覽器裡，跟這裡不互通。</li>
+          </ul></div>` : `<div class="small gsafe"><h4 class="gh">資料保存與安全</h4>
           <p>本工具將資料保存在<b>這台電腦的這個瀏覽器</b>中，不會上傳到任何伺服器。關閉網頁後重新開啟，資料仍會保留。</p>
           <ul>
             <li>清除瀏覽資料時，若勾選「<b>Cookie 和其他網站資料</b>」，<b>所有案件與照片會被刪除，且無法復原</b>。</li>
@@ -1103,7 +1117,7 @@ async function showList(){
             <li>無法多人共用同一份資料。</li>
             ${inClaude()?'<li>分享本工具給品管時，請使用「<b>Can view（可以檢視）</b>」權限，對方即可完整使用。</li>':''}
           </ul></div>`)}`;
-  renderTable(); storageText();
+  renderTable(); storageText(); shUseText();
 }
 /* ---------- 各頁下方的使用說明（可收合；左邊是畫面示意，金色數字對應右邊文字） ---------- */
 const gN = k => `<span class="gx-n">${k}</span>`;
@@ -1128,7 +1142,7 @@ const GUIDES = {
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
       `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
@@ -1154,7 +1168,9 @@ const GUIDES = {
     gStep(7,'報表與匯出', gC(gR(`${gB('匯出報表（Excel）',{hl:1,n:1})}`)+gR(`${gB('📸 改善前後報告',{n:2})}`)+gR(`${gB('📗 改善通知單 Excel',{hl:1,n:3})}`)),
       `<p>「匯出報表」${gN(1)}：選年月、狀態，公司表單或完整資料。</p><p>「改善前後報告」${gN(2)}會下載一個網頁檔，用瀏覽器打開後列印或存成 PDF；「改善通知單 Excel」${gN(3)}照公司通知單格式含照片。有勾選案件時只做勾選的；沒勾選時，依<b>目前的分頁和篩選</b>（例：只選「打漿組」，就是打漿組的報告，可以直接交給該單位）。</p>`),
     gStep(8,'備份（每兩週到一個月）', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}${gB('從備份還原',{n:2})}`)) + `<div class="gx-warn">⚠ 清除瀏覽資料、無痕視窗 → 資料會不見</div>`,
-      `<p>按「下載備份」${gN(1)}會存成<b>一個檔案</b>（Casevoras_完整備份_日期.json），建議存到雲端硬碟。裡面有全部資料：</p><p>✔ 案件與照片（含「最近刪除」）<br>✔ 常用選項<br>✔ 廠區地圖所有圖層（缺失區域、清潔分區、易碎品、動線、病媒防治、平面圖與參考照片）<br>✔ 稽核紀錄、易碎品檢查紀錄<br>✔ 畫面設定（風險顏色、磁鐵、地圖高度…）</p><p>換電腦時用「從備份還原」${gN(2)}，<b>會取代目前的資料</b>（常用選項是合併）。網址版和 claude.ai 版的資料分開存，要各自下載備份。</p>`)
+      `<p>按「下載備份」${gN(1)}會存成<b>一個檔案</b>（Casevoras_完整備份_日期.json），建議存到雲端硬碟。裡面有全部資料：</p><p>✔ 案件與照片（含「最近刪除」）<br>✔ 常用選項<br>✔ 廠區地圖所有圖層（缺失區域、清潔分區、易碎品、動線、病媒防治、平面圖與參考照片）<br>✔ 稽核紀錄、易碎品檢查紀錄<br>✔ 畫面設定（風險顏色、磁鐵、地圖高度…）</p><p>換電腦時用「從備份還原」${gN(2)}，<b>會取代目前的資料</b>（常用選項是合併）。網址版和 claude.ai 版的資料分開存，要各自下載備份。</p>`),
+    ...(SH.on ? [gStep(9,'🔔 通知與 📧 Email', gC(`<div class="ntr" style="border:0"><span class="ntk">新缺失</span><b>QA-…-001</b><span class="ntd">包裝區（假）・地面積水</span></div>`)+gC(gR(`${gN(1)}${gB('不用通知')}${gB('複製內容')}${gB('📧 打開郵件程式',{dk:1,hl:1})}`)),
+      `<p><b>🔔 通知</b>：左邊「缺失清單」旁的紅色數字，和清單最上面的「🔔 通知」列出還沒看過的事：<b>組長</b>看到品管開給自己單位的新缺失；<b>管理者、被授權者、品管人員</b>看到組長、管衛人員填好的改善情形。點一筆打開就算看過；也可以按「全部標為已讀」。只算開始使用這個功能之後的新事件，舊案件不會跳出來。</p><p><b>📧 Email</b>${gN(1)}：品管存新缺失、組長或管衛人員存改善情形後，會問要不要寄 Email。按「📧 打開郵件程式」，信件內容已經填好，<b>你自己按「寄出」才會寄</b>；不想通知就按「不用通知」。沒跳出郵件程式時，按「複製內容」貼到公司信箱寄。收件人是「👥 人員設定」裡填的公司信箱。</p>`)] : [])
   ]},
   stats: { t:'統計分析使用說明', steps:() => [
     gStep(1,'選期間', gC(gR(`${gN(1)}<span class="gx-seg"><i>年度</i><i>每季</i><i class="on">每月</i></span>`)+gR(`${gN(2)}<span style="display:flex;gap:4px;align-items:center;box-shadow:0 0 0 2px var(--gold);border-radius:6px;padding:2px"><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">◀</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">2026 年 ▾</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">10 月 ▾</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">▶</span></span>`)),
@@ -1294,7 +1310,7 @@ const KIC = {
   tag:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6" fill="currentColor" stroke="none"/></svg>',
   target:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>'
 };
-function crumbHTML(name){ return `<div class="crumb"><span>Casevoras / <b>${esc(name)}</b></span><span class="lbadge">● 本機資料模式</span></div>`; }
+function crumbHTML(name){ return `<div class="crumb"><span>Casevoras / <b>${esc(name)}</b></span><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>`; }
 /* 處理進度：待改善 → 待複查 → 待品管確認 → 已結案 */
 function stepsHTML(r){
   const L = ['待改善','待複查','待品管確認','已結案'], t = statusOf(r).t;
@@ -1465,6 +1481,7 @@ function openRecord(id, preset){
   RET = retCapture();
   AUDIT_LINK = null;
   const r = id ? records.find(x=>x.id===id) : blankRecord();
+  if(id) ntSeen(id);
   cur = JSON.parse(JSON.stringify(r));
   cur = Object.assign(blankRecord(), migrate(cur), preset||{});
   /* 新增時：沒指定負責單位就依缺失區域帶入；改善執行單位／執行人沒填就先帶負責單位／負責人（都可以自己改） */
@@ -2156,6 +2173,9 @@ function saveRecord(silent){
     return false;
   }
   const isNew = !r.id;
+  let mlKind = '';
+  if(SH.on){ if(isNew){ r.crAt = Date.now(); r.crBy = SH.uid; mlKind = 'new'; }
+    else if(isLim()){ const o = records.find(x=>x.id===r.id); if(o && IMP_F.some(f => JSON.stringify(o[f]||'') !== JSON.stringify(r[f]||''))){ r.impAt = Date.now(); r.impBy = SH.uid; mlKind = 'rep'; } } }
   if(isNew){ r.id = genId(); r.createdAt = new Date().toLocaleString('zh-TW'); }
   r.updatedAt = new Date().toLocaleString('zh-TW');
   const backupList = records.slice();
@@ -2168,6 +2188,7 @@ function saveRecord(silent){
   try{ const used = (localStorage.getItem(KEY)||'').length + (localStorage.getItem(KEY_T)||'').length;
     if(used > 4000000 && !window.__warned){ window.__warned = true; say('提醒：本機儲存空間已用約 80% 以上。請盡快按「下載備份」，並考慮減少照片。'); } }catch(e){}
   storageWarn();
+  if(mlKind) setTimeout(() => mlOffer(copy, mlKind), 500);
   if(isNew && !silent){ backOrList(); flash('已儲存 '+r.id); return true; }
   renderDetail();
   if(!silent) flash('已儲存');
@@ -2571,7 +2592,7 @@ function renderMap(){
   REP = repeatSet(); STREAK = streakAlerts();
   $('#app').innerHTML = `
     <div class="hcard">
-      <div class="hc-top"><div class="ptitle big"><h1>廠區地圖</h1><span class="muted">平面圖上點區域、位置，查看歷史缺失並直接新增缺失</span></div><span class="lbadge">● 本機資料模式</span></div>
+      <div class="hc-top"><div class="ptitle big"><h1>廠區地圖</h1><span class="muted">平面圖上點區域、位置，查看歷史缺失並直接新增缺失</span></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
       <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?'共用資料 · 地圖、平面圖、稽核紀錄、照片存在 claude.ai，分享名單上的人看得到 · 不會送給 AI':'本機儲存 · 僅在此裝置此瀏覽器有效 · 平面圖屬公司內部資料，不會上傳也不會送給 AI'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>廠區地圖</b></div>
@@ -4401,7 +4422,7 @@ function renderFragCheck(done){
   const m = MAPD.maps.find(x=>x.id===FCK.mapId);
   setSide('map');
   $('#app').innerHTML = `
-    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>${done?'易碎品檢查紀錄':'易碎品檢查'}｜${esc(m?m.name:'')}</h1><span class="muted">${done?'破損、遺失的項目可以按「＋ 建立缺失」接到缺失追蹤':'逐項確認是否完整，破損或遺失可以一鍵建立缺失'}</span></div><span class="lbadge">● 本機資料模式</span></div>
+    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>${done?'易碎品檢查紀錄':'易碎品檢查'}｜${esc(m?m.name:'')}</h1><span class="muted">${done?'破損、遺失的項目可以按「＋ 建立缺失」接到缺失追蹤':'逐項確認是否完整，破損或遺失可以一鍵建立缺失'}</span></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
       <div class="hc-bot" style="margin-top:0"><div class="hcrumb">Casevoras / 廠區地圖 / <b>易碎品檢查</b></div>
         <div class="ptools"><button class="lite" onclick="fragCheckBack()">← 回廠區地圖</button>${done?`<button class="lite danger" onclick="fragCheckDelete('${FCK.id}')">刪除這筆檢查紀錄</button>`:''}</div></div></div>
     <div class="card">
@@ -4760,7 +4781,7 @@ async function showOpts(){
 function renderOpts(){
   $('#app').innerHTML = `
     <div class="hcard">
-      <div class="hc-top"><div class="ptitle big"><h1>常用選項</h1></div><span class="lbadge">● 本機資料模式</span></div>
+      <div class="hc-top"><div class="ptitle big"><h1>常用選項</h1></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
       <div class="hc-bot" style="margin-top:0">
         <div class="hcrumb">Casevoras / <b>常用選項</b></div>
         <div class="ptools"><button class="lite" onclick="showList()">← 返回清單</button></div>
@@ -4875,7 +4896,7 @@ function renderTrash(){
     <div class="hcard">
       <div class="hc-top">
         <div class="ptitle big"><h1>最近刪除</h1></div>
-        <span class="lbadge">● 本機資料模式</span>
+        <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
       <div class="hc-bot" style="margin-top:0">
         <div class="hcrumb">Casevoras / <b>最近刪除</b></div>
@@ -5440,7 +5461,7 @@ function renderStats(){
     <div class="hcard">
       <div class="hc-top">
         <div class="ptitle big"><h1>統計分析</h1><span class="muted">衛生缺失依月／季／年統計</span></div>
-        <span class="lbadge">● 本機資料模式</span>
+        <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
       <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
@@ -5448,6 +5469,7 @@ function renderStats(){
         <div class="ptools"><button class="lite" id="wordBtn" onclick="dlStatsWord()">下載 Word 報表</button>${inClaude()?'':'<button class="lite" onclick="printStats()">列印／存成 PDF</button>'}</div>
       </div>
     </div>
+    ${ntHTML()}
     ${kpiHTML()}
     <div class="dgrid">
     <div class="card">
@@ -5599,7 +5621,7 @@ async function printReport(){
    注意：組長／品管的差別是「畫面上不給按」，平台只分得出擁有者與其他人。
    ========================================================= */
 const APP_URL = '';  /* 產生 claude.ai 版時由 tools/build_claude_html.py 填入網址（QR 用） */
-const SH = { on:false, db:null, user:null, assets:null, uid:'', name:'', owner:false, role:null, roles:{}, reqs:[], mapRaw:'', mapMeta:null, audRaw:new Map(), caseRaw:new Map(), side:'', phm:new Map(), err:0, names:{} };
+const SH = { own:null, on:false, db:null, user:null, assets:null, uid:'', name:'', owner:false, role:null, roles:{}, reqs:[], mapRaw:'', mapMeta:null, audRaw:new Map(), caseRaw:new Map(), side:'', phm:new Map(), err:0, names:{} };
 const isLead = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='lead';
 const isHyg = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='hyg';
 const isLim = () => isLead() || isHyg();  /* 組長、管衛：缺失只能填③、只能匯出 */
@@ -5616,7 +5638,9 @@ async function shBoot(){
   SH.db = db; SH.user = user; SH.on = true;
   try{ if(user){ SH.owner = !!(await user.isOwner()); SH.uid = (await user.id()) || ''; const me = await user.me(); SH.name = (me && me.name) || ''; } }catch(e){}
   try{ SH.assets = await claude.use('assets'); }catch(e){}
-  try{ const r = await db.doc('cfg/roles').get(); SH.roles = (r.exists && (r.data()||{}).m) || {}; }catch(e){ SH.roles = {}; }
+  let rolesOk = false;
+  try{ const r = await db.doc('cfg/roles').get(); const v = (r.exists && r.data()) || {}; SH.roles = v.m || {}; SH.own = v.own || null; rolesOk = true; }catch(e){ SH.roles = {}; }
+  if(rolesOk && SH.owner && SH.uid && (!SH.own || SH.own.id !== SH.uid)){ SH.own = {id:SH.uid, mail:(SH.own && SH.own.mail) || ''}; try{ await db.doc('cfg/roles').set({m:SH.roles, own:SH.own, at:Date.now()}); }catch(e){} }
   SH.role = SH.uid ? (SH.roles[SH.uid] || null) : null;
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
@@ -5626,11 +5650,12 @@ async function shBoot(){
   db.doc('cfg/map').onSnapshot(s => { const m = s.exists ? s.data() : null; if(!m || (SH.mapMeta && m.v===SH.mapMeta.v)) return;
     if(canSet()){ if(shMapBusy || !SH.mapMeta || shMsv()!==SH.mapMeta.v) return; shMapLoad(m).then(ok => { if(ok){ shUseShared(); if(!(MV.mode==='edit' && $('#mapView'))) shRerender(); } }); }
     else shMapLoad(m).then(ok => { if(ok) shRerender(); }); }, ()=>{});
-  db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; if(JSON.stringify(r)!==JSON.stringify(SH.role)) say('管理者調整了你的身分，請重新整理頁面。'); } if(isMgr() && $('#teamPage')) renderTeam(); }, ()=>{});
+  db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; SH.own = (s.exists && (s.data()||{}).own) || SH.own; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; const rk = x => x ? (x.r||'')+'|'+(x.unit||'') : ''; if(rk(r)!==rk(SH.role)) say('管理者調整了你的身分，請重新整理頁面。'); } if(isMgr() && $('#teamPage')) renderTeam(); }, ()=>{});
   if(isMgr()) db.collection('req').onSnapshot(s => { SH.reqs = s.docs.map(d => ({id:d.id, at:(d.data()||{}).at||0})).filter(x => !SH.roles[x.id]); shBadge(); if($('#teamPage')) renderTeam(); }, ()=>{});
   /* 缺失案件：大家共用，一件一份；組長只拿到自己單位的 */
   await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
     db.collection('case').onSnapshot(s => { shCaseApply(s.docs); if(first){ first = false; clearTimeout(t); ok(); } else shRerender(); }, () => { if(first){ first = false; clearTimeout(t); ok(); } }); });
+  await ntLoad();
   /* 稽核紀錄：大家共用，一筆一份 */
   await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
     db.collection('aud').onSnapshot(s => { shAudApply(s.docs); if(first){ first = false; clearTimeout(t); ok(); } else shRerender(); }, () => { if(first){ first = false; clearTimeout(t); ok(); } }); });
@@ -5692,12 +5717,13 @@ function shAudPush(){
   for(const id of [...SH.audRaw.keys()]) if(!now.has(id)){ SH.audRaw.delete(id); SH.db.doc('aud/'+id).delete().catch(shErr); }
 }
 /* 缺失案件 */
-function leadSees(r){ const u = nkey(SH.role && SH.role.unit || ''); if(!u) return false;
+function leadSees(r){ return unitHit(r, SH.role && SH.role.unit); }
+function unitHit(r, unit){ const u = nkey(unit || ''); if(!u) return false;
   return [r.ownerDept, r.improveDept].some(d => String(d||'').split(/[、,，\/／]/).some(x => { x = nkey(x.trim()); return x && x!=='其它' && (x.includes(u) || u.includes(x)); })); }
 function shCaseApply(docs){
   SH.caseRaw = new Map(); const list = [];
   docs.forEach(d => { const v = d.data(); if(v && v.id && (!isLead() || leadSees(v))){ const r = Object.assign(blankRecord(), migrate(JSON.parse(JSON.stringify(v)))); SH.caseRaw.set(d.id, JSON.stringify(r)); list.push(r); } });
-  records = list;
+  records = list; ntBadge();
 }
 function shCasePush(){
   const now = new Map(records.map(r => [r.id, r]));
@@ -5820,7 +5846,8 @@ async function renderTeam(){
       ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option>${SH.owner?'<option value="auth">被授權者</option>':''}<option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
-      ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
+      ${rs.length || SH.own ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th>Email（通知用）</th><th></th></tr>${SH.own?`<tr><td>${SH.owner?'你':''}</td><td>管理者</td><td>—</td><td><input type="email" class="tml" id="tmOwn" placeholder="公司信箱" ${SH.owner?'onchange="teamOwnMail(this.value)"':'disabled'}></td><td></td></tr>`:''}${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><input type="email" class="tml tmx" placeholder="公司信箱" ${r.r==='auth' && !SH.owner ? 'disabled' : `onchange="teamMail('${esc(id)}', this)"`}></td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
+      <p class="small muted">📧 Email 只用來寄通知：品管開新缺失時寄給該單位組長；組長、管衛人員填好改善情形時寄給管理者、被授權者、品管人員。每次都會先問寄件人，按「寄出」才會寄。🔴 請填<b>公司信箱</b>；分享名單上的編輯者都讀得到這些信箱。</p>
       <p class="small muted">設錯了按「重新設定」：對方回到上面的「⏳ 等待設定」，重新選身分就好。要完全不讓他打開，請到右上角「分享」把他刪掉。</p>
     </div>
     <div class="card"><h2 style="margin-top:0">🔳 自主稽核 QR</h2>
@@ -5834,9 +5861,11 @@ async function renderTeam(){
     </div></div>`;
   document.querySelectorAll('#teamPage .trow .tn').forEach((el,i) => { el.textContent = nm(rq[i].id); });
   document.querySelectorAll('#teamPage .ttbl .tn').forEach((el,i) => { el.textContent = nm(rs[i][0]); });
+  document.querySelectorAll('#teamPage .ttbl .tmx').forEach((el,i) => { el.value = rs[i][1].mail || ''; });
+  if($('#tmOwn')) $('#tmOwn').value = (SH.own && SH.own.mail) || '';
   if(APP_URL) qrGrid();
 }
-async function teamRolesSave(m){ try{ await SH.db.doc('cfg/roles').set({m, at:Date.now()}); SH.roles = m; return true; }catch(e){ shErr(e); return false; } }
+async function teamRolesSave(m){ try{ await SH.db.doc('cfg/roles').set({m, own:SH.own||null, at:Date.now()}); SH.roles = m; return true; }catch(e){ shErr(e); return false; } }
 async function teamSet(id){
   const r = $('#tr_'+id).value, u = $('#tu_'+id).value;
   if(!r){ say('請選身分。'); return; } if(r==='lead' && !u){ say('組長請選單位。'); return; } if(r==='auth' && !SH.owner){ say('只有管理者能指定被授權者。'); return; }
@@ -5909,6 +5938,98 @@ async function qrWord(){
     const body = `<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="32"/></w:rPr><w:t>自主稽核 QR（剪下後貼在各區域）</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW w:w="9600" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:insideH w:val="dashed" w:sz="4" w:color="999999"/><w:insideV w:val="dashed" w:sz="4" w:color="999999"/></w:tblBorders></w:tblPr>${rows}</w:tbl>`;
     await download(docxPack(body, media), `Casevoras_自主稽核QR_${today()}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   }catch(e){ say('QR 產生失敗，請檢查網路後再試一次。'); }
+}
+
+/* ---------- 📦 空間用量 ---------- */
+async function shUseText(){
+  const el = $('#shUse'); if(!el) return;
+  try{ if(!SH.assets) throw 0; const u = (await SH.assets.list()).usage; const mb = b => b >= 1073741824 ? (b/1073741824).toFixed(2)+' GB' : (b/1048576).toFixed(1)+' MB';
+    el.textContent = `已用 ${mb(u.bytes)}／共 ${mb(u.maxBytes)}（約 ${u.maxBytes ? Math.round(u.bytes/u.maxBytes*100) : 0}%）・檔案 ${u.files}／${u.maxFiles} 個`; }
+  catch(e){ el.textContent = '目前讀不到（只有編輯者看得到）'; }
+}
+
+/* ---------- 🔔 工具內通知：每個人自己的已讀紀錄存在 data/users/<id>/ntc（只有本人讀得到） ---------- */
+const NT = { base:0, seen:{}, ready:false, t:0 };
+const IMP_F = ['riskControl','causeAnalysis','improveContent','prevention','improveDate','improveDept','improveNote','improveEvidence','improvePhotos'];
+function ntDoc(){ return SH.db.doc('data/users/'+SH.uid+'/ntc'); }
+async function ntLoad(){
+  if(!SH.on || !SH.uid || isHyg()) return;
+  try{ const d = await ntDoc().get(); const v = (d.exists && d.data()) || {}; NT.base = v.base || 0; NT.seen = v.seen || {};
+    if(!NT.base){ NT.base = Date.now(); await ntDoc().set({base:NT.base, seen:{}}); }
+    NT.ready = true; }catch(e){}
+  ntBadge();
+}
+function ntItems(){
+  if(!NT.ready) return [];
+  const sn = id => NT.seen[id] || 0, out = [];
+  records.forEach(r => { if(r.deleted || r.closed) return;
+    if(isLead()){ if(r.crAt > NT.base && r.crBy !== SH.uid && r.crAt > sn(r.id)) out.push({r, k:'new', t:r.crAt}); }
+    else if(!isLim()){ if(r.impAt > NT.base && r.impBy !== SH.uid && r.impAt > sn(r.id)) out.push({r, k:'rep', t:r.impAt}); } });
+  return out.sort((a,b) => b.t - a.t);
+}
+function ntSave(){ clearTimeout(NT.t); NT.t = setTimeout(() => { const keep = {}; records.forEach(r => { if(NT.seen[r.id]) keep[r.id] = NT.seen[r.id]; }); NT.seen = keep; ntDoc().set({base:NT.base, seen:NT.seen}).catch(()=>{}); }, 800); }
+function ntSeen(id){ if(!NT.ready || !ntItems().some(x => x.r.id===id)) return; NT.seen[id] = Date.now(); ntSave(); ntBadge(); }
+function ntAll(){ ntItems().forEach(x => { NT.seen[x.r.id] = Date.now(); }); ntSave(); ntBadge(); const b = $('#ntBox'); if(b) b.remove(); }
+function ntBadge(){
+  const b = document.querySelector('#side button[data-v="list"]'); if(!b) return;
+  let nb = b.querySelector('.nb'); if(!nb){ nb = document.createElement('b'); nb.className = 'nb'; b.appendChild(nb); }
+  const n = ntItems().length; nb.textContent = n ? n : '';
+}
+function ntWho(r){ const x = SH.roles[r.impBy]; return x && x.r==='hyg' ? '管衛人員' : (x && x.unit ? x.unit+'組長' : '組長'); }
+function ntHTML(){
+  const L = ntItems(); if(!L.length) return '';
+  const t = ms => { const d = new Date(ms); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  return `<div class="card ntbox" id="ntBox"><div class="nt-h"><b>🔔 通知（${L.length}）</b><span class="small muted">${isLead()?'品管開了你單位的新缺失，打開填「③ 實際改善情形」':'組長、管衛人員填好改善情形了，打開看看要不要複查'}</span><button class="lite" onclick="ntAll()">全部標為已讀</button></div>
+    ${L.slice(0,20).map(x => `<div class="ntr click" onclick="openRecord('${esc(x.r.id)}')"><span class="ntk ${x.k}">${x.k==='new'?'新缺失':esc(ntWho(x.r))+'已回覆'}</span><b>${esc(x.r.id)}</b><span class="ntd">${esc(x.r.area||'')}・${esc((x.r.rawDesc||'').slice(0,40))}</span><span class="small muted">${t(x.t)}</span></div>`).join('')}
+    ${L.length>20?`<div class="small muted">還有 ${L.length-20} 筆…</div>`:''}</div>`;
+}
+
+/* ---------- 📧 Email 通知：打開寄件人自己的郵件程式，內容填好，按「寄出」才會寄 ---------- */
+const MAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+function mlTo(kind, r){
+  const out = [];
+  Object.entries(SH.roles).forEach(([id, x]) => { if(!x.mail || id===SH.uid) return;
+    if(kind==='new' ? (x.r==='lead' && unitHit(r, x.unit)) : (x.r==='qa' || x.r==='auth')) out.push(x.mail); });
+  if(kind==='rep' && SH.own && SH.own.mail && SH.own.id !== SH.uid) out.push(SH.own.mail);
+  return [...new Set(out.filter(m => MAIL_RE.test(m)))];
+}
+function mlText(kind, r){
+  const L = kind==='new'
+    ? [`衛生缺失通知：${r.ownerDept||r.improveDept||''} 有一筆新缺失，請在期限內改善。`, '', `缺失編號：${r.id}`, `發現日期：${r.foundDate||''}`, `缺失區域：${r.area||''}`, `缺失類別：${r.defType||''}`, `缺失描述：${r.rawDesc||''}`, `負責單位：${r.ownerDept||''}`, `改善期限：${r.deadline||''}`, '', '請打開衛生缺失追蹤工具 →「我的單位缺失」→ 填寫「③ 實際改善情形」、上傳改善後照片。']
+    : [`衛生缺失通知：${r.id} 已填寫改善情形，請安排複查。`, '', `缺失編號：${r.id}`, `缺失區域：${r.area||''}`, `缺失描述：${r.rawDesc||''}`, `如何改善：${r.improveContent||''}`, `預計改善完成日期：${r.improveDate||''}`, `改善執行單位：${r.improveDept||''}`, '', '請打開衛生缺失追蹤工具複查。'];
+  if(APP_URL) L.push(APP_URL);
+  return { subj: kind==='new' ? `【衛生缺失】${r.area||''} 新缺失 ${r.id}` : `【衛生缺失】${r.id} ${r.area||''} 已填改善情形`, body: L.join('\n') };
+}
+function mlOffer(r, kind){
+  const to = mlTo(kind, r); if(!to.length) return;
+  const {subj, body} = mlText(kind, r);
+  const href = 'mailto:' + to.map(encodeURIComponent).join(',') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box mlbox" role="dialog" aria-modal="true"><b style="font-size:16px">📧 要寄 Email 通知嗎？</b>
+    <p class="small" style="margin:6px 0">${kind==='new'?'寄給這個單位的組長':'寄給管理者、被授權者、品管人員'}。按「打開郵件程式」後，內容已經填好，<b>你按「寄出」才會寄</b>；不想通知就按「不用通知」。</p>
+    <div class="small"><b>收件人：</b><span class="mlto"></span></div><div class="small"><b>主旨：</b><span class="mlsj"></span></div>
+    <textarea class="mlbd" rows="7" readonly style="margin-top:6px"></textarea>
+    <div class="small muted mlmsg" style="margin-top:4px">沒有跳出郵件程式：按「複製內容」，貼到公司信箱寄出。</div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="mlno">不用通知</button><button class="mlcp">複製內容</button><a class="btn primary mlgo" target="_blank" rel="noopener">📧 打開郵件程式</a></div></div>`;
+  m.querySelector('.mlto').textContent = to.join('、'); m.querySelector('.mlsj').textContent = subj;
+  m.querySelector('.mlbd').value = body; m.querySelector('.mlgo').href = href;
+  const close = () => m.remove();
+  m.querySelector('.mlno').onclick = close;
+  m.querySelector('.mlgo').addEventListener('click', () => setTimeout(close, 800));
+  m.querySelector('.mlcp').onclick = () => { const t = `收件人：${to.join(', ')}\n主旨：${subj}\n\n${body}`, msg = m.querySelector('.mlmsg'), ok = () => msg.textContent = '已複製，貼到公司信箱寄出就好。';
+    const fb = () => { const ta = m.querySelector('.mlbd'); ta.value = t; ta.removeAttribute('readonly'); ta.select(); try{ document.execCommand('copy') ? ok() : (msg.textContent = '請手動全選複製'); }catch(e){ msg.textContent = '請手動全選複製'; } };
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb(); };
+  document.body.appendChild(m);
+}
+async function teamMail(id, el){
+  const v = el.value.trim(); if(v && !MAIL_RE.test(v)){ say('Email 格式不對，請再檢查。'); el.value = (SH.roles[id] && SH.roles[id].mail) || ''; return; }
+  if(!SH.roles[id]) return; const m = Object.assign({}, SH.roles); m[id] = Object.assign({}, m[id], {mail:v});
+  if(await teamRolesSave(m)) flash(v ? '已存 Email' : '已清除 Email');
+}
+async function teamOwnMail(v){
+  v = v.trim(); if(v && !MAIL_RE.test(v)){ say('Email 格式不對，請再檢查。'); $('#tmOwn').value = (SH.own && SH.own.mail) || ''; return; }
+  const old = SH.own; SH.own = {id:SH.uid, mail:v};
+  if(await teamRolesSave(SH.roles)) flash(v ? '已存 Email' : '已清除 Email'); else SH.own = old;
 }
 
 /* ---------- 啟動 ---------- */
