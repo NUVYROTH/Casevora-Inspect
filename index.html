@@ -1113,7 +1113,7 @@ const gStep = (n, t, mock, body) => `<div class="mg-step"><div class="gx">${mock
 const GUIDES = {
   self: { t:'自主稽核怎麼用（組長）', steps:() => [
     gStep(1,'掃 QR 或選區域', gC(gR(`${gB('🧾 開始自主稽核（8 項）',{dk:1,hl:1,n:1})}`),'打漿區'),
-      `<p>用手機掃貼在區域的 <b>QR</b>，會直接打開那一區的自主稽核；或在這一頁找到區域，按「🧾 開始自主稽核」${gN(1)}。</p><p class="muted small">「我的單位」是擁有者把負責單位設成你單位的區域；其他區域收在下面。</p>`),
+      `<p>用手機掃貼在區域的 <b>QR</b>，會直接打開那一區的自主稽核；或在這一頁找到區域，按「🧾 開始自主稽核」${gN(1)}。</p><p class="muted small">只會列出負責單位是你單位的區域；其他單位的區域不能做。</p>`),
     gStep(2,'逐項判定', gC(gR(`${gB('✅ 合格',{ok:1})}${gB('❌ 不合格',{rd:1,hl:1,n:1})}${gB('👁 觀察事項')}${gB('⊘ 不適用')}`)),
       `<p>對照每一項的「標準」和參考照片，按 ✅ 合格、❌ 不合格${gN(1)}、👁 觀察事項或 ⊘ 不適用；標「必查」的一定要填。</p>`),
     gStep(3,'寫說明、拍照', gC(gR(`${gIn('現場稽核發現：排水溝末端有殘渣（假）',1)}`)+gR(`${gB('📸 開相機拍照',{hl:1,n:1})}${gB('🖼 從相簿選')}`)),
@@ -1125,9 +1125,9 @@ const GUIDES = {
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p class="muted small">沒被指定的人，打開只會看到「請等擁有者設定身分」，什麼都不能按。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等擁有者設定身分」，什麼都不能按。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('品管')}${gB('組長')}`)),
-      `<p><b>品管</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>組長</b>：只看到「🧾 自主稽核」，做自己的自主稽核。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
+      `<p><b>品管</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>組長</b>：只看到「🧾 自主稽核」，只能做自己單位區域的自主稽核；看不到缺失清單和廠區地圖（第 2 階段會開放看自己單位的缺失）。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前做的稽核紀錄，按「搬到共用」${gN(2)}放到共用資料。</p>`)
   ]},
@@ -5745,7 +5745,7 @@ async function showLead(){
 }
 function renderLead(){
   setSide('self');
-  const {mine, other} = leadAreas(), mp = id => (MAPD.maps.find(m=>m.id===id)||{}).name || '';
+  const {mine} = leadAreas(), mp = id => (MAPD.maps.find(m=>m.id===id)||{}).name || '';
   const card = a => { const st = selfStat(a.id); return `<div class="card lcard">
     <div class="lc-h"><b>${esc(a.name)}</b><span class="muted small">${esc(mp(a.mapId))}${a.unit?'・負責：'+esc(a.unit):''}</span></div>
     <div class="lc-n"><span>今年自主稽核 <b>${st.n}</b> 次</span><span class="muted">最近一次：${st.last?fmtDate(st.last.date):'還沒做過'}</span></div>
@@ -5754,9 +5754,7 @@ function renderLead(){
   $('#app').innerHTML = `<div id="leadHome">
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>🧾 自主稽核</h1><span class="muted">${esc(SH.role&&SH.role.unit||'')}組長｜稽核前先自己檢查一次；掃區域的 QR 也會直接打開</span></div><span class="lbadge">● 共用資料模式</span></div></div>
     ${guideBox('self')}
-    ${mine.length ? `<div class="st-sec">我的單位（${esc(SH.role&&SH.role.unit||'')}）</div><div class="lgrid">${mine.map(card).join('')}</div>` : `<div class="notice info">還沒有標示「負責單位：${esc(SH.role&&SH.role.unit||'')}」的區域，請擁有者在廠區地圖的區域設定負責單位。下面可以選其他區域。</div>`}
-    ${other.length ? `<details class="card" ${mine.length?'':'open'}><summary><b>其他區域（${other.length}）</b></summary><div class="lgrid" style="margin-top:10px">${other.map(card).join('')}</div></details>` : ''}
-    ${!mine.length && !other.length ? '<div class="empty">擁有者還沒設定稽核重點。</div>' : ''}
+    ${mine.length ? `<div class="st-sec">我的單位（${esc(SH.role&&SH.role.unit||'')}）</div><div class="lgrid">${mine.map(card).join('')}</div>` : `<div class="notice info">還沒有「負責單位：${esc(SH.role&&SH.role.unit||'')}」而且設好稽核重點的區域，請通知擁有者設定。</div>`}
   </div>`;
 }
 function selfStart(aid){ auditStart(aid); if(AUD){ AUD.kind = 'self'; renderAudit(false); } }
@@ -5783,8 +5781,8 @@ async function renderTeam(){
       ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option><option value="qa">品管</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
-      ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><button class="lite danger" onclick="teamDel('${esc(id)}')">移除</button></td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
-      <p class="small muted">移除後，對方打開工具只會看到「請等擁有者設定身分」。要完全不讓他打開，請再到右上角「分享」把他刪掉。</p>
+      ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button></td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
+      <p class="small muted">設錯了按「重新設定」：對方回到上面的「⏳ 等待設定」，重新選身分就好。要完全不讓他打開，請到右上角「分享」把他刪掉。</p>
     </div>
     <div class="card"><h2 style="margin-top:0">🔳 自主稽核 QR</h2>
       <p class="small">每個有稽核重點的區域一張 QR，貼在該區域；組長用手機掃描，會直接打開那一區的自主稽核。</p>
@@ -5810,9 +5808,9 @@ async function teamSet(id){
 }
 async function teamIgnore(id){ if(!(await ask('忽略這個人？（他打開工具時會再出現在這裡）'))) return; SH.db.doc('req/'+id).delete().catch(()=>{}); SH.reqs = SH.reqs.filter(x=>x.id!==id); shBadge(); renderTeam(); }
 async function teamDel(id){
-  if(!(await ask(`確定移除「${SH.names[id]||'這個人'}」的身分？`))) return;
+  if(!(await ask(`把「${SH.names[id]||'這個人'}」放回「等待設定」重新選身分？\n（重新設定好之前，他打開工具只會看到「請等擁有者設定身分」）`))) return;
   const m = Object.assign({}, SH.roles); delete m[id];
-  if(await teamRolesSave(m)){ flash('已移除'); renderTeam(); }
+  if(await teamRolesSave(m)){ try{ await SH.db.doc('req/'+id).set({at:Date.now()}); }catch(e){} if(!SH.reqs.some(x=>x.id===id)) SH.reqs.push({id, at:Date.now()}); shBadge(); flash('已放回等待設定'); renderTeam(); }
 }
 async function teamMoveAud(){
   const list = loadAudits().filter(a => !SH.audRaw.has(a.id));
@@ -5887,7 +5885,7 @@ async function qrWord(){
   if(sh==='wait'){ shWaitPage(); return; }
   if(SH.on){ shNav(); shRO(); }
   const hm = /^#self-([A-Za-z0-9]+)$/.exec(location.hash||'');
-  if(hm && SH.on && areaById(hm[1]) && itemsOf(hm[1]).length){ selfStart(hm[1]); return; }
+  if(hm && SH.on && areaById(hm[1]) && itemsOf(hm[1]).length){ if(!isLead() || leadAreas().mine.some(a=>a.id===hm[1])){ selfStart(hm[1]); return; } showLead(); say('這個 QR 是其他單位的區域，請掃你負責區域的 QR。'); return; }
   if(isLead()){ showLead(); return; }
   showList();
 })();
@@ -5895,7 +5893,7 @@ async function qrWord(){
 function shRO(){
   if(!SH.on || SH.owner) return;
   const sel = [`[onclick*="MV.mode='edit'"]`, '[onclick*="mapEditRange"]', '[onclick*="auditItemEdit"]', '[onclick*="auditItemDel"]', '[onclick*="auditSample"]'].concat(isLead() ? ['[onclick*="auditDelete"]', '[onclick*="auditDefect"]'] : []).join(',');
-  const clean = () => document.querySelectorAll('#app ' + sel.split(',').join(',#app ')).forEach(el => el.remove());
+  const clean = () => { document.querySelectorAll('#app ' + sel.split(',').join(',#app ')).forEach(el => el.remove()); document.querySelectorAll('#app input[onchange*="mapUpload"],#app input[onchange*="mapImport"]').forEach(i => { const b = i.previousElementSibling; if(b && b.tagName==='BUTTON') b.remove(); i.remove(); }); };
   new MutationObserver(clean).observe($('#app'), {childList:true, subtree:true}); clean();
 }
 </script>
