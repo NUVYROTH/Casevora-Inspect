@@ -673,6 +673,7 @@ main:has(.split){max-width:1320px}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}.qgrid figure{margin:0;border:1px dashed #999;border-radius:8px;padding:6px;background:#fff}.qgrid img{width:100%;display:block}
 #side .nb{margin-left:auto;background:#c0392b;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;min-width:8px}#side .nb:empty{display:none}
 body.sh-wait #side button[data-v]{display:none}
+.ldlock{opacity:.85}.ldlock .pzone,.ldlock .phrases,.ldlock .x,.ldlock .combo-btn{display:none}.ldlock h2::after{content:'（只能看）';font-size:13px;font-weight:400;color:#8a7d6a;margin-left:6px}
 </style>
 </head>
 <body>
@@ -726,10 +727,12 @@ function loadAll(){
 }
 function loadTombs(){ try{ return JSON.parse(localStorage.getItem(KEY_T)) || []; }catch(e){ return []; } }
 function persistAll(){
+  if(SH.on){ try{ localStorage.setItem(KEY_T, JSON.stringify(tombs)); }catch(e){} shCasePush(); return true; }
   try{ localStorage.setItem(KEY, JSON.stringify(records)); localStorage.setItem(KEY_T, JSON.stringify(tombs)); return true; }
   catch(e){ say('儲存失敗！\n瀏覽器的儲存空間可能已滿。請先「下載備份」。'); return false; }
 }
 function persist(){
+  if(SH.on){ shCasePush(); return true; }
   try{ localStorage.setItem(KEY, JSON.stringify(records)); return true; }
   catch(e){
     say('儲存失敗！\n瀏覽器的儲存空間可能已滿（通常是照片太多）。\n請刪除部分照片，或先「下載備份」後刪除舊的已結案紀錄。');
@@ -1039,7 +1042,7 @@ async function showList(){
         <div class="ptitle big"><h1>衛生缺失管理工作台</h1><div class="eyebrow eb2">HYGIENE INSPECTION MANAGEMENT</div><span class="muted">從巡檢發現、改善追蹤到複查結案，讓每一筆缺失都有紀錄、有進度、有結果。</span></div>
         <span class="lbadge">● 本機資料模式</span>
       </div>
-      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?'缺失案件：本機儲存 · 僅在此裝置此瀏覽器有效 · 定期下載備份（稽核紀錄、廠區地圖、照片已是共用資料，分享名單上的人看得到）':'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 擁有者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>缺失清單</b></div>
         <div class="ptools">
@@ -1127,9 +1130,9 @@ const GUIDES = {
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
       `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等擁有者設定身分」，什麼都不能按。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('品管')}${gB('組長')}`)),
-      `<p><b>品管</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>組長</b>：只看到「🧾 自主稽核」，只能做自己單位區域的自主稽核；看不到缺失清單和廠區地圖（第 2 階段會開放看自己單位的缺失）。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
+      `<p><b>品管</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
-      `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前做的稽核紀錄，按「搬到共用」${gN(2)}放到共用資料。</p>`)
+      `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
   record: { t:'缺失單使用說明（新增／編輯衛生缺失）', steps:() => [...GUIDES.list.steps().slice(0,5),
     gStep(6,'返回、存檔', gC(gR(`${gB('← 回廠區地圖',{hl:1,n:1})}`)+gR(`${gB('儲存',{dk:1,n:2})}${gB('返回清單')}`)),
@@ -1335,7 +1338,7 @@ function flowHTML(){
   return `<div class="card"><div class="flowh"><div><b>標準處理流程</b><br><span>用一致流程管理每一筆缺失</span></div><button onclick="openGuide()">查看作業指南 →</button></div>
     <div class="fsteps">${S.map(([t,d],i)=>`<div class="fstep"><div class="fno">STEP ${String(i+1).padStart(2,'0')}</div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>`;
 }
-function setSide(v){ document.querySelectorAll('#side button[data-v]').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); document.body.classList.toggle('wide', v==='map'); }
+function setSide(v){ SH.side = v; document.querySelectorAll('#side button[data-v]').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); document.body.classList.toggle('wide', v==='map'); }
 function tab(k, t, n){ return `<button class="${listFilter===k?'on':''}" onclick="listFilter='${k}';listPage=1;showList()">${t}（${n}）</button>`; }
 
 /* 負責單位篩選：選項＝常用選項的單位＋案件裡出現過的單位（「、」拆開）；「生產課／打漿組」選生產課或打漿組都找得到 */
@@ -2510,7 +2513,7 @@ function restore(input){
       const old = records, oldT = tombs.slice();
       const next = [...incoming, ...inTrash].map(r=>Object.assign(blankRecord(), migrate(r)));
       if(PH.ok){ try{ await phMoveOut(next); }catch(e){ say('照片存不進去，瀏覽器的儲存空間可能已滿，還原已取消，目前資料沒有變動。'); return; } }
-      records = next;
+      if(SH.on){ const ids = new Set(next.map(r=>r.id)); records = records.filter(r=>!ids.has(r.id)).concat(next); } else records = next;
       const have = new Set(tombs.map(t=>t.id));
       (Array.isArray(data.tombs)?data.tombs:[]).forEach(t=>{ if(t && t.id && !have.has(t.id)) tombs.push(t); });
       if(!persistAll()){ records = old; tombs = oldT; return; }
@@ -5439,7 +5442,7 @@ function renderStats(){
         <div class="ptitle big"><h1>統計分析</h1><span class="muted">衛生缺失依月／季／年統計</span></div>
         <span class="lbadge">● 本機資料模式</span>
       </div>
-      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?'缺失案件：本機儲存 · 僅在此裝置此瀏覽器有效 · 定期下載備份（稽核紀錄、廠區地圖、照片已是共用資料，分享名單上的人看得到）':'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 擁有者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>統計分析</b></div>
         <div class="ptools"><button class="lite" id="wordBtn" onclick="dlStatsWord()">下載 Word 報表</button>${inClaude()?'':'<button class="lite" onclick="printStats()">列印／存成 PDF</button>'}</div>
@@ -5596,7 +5599,7 @@ async function printReport(){
    注意：組長／品管的差別是「畫面上不給按」，平台只分得出擁有者與其他人。
    ========================================================= */
 const APP_URL = '';  /* 產生 claude.ai 版時由 tools/build_claude_html.py 填入網址（QR 用） */
-const SH = { on:false, db:null, user:null, assets:null, uid:'', name:'', owner:false, role:null, roles:{}, reqs:[], mapRaw:'', mapMeta:null, audRaw:new Map(), phm:new Map(), err:0, names:{} };
+const SH = { on:false, db:null, user:null, assets:null, uid:'', name:'', owner:false, role:null, roles:{}, reqs:[], mapRaw:'', mapMeta:null, audRaw:new Map(), caseRaw:new Map(), side:'', phm:new Map(), err:0, names:{} };
 const isLead = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='lead';
 const canSet = () => !SH.on || SH.owner;
 const ROLE_T = { qa:'品管', lead:'組長' };
@@ -5619,6 +5622,9 @@ async function shBoot(){
   db.doc('cfg/map').onSnapshot(s => { if(SH.owner) return; const m = s.exists ? s.data() : null; if(m && (!SH.mapMeta || m.v!==SH.mapMeta.v)) shMapLoad(m).then(ok => { if(ok) shRerender(); }); }, ()=>{});
   db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; if(JSON.stringify(r)!==JSON.stringify(SH.role)) say('擁有者調整了你的身分，請重新整理頁面。'); } else if($('#teamPage')) renderTeam(); }, ()=>{});
   if(SH.owner) db.collection('req').onSnapshot(s => { SH.reqs = s.docs.map(d => ({id:d.id, at:(d.data()||{}).at||0})).filter(x => !SH.roles[x.id]); shBadge(); if($('#teamPage')) renderTeam(); }, ()=>{});
+  /* 缺失案件：大家共用，一件一份；組長只拿到自己單位的 */
+  await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
+    db.collection('case').onSnapshot(s => { shCaseApply(s.docs); if(first){ first = false; clearTimeout(t); ok(); } else shRerender(); }, () => { if(first){ first = false; clearTimeout(t); ok(); } }); });
   /* 稽核紀錄：大家共用，一筆一份 */
   await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
     db.collection('aud').onSnapshot(s => { shAudApply(s.docs); if(first){ first = false; clearTimeout(t); ok(); } else shRerender(); }, () => { if(first){ first = false; clearTimeout(t); ok(); } }); });
@@ -5679,9 +5685,33 @@ function shAudPush(){
   for(const [id, s] of now) if(SH.audRaw.get(id) !== s){ SH.audRaw.set(id, s); SH.db.doc('aud/'+id).set(JSON.parse(s)).catch(shErr); }
   for(const id of [...SH.audRaw.keys()]) if(!now.has(id)){ SH.audRaw.delete(id); SH.db.doc('aud/'+id).delete().catch(shErr); }
 }
+/* 缺失案件 */
+function leadSees(r){ const u = nkey(SH.role && SH.role.unit || ''); if(!u) return false;
+  return [r.ownerDept, r.improveDept].some(d => String(d||'').split(/[、,，\/／]/).some(x => { x = nkey(x.trim()); return x && x!=='其它' && (x.includes(u) || u.includes(x)); })); }
+function shCaseApply(docs){
+  SH.caseRaw = new Map(); const list = [];
+  docs.forEach(d => { const v = d.data(); if(v && v.id && (!isLead() || leadSees(v))){ const r = Object.assign(blankRecord(), migrate(JSON.parse(JSON.stringify(v)))); SH.caseRaw.set(d.id, JSON.stringify(r)); list.push(r); } });
+  records = list;
+}
+function shCasePush(){
+  const now = new Map(records.map(r => [r.id, r]));
+  for(const [id, r] of now){
+    if(!id) continue;
+    const str = JSON.stringify(r), old = SH.caseRaw.get(id); if(old === str) continue;
+    SH.caseRaw.set(id, str);
+    if(old){ const o = JSON.parse(old), ch = {}; new Set([...Object.keys(o), ...Object.keys(r)]).forEach(k => { if(JSON.stringify(o[k]) !== JSON.stringify(r[k])) ch[k] = r[k]===undefined ? null : r[k]; });
+      SH.db.doc('case/'+id).update(JSON.parse(JSON.stringify(ch))).catch(shErr); }
+    else SH.db.doc('case/'+id).set(JSON.parse(str)).catch(shErr);
+  }
+  if(!isLead()) for(const id of [...SH.caseRaw.keys()]) if(!now.has(id)){ SH.caseRaw.delete(id); SH.db.doc('case/'+id).delete().catch(shErr); }
+}
 /* 別人改了資料時，畫面沒有在編輯就重畫 */
 function shRerender(){
-  if(dirty || (AUD && !AUD.id)) return;
+  if(dirty || cur || (AUD && !AUD.id)) return;
+  const y = window.scrollY, back = () => setTimeout(() => window.scrollTo(0, y), 0);
+  if(SH.side==='list' && $('#lq')){ showList().then(back); return; }
+  if(SH.side==='stats'){ showStats(); back(); return; }
+  if(SH.side==='trash'){ showTrash(); back(); return; }
   if($('#leadHome')) renderLead();
   else if($('#mapView') && !(MV.mode==='edit')) renderMap();
   else if($('#auList') && AUD && AUD.id){ const au = AUDITS.find(x=>x.id===AUD.id); if(au) auditView(au.id); }
@@ -5714,9 +5744,9 @@ function shNav(){
   if(foot) foot.innerHTML = `<b>CASEVORAS HYGIENE</b><br>${SH.owner?'擁有者':SH.role?esc(ROLE_T[SH.role.r]||'')+(SH.role.unit?'・'+esc(SH.role.unit):''):''}・共用資料模式<br>v16`;
   const help = side.querySelector('button[data-v="help"]');
   if(isLead()){
-    side.querySelectorAll('button[data-v]').forEach(b => { if(b.dataset.v!=='help') b.remove(); });
-    help.insertAdjacentHTML('beforebegin', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button><span class="spacer"></span>`);
-    side.querySelector('.spacer:not(:last-of-type)')?.remove();
+    side.querySelectorAll('button[data-v]').forEach(b => { if(b.dataset.v!=='help' && b.dataset.v!=='list') b.remove(); });
+    const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.innerHTML = '<span class="ic">📋</span>我的單位缺失';
+    side.querySelector('button[data-v="list"]').insertAdjacentHTML('beforebegin', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
   }
   if(SH.owner){ const o = side.querySelector('button[data-v="opts"]'); o.insertAdjacentHTML('afterend', `<button data-v="team" id="teamBtn" onclick="showTeam()"><span class="ic">👥</span>人員設定<b class="nb"></b></button>`); shBadge(); }
   document.body.classList.toggle('sh-ro', !SH.owner);
@@ -5772,7 +5802,7 @@ async function renderTeam(){
   const rs = Object.entries(SH.roles), rq = SH.reqs;
   await teamNames(rs.map(x=>x[0]).concat(rq.map(x=>x.id)));
   const nm = id => SH.names[id] || '（看不到名字）', U = teamUnits();
-  const localA = loadAudits().filter(a => !SH.audRaw.has(a.id));
+  const localA = loadAudits().filter(a => !SH.audRaw.has(a.id)), localC = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   let use = ''; try{ if(SH.assets){ const u = (await SH.assets.list()).usage; use = `照片空間：已用 ${u.files} 張、${(u.bytes/1048576).toFixed(1)} MB；上限 ${u.maxFiles} 張、${Math.round(u.maxBytes/1048576)} MB`; } }catch(e){}
   $('#app').innerHTML = `<div id="teamPage">
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是品管、誰是哪個單位的組長；只有你（擁有者）看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
@@ -5791,7 +5821,7 @@ async function renderTeam(){
     <div class="card"><h2 style="margin-top:0">☁️ 共用資料</h2>
       <p class="small">${use || '照片空間：讀不到'}</p>
       ${localA.length ? `<p>這台電腦還有 <b>${localA.length}</b> 筆舊的稽核紀錄沒放到共用。<button class="primary" onclick="teamMoveAud()">搬到共用</button></p>` : '<p class="small muted">這台電腦的稽核紀錄都已經在共用資料裡。</p>'}
-      <p class="small muted">缺失案件目前仍只存在你這台電腦（第 2 階段才改成共用）。</p>
+      ${localC.length ? `<p>這台電腦還有 <b>${localC.length}</b> 筆缺失案件沒放到共用。<button class="primary" onclick="teamMoveCases()">搬到共用</button></p>` : '<p class="small muted">這台電腦的缺失案件都已經在共用資料裡。</p>'}
     </div></div>`;
   document.querySelectorAll('#teamPage .trow .tn').forEach((el,i) => { el.textContent = nm(rq[i].id); });
   document.querySelectorAll('#teamPage .ttbl .tn').forEach((el,i) => { el.textContent = nm(rs[i][0]); });
@@ -5820,6 +5850,21 @@ async function teamMoveAud(){
   try{
     for(const au of list){ for(const r of au.results) for(const p of (r.photos||[])) if(isRef(p) && !(await shPhHas(p))){ const d = await phGet(p); if(d) await shPhUp(p, d); }
       SH.audRaw.set(au.id, JSON.stringify(au)); await SH.db.doc('aud/'+au.id).set(au); }
+    flash(`已搬 ${list.length} 筆到共用`);
+  }catch(e){ shErr(e); }
+  renderTeam();
+}
+async function teamMoveCases(){
+  const list = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
+  if(!list.length) return;
+  if(!(await ask(`把這台電腦的 ${list.length} 筆缺失案件（含照片、最近刪除）放到共用資料？\n放上去後，擁有者、品管看得到全部，組長看得到自己單位的。`))) return;
+  flash('搬移中，請不要關閉頁面…');
+  try{
+    for(const r0 of list){ const r = Object.assign(blankRecord(), migrate(r0));
+      for(const f of ['photos','improvePhotos']) for(let i=0;i<(r[f]||[]).length;i++){ const p = r[f][i];
+        if(typeof p==='string' && p.startsWith('data:')){ const id = phNewId(); await phPut(id, p); r[f][i] = id; }
+        else if(isRef(p) && !(await shPhHas(p))){ const d = await phGet(p); if(d) await shPhUp(p, d); } }
+      SH.caseRaw.set(r.id, JSON.stringify(r)); await SH.db.doc('case/'+r.id).set(JSON.parse(JSON.stringify(r))); records.push(r); }
     flash(`已搬 ${list.length} 筆到共用`);
   }catch(e){ shErr(e); }
   renderTeam();
@@ -5889,11 +5934,17 @@ async function qrWord(){
   if(isLead()){ showLead(); return; }
   showList();
 })();
+/* 組長打開缺失單：只有③實際改善情形可以填，其他區塊只能看 */
+function leadLock(){
+  if(!isLead() || !cur) return;
+  document.querySelectorAll('#app .card').forEach(c => { const n = c.querySelector(':scope > h2 .no'); if(!n || n.textContent.trim()==='3') return;
+    c.classList.add('ldlock'); c.querySelectorAll('input,textarea,select,button').forEach(el => { if(!el.disabled) el.disabled = true; }); });
+}
 /* 共用模式：不是擁有者的人，把「改設定」的按鈕拿掉（組長再拿掉刪除、建立缺失） */
 function shRO(){
   if(!SH.on || SH.owner) return;
-  const sel = [`[onclick*="MV.mode='edit'"]`, '[onclick*="mapEditRange"]', '[onclick*="auditItemEdit"]', '[onclick*="auditItemDel"]', '[onclick*="auditSample"]'].concat(isLead() ? ['[onclick*="auditDelete"]', '[onclick*="auditDefect"]'] : []).join(',');
-  const clean = () => { document.querySelectorAll('#app ' + sel.split(',').join(',#app ')).forEach(el => el.remove()); document.querySelectorAll('#app input[onchange*="mapUpload"],#app input[onchange*="mapImport"]').forEach(i => { const b = i.previousElementSibling; if(b && b.tagName==='BUTTON') b.remove(); i.remove(); }); };
+  const sel = [`[onclick*="MV.mode='edit'"]`, '[onclick*="mapEditRange"]', '[onclick*="auditItemEdit"]', '[onclick*="auditItemDel"]', '[onclick*="auditSample"]', '[onclick*="restoreFile"]'].concat(isLead() ? ['[onclick*="auditDelete"]', '[onclick*="auditDefect"]', '[onclick="openRecord()"]', '[onclick*="showTrash"]', '[onclick*="backup()"]', '#listDel', '[onclick*="deleteOne"]', '[onclick*="deleteRecord"]'] : []).join(',');
+  const clean = () => { document.querySelectorAll('#app ' + sel.split(',').join(',#app ')).forEach(el => el.remove()); document.querySelectorAll('#app input[onchange*="mapUpload"],#app input[onchange*="mapImport"]').forEach(i => { const b = i.previousElementSibling; if(b && b.tagName==='BUTTON') b.remove(); i.remove(); }); leadLock(); };
   new MutationObserver(clean).observe($('#app'), {childList:true, subtree:true}); clean();
 }
 </script>
