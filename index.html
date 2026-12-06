@@ -6026,7 +6026,10 @@ function mlOffer(rs, kind){
     <div class="row mlvia" style="margin-top:8px;flex-wrap:wrap">${[['gmail','📧 用 Gmail 寫信'],['outlook','📧 用 Outlook 寫信'],['app','郵件軟體']].map(([k,t]) => `<a class="btn ${k===pick?'primary':'lite'}" data-k="${k}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>`;
   const to0 = mlTo(kind, rs); m.querySelector('.mlto').value = to0.join(', '); m.querySelector('.mlnone').hidden = !!to0.length; m.querySelector('.mlsj').textContent = subj;
   m.querySelector('.mlbd').value = body;
-  m.querySelectorAll('.mlvia a').forEach(a => { a.href = '#'; a.addEventListener('click', e => { const to = list(); if(!to.length || to.some(x => !MAIL_RE.test(x))){ e.preventDefault(); say(to.length ? 'Email 格式不對，請檢查收件人。' : '請先填收件人。'); return; } a.href = H[a.dataset.k](to); try{ localStorage.setItem('qaHygieneTracker_v1_mailVia', a.dataset.k); }catch(e){} setTimeout(close, 800); }); });
+  /* 連結網址要先放好（claude.ai 在按下的當下就讀網址），收件人一改就跟著更新 */
+  const setHref = () => { const to = list(); m.querySelectorAll('.mlvia a').forEach(a => { a.href = H[a.dataset.k](to); }); };
+  m.querySelector('.mlto').addEventListener('input', setHref); setHref();
+  m.querySelectorAll('.mlvia a').forEach(a => { a.addEventListener('click', e => { const to = list(); if(!to.length || to.some(x => !MAIL_RE.test(x))){ e.preventDefault(); e.stopImmediatePropagation(); say(to.length ? 'Email 格式不對，請檢查收件人。' : '請先填收件人。'); return; } try{ localStorage.setItem('qaHygieneTracker_v1_mailVia', a.dataset.k); }catch(e){} setTimeout(close, 800); }); });
   const close = () => m.remove();
   m.querySelector('.mlno').onclick = close;
   m.querySelector('.mlcp').onclick = () => { const t = `收件人：${list().join(', ')}\n主旨：${subj}\n\n${body}`, msg = m.querySelector('.mlmsg'), ok = () => msg.textContent = '已複製，貼到公司信箱寄出就好。';
