@@ -3409,7 +3409,8 @@ async function auditsRestore(list){
   if(!Array.isArray(list)) return;
   const next = JSON.parse(JSON.stringify(list.filter(x=>x && x.id && Array.isArray(x.results))));
   for(const au of next) for(const r of au.results){ r.photos = r.photos || []; for(let k=0;k<r.photos.length;k++){ const p = r.photos[k]; if(typeof p==='string' && p.startsWith('data:')){ const id = phNewId(); await phPut(id, p); r.photos[k] = id; } } }
-  AUDITS = next; saveAudits();
+  if(SH.on){ const ids = new Set(next.map(x=>x.id)); AUDITS = AUDITS.filter(x=>!ids.has(x.id)).concat(next); } else AUDITS = next;
+  saveAudits();
 }
 
 /* ---------- 廠區地圖（第三期）：風險顏色、重複缺失、地圖統計、參考照片 ---------- */
@@ -5613,7 +5614,7 @@ async function shBoot(){
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
   const got = await shMapLoad();
-  if(SH.owner){ shMapPush(); }
+  if(SH.owner) await shMapOwnerSync(got);
   else if(!got){ MAPD = loadMap('{}'); }
   db.doc('cfg/map').onSnapshot(s => { if(SH.owner) return; const m = s.exists ? s.data() : null; if(m && (!SH.mapMeta || m.v!==SH.mapMeta.v)) shMapLoad(m).then(ok => { if(ok) shRerender(); }); }, ()=>{});
   db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; if(JSON.stringify(r)!==JSON.stringify(SH.role)) say('擁有者調整了你的身分，請重新整理頁面。'); } else if($('#teamPage')) renderTeam(); }, ()=>{});
@@ -5635,6 +5636,19 @@ async function shMapLoad(meta){
     return true;
   }catch(e){ return false; }
 }
+/* 擁有者換手機、換瀏覽器時，這台的地圖可能是空的：不能拿空的蓋掉共用的 */
+const KEY_MSV = 'qaHygieneTracker_v1_mapSyncV';
+function shMsv(v){ try{ if(v===undefined) return localStorage.getItem(KEY_MSV)||''; localStorage.setItem(KEY_MSV, v); }catch(e){ return ''; } }
+function shUseShared(){ MAPD = loadMap(SH.mapRaw); try{ localStorage.setItem(KEY_M, SH.mapRaw); }catch(e){} shMsv(SH.mapMeta.v); }
+async function shMapOwnerSync(got){
+  const empty = !(MAPD.maps||[]).length && !(MAPD.areas||[]).length;
+  if(!got){ if(!empty) await shMapPush(); return; }
+  if(JSON.stringify(MAPD) === SH.mapRaw){ shMsv(SH.mapMeta.v); return; }
+  if(empty){ shUseShared(); return; }
+  if(shMsv() === SH.mapMeta.v){ await shMapPush(); return; }
+  const useShared = await dialog('這台電腦的廠區地圖，跟共用資料裡的不一樣。\n要用哪一份？\n\n・用共用的：這台電腦的地圖換成共用的（建議，換新電腦／手機時選這個）\n・用這台電腦的：把這台的地圖上傳，蓋掉共用的', '用共用的', '用這台電腦的');
+  if(useShared) shUseShared(); else await shMapPush();
+}
 let shMapT = 0, shMapBusy = false;
 function shMapQueue(){ if(!SH.on || !SH.owner) return; clearTimeout(shMapT); shMapT = setTimeout(shMapPush, 1500); }
 async function shMapPush(){
@@ -5648,7 +5662,7 @@ async function shMapPush(){
     for(let i=0;i<n;i++) await SH.db.doc(`cfg/map_${v}_${i}`).set({s:s.slice(i*CH, (i+1)*CH)});
     const meta = {v, n, len:s.length, at:Date.now()};
     await SH.db.doc('cfg/map').set(meta);
-    SH.mapMeta = meta; SH.mapRaw = s;
+    SH.mapMeta = meta; SH.mapRaw = s; shMsv(v);
     if(old && old.v) for(let i=0;i<old.n;i++) SH.db.doc(`cfg/map_${old.v}_${i}`).delete().catch(()=>{});
   }catch(e){ shErr(e); }
   shMapBusy = false;
@@ -5688,9 +5702,8 @@ async function shPhGet(id){
     let a = SH.phm.get(id);
     if(!a){ const d = await SH.db.doc('phm/'+id).get(); a = d.exists ? (d.data()||{}).a : ''; if(a) SH.phm.set(id, a); }
     if(!/^[0-9a-f]{32}$/.test(a||'')) return '';
-    const r = await fetch('/_blob/'+a); if(!r.ok) return '';
-    const b = await r.blob();
-    return await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(''); fr.readAsDataURL(b); });
+    try{ const r = await fetch('/_blob/'+a); if(r.ok){ const b = await r.blob(); const v = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => ok(''); fr.readAsDataURL(b); }); if(v) return v; } }catch(e){}
+    return await new Promise(ok => { const im = new Image(); im.onload = () => { try{ const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); ok(c.toDataURL('image/jpeg', 0.9)); }catch(e){ ok(''); } }; im.onerror = () => ok(''); im.src = '/_blob/'+a; });
   }catch(e){ return ''; }
 }
 /* 介面：左側選單、狀態標籤 */
