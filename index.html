@@ -1042,7 +1042,7 @@ async function showList(){
         <div class="ptitle big"><h1>衛生缺失管理工作台</h1><div class="eyebrow eb2">HYGIENE INSPECTION MANAGEMENT</div><span class="muted">從巡檢發現、改善追蹤到複查結案，讓每一筆缺失都有紀錄、有進度、有結果。</span></div>
         <span class="lbadge">● 本機資料模式</span>
       </div>
-      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 擁有者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>缺失清單</b></div>
         <div class="ptools">
@@ -1122,15 +1122,15 @@ const GUIDES = {
     gStep(3,'寫說明、拍照', gC(gR(`${gIn('現場稽核發現：排水溝末端有殘渣（假）',1)}`)+gR(`${gB('📸 開相機拍照',{hl:1,n:1})}${gB('🖼 從相簿選')}`)),
       `<p>不合格、觀察事項：寫看到什麼、在哪裡（<b>不寫人名</b>），按「📸 開相機拍照」${gN(1)}。照片會上傳到共用的照片空間。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
     gStep(4,'儲存', gC(gR(`${gB('💾 儲存稽核紀錄',{dk:1,hl:1,n:1})}`)),
-      `<p>按「💾 儲存稽核紀錄」${gN(1)}。紀錄存在 claude.ai 的共用資料，品管和擁有者馬上看得到；卡片上會更新「今年自主稽核幾次、最近一次」。</p>`)
+      `<p>按「💾 儲存稽核紀錄」${gN(1)}。紀錄存在 claude.ai 的共用資料，品管人員和管理者馬上看得到；卡片上會更新「今年自主稽核幾次、最近一次」。</p>`)
   ]},
-  team: { t:'人員設定怎麼用（只有擁有者看得到）', steps:() => [
+  team: { t:'人員設定怎麼用（只有管理者、授權者看得到）', steps:() => [
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（品管人員／管衛人員／組長）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等擁有者設定身分」，什麼都不能按。</p>`),
-    gStep(3,'各身分能做什麼', gC(gR(`${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
-      `<p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（授權者／品管人員／管衛人員／組長；授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p>`),
+    gStep(3,'各身分能做什麼', gC(gR(`${gB('授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
+      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p><b>授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
@@ -2538,7 +2538,7 @@ function loadMap(raw){ let o = {}; try{ o = JSON.parse(raw!==undefined ? raw : (
   const A = k => Array.isArray(o[k]) ? o[k] : [];
   return { maps:A('maps'), areas:A('areas'), locs:A('locs'), items:A('items'), zones:A('zones'), flows:A('flows'), marks:A('marks'), frags:A('frags'), pests:A('pests'), fragCfg:o.fragCfg||{}, colors:o.colors||{}, zoneAlpha:o.zoneAlpha, zoneMul:o.zoneMul, pestCustom:A('pestCustom'), pestCodeV:o.pestCodeV }; }
 let MAPD = loadMap();
-function saveMap(){ if(SH.on && !SH.owner){ say('廠區地圖、稽核重點只有擁有者能修改。'); shMapRevert(); return false; } try{ localStorage.setItem(KEY_M, JSON.stringify(MAPD)); shMapQueue(); return true; }catch(e){ say('廠區地圖存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
+function saveMap(){ if(SH.on && !canSet()){ say('廠區地圖、稽核重點只有管理者、授權者能修改。'); shMapRevert(); return false; } try{ localStorage.setItem(KEY_M, JSON.stringify(MAPD)); shMapQueue(); return true; }catch(e){ say('廠區地圖存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
 const mapUid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const MV = { mapId:'', mode:'view', tool:'', zoom:1, sel:null };
 let REP = new Set();
@@ -2696,7 +2696,7 @@ function mapScaleUpd(){ const i = $('#mapInner'); if(i) i.style.setProperty('--m
 window.addEventListener('resize', () => { if(!$('#mapInner')) return; if(mapZoomMode()==='screen') mapFitScreen(true); else mapScaleUpd(); });
 
 function mapGuideHTML(){
-  return guideBox('map', `<div class="notice warn small" style="margin:10px 0 0"><b>注意：</b>${SH.on ? `地圖、平面圖、稽核紀錄和照片是<b>共用資料</b>，存在 claude.ai，分享名單上的人都看得到；${SH.owner?'只有你（擁有者）能改地圖、區域和稽核重點，你改完約 2 秒會自動更新給大家。':'地圖、區域和稽核重點只有擁有者能改，你可以查看、做稽核。'}平面圖屬公司內部資料，不會送給 AI；` : `地圖和平面圖只存在<b>此裝置此瀏覽器</b>，不會自動同步到其他電腦，請定期「下載備份」。平面圖屬公司內部資料，不會上傳也不會送給 AI；`}截圖給別人前請先確認可以外流。畫區域建議用電腦，手機適合查看。</div>`);
+  return guideBox('map', `<div class="notice warn small" style="margin:10px 0 0"><b>注意：</b>${SH.on ? `地圖、平面圖、稽核紀錄和照片是<b>共用資料</b>，存在 claude.ai，分享名單上的人都看得到；${canSet()?'只有管理者、授權者能改地圖、區域和稽核重點，改完約 2 秒會自動更新給大家。':'地圖、區域和稽核重點只有管理者、授權者能改，你可以查看、做稽核。'}平面圖屬公司內部資料，不會送給 AI；` : `地圖和平面圖只存在<b>此裝置此瀏覽器</b>，不會自動同步到其他電腦，請定期「下載備份」。平面圖屬公司內部資料，不會上傳也不會送給 AI；`}截圖給別人前請先確認可以外流。畫區域建議用電腦，手機適合查看。</div>`);
 }
 /* 右邊資料面板 */
 function mapRecTable(rs){
@@ -5442,7 +5442,7 @@ function renderStats(){
         <div class="ptitle big"><h1>統計分析</h1><span class="muted">衛生缺失依月／季／年統計</span></div>
         <span class="lbadge">● 本機資料模式</span>
       </div>
-      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 擁有者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      <div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>統計分析</b></div>
         <div class="ptools"><button class="lite" id="wordBtn" onclick="dlStatsWord()">下載 Word 報表</button>${inClaude()?'':'<button class="lite" onclick="printStats()">列印／存成 PDF</button>'}</div>
@@ -5603,9 +5603,11 @@ const SH = { on:false, db:null, user:null, assets:null, uid:'', name:'', owner:f
 const isLead = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='lead';
 const isHyg = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='hyg';
 const isLim = () => isLead() || isHyg();  /* 組長、管衛：缺失只能填③、只能匯出 */
-const canSet = () => !SH.on || SH.owner;
-const ROLE_T = { qa:'品管人員', lead:'組長', hyg:'管衛人員' };
-function shErr(e){ if(SH.err++ < 3) say('共用資料存不進去' + (e && e.code==='quota_exceeded' ? '：共用空間已滿，請通知擁有者。' : e && e.code==='not_granted' ? '：你的分享權限不能寫入，請擁有者把你設成「編輯者」。' : '，請檢查網路後再試一次。')); }
+const isAuth = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='auth';
+const isMgr = () => SH.on && (SH.owner || isAuth());   /* 管理者（擁有者）＋授權者：可以改地圖、人員設定、匯入 */
+const canSet = () => !SH.on || SH.owner || isAuth();
+const ROLE_T = { auth:'授權者', qa:'品管人員', hyg:'管衛人員', lead:'組長' };
+function shErr(e){ if(SH.err++ < 3) say('共用資料存不進去' + (e && e.code==='quota_exceeded' ? '：共用空間已滿，請通知管理者。' : e && e.code==='not_granted' ? '：你的分享權限不能寫入，請管理者把你設成「編輯者」。' : '，請檢查網路後再試一次。')); }
 async function shBoot(){
   if(typeof claude==='undefined' || !claude || !claude.use) return '';
   let db = null; try{ db = await claude.use('db'); }catch(e){}
@@ -5619,11 +5621,13 @@ async function shBoot(){
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
   const got = await shMapLoad();
-  if(SH.owner) await shMapOwnerSync(got);
+  if(canSet()) await shMapOwnerSync(got);
   else if(!got){ MAPD = loadMap('{}'); }
-  db.doc('cfg/map').onSnapshot(s => { if(SH.owner) return; const m = s.exists ? s.data() : null; if(m && (!SH.mapMeta || m.v!==SH.mapMeta.v)) shMapLoad(m).then(ok => { if(ok) shRerender(); }); }, ()=>{});
-  db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; if(JSON.stringify(r)!==JSON.stringify(SH.role)) say('擁有者調整了你的身分，請重新整理頁面。'); } else if($('#teamPage')) renderTeam(); }, ()=>{});
-  if(SH.owner) db.collection('req').onSnapshot(s => { SH.reqs = s.docs.map(d => ({id:d.id, at:(d.data()||{}).at||0})).filter(x => !SH.roles[x.id]); shBadge(); if($('#teamPage')) renderTeam(); }, ()=>{});
+  db.doc('cfg/map').onSnapshot(s => { const m = s.exists ? s.data() : null; if(!m || (SH.mapMeta && m.v===SH.mapMeta.v)) return;
+    if(canSet()){ if(shMapBusy || !SH.mapMeta || shMsv()!==SH.mapMeta.v) return; shMapLoad(m).then(ok => { if(ok){ shUseShared(); if(!(MV.mode==='edit' && $('#mapView'))) shRerender(); } }); }
+    else shMapLoad(m).then(ok => { if(ok) shRerender(); }); }, ()=>{});
+  db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; if(JSON.stringify(r)!==JSON.stringify(SH.role)) say('管理者調整了你的身分，請重新整理頁面。'); } if(isMgr() && $('#teamPage')) renderTeam(); }, ()=>{});
+  if(isMgr()) db.collection('req').onSnapshot(s => { SH.reqs = s.docs.map(d => ({id:d.id, at:(d.data()||{}).at||0})).filter(x => !SH.roles[x.id]); shBadge(); if($('#teamPage')) renderTeam(); }, ()=>{});
   /* 缺失案件：大家共用，一件一份；組長只拿到自己單位的 */
   await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
     db.collection('case').onSnapshot(s => { shCaseApply(s.docs); if(first){ first = false; clearTimeout(t); ok(); } else shRerender(); }, () => { if(first){ first = false; clearTimeout(t); ok(); } }); });
@@ -5640,7 +5644,7 @@ async function shMapLoad(meta){
     let s = ''; for(let i=0;i<meta.n;i++){ const d = await SH.db.doc(`cfg/map_${meta.v}_${i}`).get(); s += (d.exists && (d.data()||{}).s) || ''; }
     if(s.length !== meta.len) return false;
     SH.mapMeta = meta; SH.mapRaw = s;
-    if(!SH.owner) MAPD = loadMap(s);
+    if(!canSet()) MAPD = loadMap(s);
     return true;
   }catch(e){ return false; }
 }
@@ -5658,9 +5662,9 @@ async function shMapOwnerSync(got){
   if(useShared) shUseShared(); else await shMapPush();
 }
 let shMapT = 0, shMapBusy = false;
-function shMapQueue(){ if(!SH.on || !SH.owner) return; clearTimeout(shMapT); shMapT = setTimeout(shMapPush, 1500); }
+function shMapQueue(){ if(!SH.on || !canSet()) return; clearTimeout(shMapT); shMapT = setTimeout(shMapPush, 1500); }
 async function shMapPush(){
-  if(!SH.on || !SH.owner) return;
+  if(!SH.on || !canSet()) return;
   if(shMapBusy){ shMapQueue(); return; }
   const s = JSON.stringify(MAPD); if(s === SH.mapRaw) return;
   shMapBusy = true;
@@ -5743,7 +5747,7 @@ function shBadge(){ const b = $('#teamBtn'); if(b) b.querySelector('.nb').textCo
 function shNav(){
   const side = $('#side'); if(!side) return;
   const foot = side.querySelector('.sfoot');
-  if(foot) foot.innerHTML = `<b>CASEVORAS HYGIENE</b><br>${SH.owner?'擁有者':SH.role?esc(ROLE_T[SH.role.r]||'')+(SH.role.unit?'・'+esc(SH.role.unit):''):''}・共用資料模式<br>v16`;
+  if(foot) foot.innerHTML = `<b>CASEVORAS HYGIENE</b><br>${SH.owner?'管理者':SH.role?esc(ROLE_T[SH.role.r]||'')+(SH.role.unit?'・'+esc(SH.role.unit):''):''}・共用資料模式<br>v16`;
   const help = side.querySelector('button[data-v="help"]');
   if(isLead()){
     side.querySelectorAll('button[data-v]').forEach(b => { if(b.dataset.v!=='help' && b.dataset.v!=='list') b.remove(); });
@@ -5753,8 +5757,8 @@ function shNav(){
   if(isHyg()){
     side.querySelectorAll('button[data-v]').forEach(b => { if(!['help','list','stats'].includes(b.dataset.v)) b.remove(); });
   }
-  if(SH.owner){ const o = side.querySelector('button[data-v="opts"]'); o.insertAdjacentHTML('afterend', `<button data-v="team" id="teamBtn" onclick="showTeam()"><span class="ic">👥</span>人員設定<b class="nb"></b></button>`); shBadge(); }
-  document.body.classList.toggle('sh-ro', !SH.owner);
+  if(isMgr()){ const o = side.querySelector('button[data-v="opts"]'); o.insertAdjacentHTML('afterend', `<button data-v="team" id="teamBtn" onclick="showTeam()"><span class="ic">👥</span>人員設定<b class="nb"></b></button>`); shBadge(); }
+  document.body.classList.toggle('sh-ro', !canSet());
   document.body.classList.toggle('sh-lead', isLead());
 }
 /* 還沒被指定身分的人：什麼都不能用 */
@@ -5762,8 +5766,8 @@ function shWaitPage(){
   document.body.classList.add('sh-wait');
   $('#app').innerHTML = `<div class="card" style="max-width:560px;margin:40px auto;text-align:center">
     <div style="font-size:44px">👋</div><h1 style="margin:6px 0">你好${SH.name?'，'+esc(SH.name):''}</h1>
-    <p>這是公司內部的衛生缺失追蹤工具。<br><b>請等擁有者幫你設定身分（品管人員、管衛人員或組長）</b>，設定好之後重新整理這一頁就能使用。</p>
-    <p class="muted small">${SH.uid?'已通知擁有者你打開過這一頁。':'⚠ 工具認不出你的帳號，請確認已用受邀的帳號登入 claude.ai。'}</p></div>`;
+    <p>這是公司內部的衛生缺失追蹤工具。<br><b>請等管理者幫你設定身分（品管人員、管衛人員或組長）</b>，設定好之後重新整理這一頁就能使用。</p>
+    <p class="muted small">${SH.uid?'已通知管理者你打開過這一頁。':'⚠ 工具認不出你的帳號，請確認已用受邀的帳號登入 claude.ai。'}</p></div>`;
 }
 
 /* ---------- 組長：🧾 自主稽核 ---------- */
@@ -5789,14 +5793,14 @@ function renderLead(){
   $('#app').innerHTML = `<div id="leadHome">
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>🧾 自主稽核</h1><span class="muted">${esc(SH.role&&SH.role.unit||'')}組長｜稽核前先自己檢查一次；掃區域的 QR 也會直接打開</span></div><span class="lbadge">● 共用資料模式</span></div></div>
     ${guideBox('self')}
-    ${mine.length ? `<div class="st-sec">我的單位（${esc(SH.role&&SH.role.unit||'')}）</div><div class="lgrid">${mine.map(card).join('')}</div>` : `<div class="notice info">還沒有「負責單位：${esc(SH.role&&SH.role.unit||'')}」而且設好稽核重點的區域，請通知擁有者設定。</div>`}
+    ${mine.length ? `<div class="st-sec">我的單位（${esc(SH.role&&SH.role.unit||'')}）</div><div class="lgrid">${mine.map(card).join('')}</div>` : `<div class="notice info">還沒有「負責單位：${esc(SH.role&&SH.role.unit||'')}」而且設好稽核重點的區域，請通知管理者設定。</div>`}
   </div>`;
 }
 function selfStart(aid){ auditStart(aid); if(AUD){ AUD.kind = 'self'; renderAudit(false); } }
 
 /* ---------- 擁有者：👥 人員設定 ---------- */
 async function showTeam(){
-  if(!SH.owner) return;
+  if(!isMgr()) return;
   if(dirty && !(await ask('有尚未儲存的修改，確定要離開嗎？'))) return;
   cur = null; dirty = false; AUD = null; renderTeam(); window.scrollTo(0,0);
 }
@@ -5810,13 +5814,13 @@ async function renderTeam(){
   const localA = loadAudits().filter(a => !SH.audRaw.has(a.id)), localC = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   let use = ''; try{ if(SH.assets){ const u = (await SH.assets.list()).usage; use = `照片空間：已用 ${u.files} 張、${(u.bytes/1048576).toFixed(1)} MB；上限 ${u.maxFiles} 張、${Math.round(u.maxBytes/1048576)} MB`; } }catch(e){}
   $('#app').innerHTML = `<div id="teamPage">
-    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是品管人員、管衛人員、哪個單位的組長；只有你（擁有者）看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
+    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是授權者、品管人員、管衛人員、哪個單位的組長；只有管理者、授權者看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
     ${guideBox('team')}
     <div class="card"><h2 style="margin-top:0">⏳ 等待設定（${rq.length}）</h2>
-      ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option><option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
+      ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option>${SH.owner?'<option value="auth">授權者</option>':''}<option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
-      ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button></td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
+      ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
       <p class="small muted">設錯了按「重新設定」：對方回到上面的「⏳ 等待設定」，重新選身分就好。要完全不讓他打開，請到右上角「分享」把他刪掉。</p>
     </div>
     <div class="card"><h2 style="margin-top:0">🔳 自主稽核 QR</h2>
@@ -5835,7 +5839,7 @@ async function renderTeam(){
 async function teamRolesSave(m){ try{ await SH.db.doc('cfg/roles').set({m, at:Date.now()}); SH.roles = m; return true; }catch(e){ shErr(e); return false; } }
 async function teamSet(id){
   const r = $('#tr_'+id).value, u = $('#tu_'+id).value;
-  if(!r){ say('請選身分。'); return; } if(r==='lead' && !u){ say('組長請選單位。'); return; }
+  if(!r){ say('請選身分。'); return; } if(r==='lead' && !u){ say('組長請選單位。'); return; } if(r==='auth' && !SH.owner){ say('只有管理者能指定授權者。'); return; }
   const m = Object.assign({}, SH.roles, {[id]: r==='lead' ? {r, unit:u} : {r}});
   if(!(await teamRolesSave(m))) return;
   SH.db.doc('req/'+id).delete().catch(()=>{}); SH.reqs = SH.reqs.filter(x=>x.id!==id); shBadge();
@@ -5843,7 +5847,8 @@ async function teamSet(id){
 }
 async function teamIgnore(id){ if(!(await ask('忽略這個人？（他打開工具時會再出現在這裡）'))) return; SH.db.doc('req/'+id).delete().catch(()=>{}); SH.reqs = SH.reqs.filter(x=>x.id!==id); shBadge(); renderTeam(); }
 async function teamDel(id){
-  if(!(await ask(`把「${SH.names[id]||'這個人'}」放回「等待設定」重新選身分？\n（重新設定好之前，他打開工具只會看到「請等擁有者設定身分」）`))) return;
+  if(!SH.owner && SH.roles[id] && SH.roles[id].r==='auth'){ say('只有管理者能改授權者。'); return; }
+  if(!(await ask(`把「${SH.names[id]||'這個人'}」放回「等待設定」重新選身分？\n（重新設定好之前，他打開工具只會看到「請等管理者設定身分」）`))) return;
   const m = Object.assign({}, SH.roles); delete m[id];
   if(await teamRolesSave(m)){ try{ await SH.db.doc('req/'+id).set({at:Date.now()}); }catch(e){} if(!SH.reqs.some(x=>x.id===id)) SH.reqs.push({id, at:Date.now()}); shBadge(); flash('已放回等待設定'); renderTeam(); }
 }
@@ -5862,7 +5867,7 @@ async function teamMoveAud(){
 async function teamMoveCases(){
   const list = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   if(!list.length) return;
-  if(!(await ask(`把這台電腦的 ${list.length} 筆缺失案件（含照片、最近刪除）放到共用資料？\n放上去後，擁有者、品管看得到全部，組長看得到自己單位的。`))) return;
+  if(!(await ask(`把這台電腦的 ${list.length} 筆缺失案件（含照片、最近刪除）放到共用資料？\n放上去後，管理者、授權者、品管人員、管衛人員看得到全部，組長看得到自己單位的。`))) return;
   flash('搬移中，請不要關閉頁面…');
   try{
     for(const r0 of list){ const r = Object.assign(blankRecord(), migrate(r0));
@@ -5947,7 +5952,7 @@ function leadLock(){
 }
 /* 共用模式：不是擁有者的人，把「改設定」的按鈕拿掉（組長再拿掉刪除、建立缺失） */
 function shRO(){
-  if(!SH.on || SH.owner) return;
+  if(!SH.on || canSet()) return;
   const sel = [`[onclick*="MV.mode='edit'"]`, '[onclick*="mapEditRange"]', '[onclick*="auditItemEdit"]', '[onclick*="auditItemDel"]', '[onclick*="auditSample"]', '[onclick*="restoreFile"]'].concat(isLim() ? ['[onclick*="auditDelete"]', '[onclick*="auditDefect"]', '[onclick="openRecord()"]', '[onclick*="showTrash"]', '[onclick*="backup()"]', '#listDel', '[onclick*="deleteOne"]', '[onclick*="deleteRecord"]'] : []).join(',');
   const clean = () => { document.querySelectorAll('#app ' + sel.split(',').join(',#app ')).forEach(el => el.remove()); document.querySelectorAll('#app input[onchange*="mapUpload"],#app input[onchange*="mapImport"]').forEach(i => { const b = i.previousElementSibling; if(b && b.tagName==='BUTTON') b.remove(); i.remove(); }); leadLock(); };
   new MutationObserver(clean).observe($('#app'), {childList:true, subtree:true}); clean();
