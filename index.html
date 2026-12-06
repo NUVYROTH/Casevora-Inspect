@@ -1128,9 +1128,9 @@ const GUIDES = {
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（品管／管衛／組長）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等擁有者設定身分」，什麼都不能按。</p>`),
-    gStep(3,'各身分能做什麼', gC(gR(`${gB('品管')}${gB('管衛')}${gB('組長')}`)),
-      `<p><b>品管</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（品管人員／管衛人員／組長）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等擁有者設定身分」，什麼都不能按。</p>`),
+    gStep(3,'各身分能做什麼', gC(gR(`${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
+      `<p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；只有地圖設定、人員設定是平台擋住只有你能改。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
@@ -5604,7 +5604,7 @@ const isLead = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='lead';
 const isHyg = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='hyg';
 const isLim = () => isLead() || isHyg();  /* 組長、管衛：缺失只能填③、只能匯出 */
 const canSet = () => !SH.on || SH.owner;
-const ROLE_T = { qa:'品管', lead:'組長', hyg:'管衛' };
+const ROLE_T = { qa:'品管人員', lead:'組長', hyg:'管衛人員' };
 function shErr(e){ if(SH.err++ < 3) say('共用資料存不進去' + (e && e.code==='quota_exceeded' ? '：共用空間已滿，請通知擁有者。' : e && e.code==='not_granted' ? '：你的分享權限不能寫入，請擁有者把你設成「編輯者」。' : '，請檢查網路後再試一次。')); }
 async function shBoot(){
   if(typeof claude==='undefined' || !claude || !claude.use) return '';
@@ -5762,7 +5762,7 @@ function shWaitPage(){
   document.body.classList.add('sh-wait');
   $('#app').innerHTML = `<div class="card" style="max-width:560px;margin:40px auto;text-align:center">
     <div style="font-size:44px">👋</div><h1 style="margin:6px 0">你好${SH.name?'，'+esc(SH.name):''}</h1>
-    <p>這是公司內部的衛生缺失追蹤工具。<br><b>請等擁有者幫你設定身分（品管或組長）</b>，設定好之後重新整理這一頁就能使用。</p>
+    <p>這是公司內部的衛生缺失追蹤工具。<br><b>請等擁有者幫你設定身分（品管人員、管衛人員或組長）</b>，設定好之後重新整理這一頁就能使用。</p>
     <p class="muted small">${SH.uid?'已通知擁有者你打開過這一頁。':'⚠ 工具認不出你的帳號，請確認已用受邀的帳號登入 claude.ai。'}</p></div>`;
 }
 
@@ -5810,10 +5810,10 @@ async function renderTeam(){
   const localA = loadAudits().filter(a => !SH.audRaw.has(a.id)), localC = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   let use = ''; try{ if(SH.assets){ const u = (await SH.assets.list()).usage; use = `照片空間：已用 ${u.files} 張、${(u.bytes/1048576).toFixed(1)} MB；上限 ${u.maxFiles} 張、${Math.round(u.maxBytes/1048576)} MB`; } }catch(e){}
   $('#app').innerHTML = `<div id="teamPage">
-    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是品管、管衛、哪個單位的組長；只有你（擁有者）看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
+    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>👥 人員設定</h1><span class="muted">誰是品管人員、管衛人員、哪個單位的組長；只有你（擁有者）看得到這頁</span></div><span class="lbadge">● 共用資料模式</span></div></div>
     ${guideBox('team')}
     <div class="card"><h2 style="margin-top:0">⏳ 等待設定（${rq.length}）</h2>
-      ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option><option value="qa">品管</option><option value="hyg">管衛</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
+      ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option><option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
       ${rs.length ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th></th></tr>${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button></td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
