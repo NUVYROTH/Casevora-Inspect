@@ -674,7 +674,7 @@ main:has(.split){max-width:1320px}
 #ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
 .ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ntk{font-size:12px;border-radius:10px;padding:1px 8px;color:#fff;background:#c0392b;white-space:nowrap}.ntk.rep{background:#2e7d4f}
-.ttbl .tml{width:100%;min-width:170px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--card);border:1px solid var(--field);color:var(--ink);cursor:pointer}.mlbox a.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.mlvia{justify-content:flex-end}
+.ttbl .tml{width:100%;min-width:120px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--card);border:1px solid var(--field);color:var(--ink);cursor:pointer}.mlbox a.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.mlvia{justify-content:flex-end}
 #side .nb{margin-left:auto;background:#c0392b;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;min-width:8px}#side .nb:empty{display:none}
 body.sh-wait #side button[data-v]{display:none}
 .ldlock{opacity:.85}.ldlock .pzone,.ldlock .phrases,.ldlock .x,.ldlock .combo-btn{display:none}.ldlock h2::after{content:'（只能看）';font-size:13px;font-weight:400;color:#8a7d6a;margin-left:6px}
@@ -1142,7 +1142,7 @@ const GUIDES = {
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>✏️ 「✅ 已設定」的<b>名字</b>可以直接改成公司裡的稱呼（例：王小明）；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
       `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
@@ -1484,6 +1484,7 @@ function openRecord(id, preset){
   if(id) ntSeen(id);
   cur = JSON.parse(JSON.stringify(r));
   cur = Object.assign(blankRecord(), migrate(cur), preset||{});
+  if(!id && SH.on && !cur.finder) cur.finder = myName();
   /* 新增時：沒指定負責單位就依缺失區域帶入；改善執行單位／執行人沒填就先帶負責單位／負責人（都可以自己改） */
   if(!cur.closed){ if(!cur.ownerDept && cur.area){ const d = areaDeptDefault(cur.area); if(d) cur.ownerDept = d; }
     if(!cur.improveDept && cur.ownerDept) cur.improveDept = cur.ownerDept; if(!cur.improveNote && cur.ownerNote) cur.improveNote = cur.ownerNote; }
@@ -3327,7 +3328,7 @@ function auditFilter(k){ AUD_F = k; renderAudit(!!(AUD && AUD.id)); }
 function auditStart(aid){
   const a = areaById(aid); if(!a) return;
   const its = itemsOf(aid).slice().sort((x,y)=>(locById(x.locId)?.code||'').localeCompare(locById(y.locId)?.code||'',undefined,{numeric:true}));
-  AUD = {id:'', areaId:aid, date:today(), auditor:'', createdAt:'', results:its.map(t=>({itemId:t.id, name:t.name, std:t.std, locId:t.locId||'', req:!!t.req, result:'', note:'', photos:[], defectId:''}))};
+  AUD = {id:'', areaId:aid, date:today(), auditor:SH.on ? myName() : '', createdAt:'', results:its.map(t=>({itemId:t.id, name:t.name, std:t.std, locId:t.locId||'', req:!!t.req, result:'', note:'', photos:[], defectId:''}))};
   AUD_F = null; cur = null; dirty = false; renderAudit(false);
 }
 function auditView(id){ const au = AUDITS.find(x=>x.id===id); if(!au) return; if(!AUD || AUD.id!==id) AUD_F = null; AUD = JSON.parse(JSON.stringify(au)); cur = null; dirty = false; renderAudit(true); }
@@ -5638,7 +5639,7 @@ async function shBoot(){
   try{ SH.assets = await claude.use('assets'); }catch(e){}
   let rolesOk = false;
   try{ const r = await db.doc('cfg/roles').get(); const v = (r.exists && r.data()) || {}; SH.roles = v.m || {}; SH.own = v.own || null; rolesOk = true; }catch(e){ SH.roles = {}; }
-  if(rolesOk && SH.owner && SH.uid && (!SH.own || SH.own.id !== SH.uid)){ SH.own = {id:SH.uid, mail:(SH.own && SH.own.mail) || ''}; try{ await db.doc('cfg/roles').set({m:SH.roles, own:SH.own, at:Date.now()}); }catch(e){} }
+  if(rolesOk && SH.owner && SH.uid && (!SH.own || SH.own.id !== SH.uid)){ SH.own = Object.assign({mail:''}, SH.own, {id:SH.uid}); try{ await db.doc('cfg/roles').set({m:SH.roles, own:SH.own, at:Date.now()}); }catch(e){} }
   SH.role = SH.uid ? (SH.roles[SH.uid] || null) : null;
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
@@ -5648,7 +5649,7 @@ async function shBoot(){
   db.doc('cfg/map').onSnapshot(s => { const m = s.exists ? s.data() : null; if(!m || (SH.mapMeta && m.v===SH.mapMeta.v)) return;
     if(canSet()){ if(shMapBusy || !SH.mapMeta || shMsv()!==SH.mapMeta.v) return; shMapLoad(m).then(ok => { if(ok){ shUseShared(); if(!(MV.mode==='edit' && $('#mapView'))) shRerender(); } }); }
     else shMapLoad(m).then(ok => { if(ok) shRerender(); }); }, ()=>{});
-  db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; SH.own = (s.exists && (s.data()||{}).own) || SH.own; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; const rk = x => x ? (x.r||'')+'|'+(x.unit||'') : ''; if(rk(r)!==rk(SH.role)) say('管理者調整了你的身分，請重新整理頁面。'); } if(isMgr() && $('#teamPage')) renderTeam(); }, ()=>{});
+  db.doc('cfg/roles').onSnapshot(s => { const m = (s.exists && (s.data()||{}).m) || {}; SH.roles = m; SH.own = (s.exists && (s.data()||{}).own) || SH.own; if(!SH.owner){ const r = SH.uid ? m[SH.uid] || null : null; const rk = x => x ? (x.r||'')+'|'+(x.unit||'') : ''; if(rk(r)!==rk(SH.role)) say('管理者調整了你的身分，請重新整理頁面。'); else SH.role = r; } if(isMgr() && $('#teamPage')) renderTeam(); }, ()=>{});
   if(isMgr()) db.collection('req').onSnapshot(s => { SH.reqs = s.docs.map(d => ({id:d.id, at:(d.data()||{}).at||0})).filter(x => !SH.roles[x.id]); shBadge(); if($('#teamPage')) renderTeam(); }, ()=>{});
   /* 缺失案件：大家共用，一件一份；組長只拿到自己單位的 */
   await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
@@ -5767,6 +5768,8 @@ async function shPhGet(id){
   }catch(e){ return ''; }
 }
 /* 介面：左側選單、狀態標籤 */
+function myName(){ return (SH.owner ? (SH.own && SH.own.nm) : (SH.role && SH.role.nm)) || SH.name || ''; }
+function dispName(id){ return (SH.roles[id] && SH.roles[id].nm) || SH.names[id] || ''; }
 function shBadge(){ const b = $('#teamBtn'); if(b) b.querySelector('.nb').textContent = SH.reqs.length ? SH.reqs.length : ''; }
 function shNav(){
   const side = $('#side'); if(!side) return;
@@ -5835,6 +5838,7 @@ async function renderTeam(){
   const rs = Object.entries(SH.roles), rq = SH.reqs;
   await teamNames(rs.map(x=>x[0]).concat(rq.map(x=>x.id)));
   const nm = id => SH.names[id] || '（看不到名字）', U = teamUnits();
+  const nm2 = id => dispName(id) || '';
   const localA = loadAudits().filter(a => !SH.audRaw.has(a.id)), localC = loadAll().filter(r => r.id && !SH.caseRaw.has(r.id));
   let use = ''; try{ if(SH.assets){ const u = (await SH.assets.list()).usage; use = `照片空間：已用 ${u.files} 張、${(u.bytes/1048576).toFixed(1)} MB；上限 ${u.maxFiles} 張、${Math.round(u.maxBytes/1048576)} MB`; } }catch(e){}
   $('#app').innerHTML = `<div id="teamPage">
@@ -5844,7 +5848,8 @@ async function renderTeam(){
       ${rq.length ? rq.map(x => `<div class="trow"><b class="tn"></b><select id="tr_${esc(x.id)}" onchange="this.nextElementSibling.hidden=this.value!=='lead'"><option value="">選身分</option>${SH.owner?'<option value="auth">被授權者</option>':''}<option value="qa">品管人員</option><option value="hyg">管衛人員</option><option value="lead">組長</option></select><select id="tu_${esc(x.id)}" hidden><option value="">選單位</option>${U.map(u=>`<option>${esc(u)}</option>`).join('')}</select><button class="primary" onclick="teamSet('${esc(x.id)}')">確定</button><button class="lite" onclick="teamIgnore('${esc(x.id)}')">不是同事，忽略</button></div>`).join('') : '<p class="muted">目前沒有人等待設定。邀請新同事：右上角「分享」→ 輸入對方 Email → 權限選「編輯者」；對方打開一次後，會出現在這裡。</p>'}
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
-      ${rs.length || SH.own ? `<table class="ttbl"><tr><th>名字</th><th>身分</th><th>單位</th><th>Email（通知用）</th><th></th></tr>${SH.own?`<tr><td>${SH.owner?'你':''}</td><td>管理者</td><td>—</td><td><input type="email" class="tml" id="tmOwn" placeholder="公司信箱" ${SH.owner?'onchange="teamOwnMail(this.value)"':'disabled'}></td><td></td></tr>`:''}${rs.map(([id,r]) => `<tr><td class="tn"></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><input type="email" class="tml tmx" placeholder="公司信箱" ${r.r==='auth' && !SH.owner ? 'disabled' : `onchange="teamMail('${esc(id)}', this)"`}></td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
+      ${rs.length || SH.own ? `<table class="ttbl"><tr><th>名字（可以改）</th><th>身分</th><th>單位</th><th>Email（通知用）</th><th></th></tr>${SH.own?`<tr><td><input class="tml" id="tnOwn" placeholder="管理者名字" ${SH.owner?'onchange="teamOwnName(this.value)"':'disabled'}></td><td>管理者</td><td>—</td><td><input type="email" class="tml" id="tmOwn" placeholder="公司信箱" ${SH.owner?'onchange="teamOwnMail(this.value)"':'disabled'}></td><td></td></tr>`:''}${rs.map(([id,r]) => `<tr><td><input class="tml tnx" placeholder="名字" ${r.r==='auth' && !SH.owner ? 'disabled' : `onchange="teamName('${esc(id)}', this)"`}></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><input type="email" class="tml tmx" placeholder="公司信箱" ${r.r==='auth' && !SH.owner ? 'disabled' : `onchange="teamMail('${esc(id)}', this)"`}></td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
+      <p class="small muted">✏️ 名字可以直接改（例：王小明），改完點旁邊就存；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。</p>
       <p class="small muted">📧 Email 只用來寄通知：在缺失清單勾選案件按「📧 寄信通知」，幾件寫成一封：品管寄給負責單位的組長；組長、管衛人員寄給管理者、被授權者、品管人員。寄件人自己按「傳送」才會寄。🔴 請填<b>公司信箱</b>；分享名單上的編輯者都讀得到這些信箱。</p>
       <p class="small muted">設錯了按「重新設定」：對方回到上面的「⏳ 等待設定」，重新選身分就好。要完全不讓他打開，請到右上角「分享」把他刪掉。</p>
     </div>
@@ -5858,7 +5863,8 @@ async function renderTeam(){
       ${localC.length ? `<p>這台電腦還有 <b>${localC.length}</b> 筆缺失案件沒放到共用。<button class="primary" onclick="teamMoveCases()">搬到共用</button></p>` : '<p class="small muted">這台電腦的缺失案件都已經在共用資料裡。</p>'}
     </div></div>`;
   document.querySelectorAll('#teamPage .trow .tn').forEach((el,i) => { el.textContent = nm(rq[i].id); });
-  document.querySelectorAll('#teamPage .ttbl .tn').forEach((el,i) => { el.textContent = nm(rs[i][0]); });
+  document.querySelectorAll('#teamPage .ttbl .tnx').forEach((el,i) => { el.value = nm2(rs[i][0]); el.title = '平台上的名字：' + nm(rs[i][0]); });
+  if($('#tnOwn')) $('#tnOwn').value = (SH.own && SH.own.nm) || (SH.owner ? SH.name : '') || '';
   document.querySelectorAll('#teamPage .ttbl .tmx').forEach((el,i) => { el.value = rs[i][1].mail || ''; });
   if($('#tmOwn')) $('#tmOwn').value = (SH.own && SH.own.mail) || '';
   if(APP_URL) qrGrid();
@@ -5875,7 +5881,7 @@ async function teamSet(id){
 async function teamIgnore(id){ if(!(await ask('忽略這個人？（他打開工具時會再出現在這裡）'))) return; SH.db.doc('req/'+id).delete().catch(()=>{}); SH.reqs = SH.reqs.filter(x=>x.id!==id); shBadge(); renderTeam(); }
 async function teamDel(id){
   if(!SH.owner && SH.roles[id] && SH.roles[id].r==='auth'){ say('只有管理者能改被授權者。'); return; }
-  if(!(await ask(`把「${SH.names[id]||'這個人'}」放回「等待設定」重新選身分？\n（重新設定好之前，他打開工具只會看到「請等管理者設定身分」）`))) return;
+  if(!(await ask(`把「${dispName(id)||'這個人'}」放回「等待設定」重新選身分？\n（重新設定好之前，他打開工具只會看到「請等管理者設定身分」）`))) return;
   const m = Object.assign({}, SH.roles); delete m[id];
   if(await teamRolesSave(m)){ try{ await SH.db.doc('req/'+id).set({at:Date.now()}); }catch(e){} if(!SH.reqs.some(x=>x.id===id)) SH.reqs.push({id, at:Date.now()}); shBadge(); flash('已放回等待設定'); renderTeam(); }
 }
@@ -6042,9 +6048,18 @@ async function teamMail(id, el){
   if(!SH.roles[id]) return; const m = Object.assign({}, SH.roles); m[id] = Object.assign({}, m[id], {mail:v});
   if(await teamRolesSave(m)) flash(v ? '已存 Email' : '已清除 Email');
 }
+async function teamName(id, el){
+  const v = el.value.trim().slice(0, 30); if(!SH.roles[id]) return;
+  const m = Object.assign({}, SH.roles); m[id] = Object.assign({}, m[id], {nm:v});
+  if(await teamRolesSave(m)) flash(v ? '已改名字' : '已改回平台上的名字');
+}
+async function teamOwnName(v){
+  v = v.trim().slice(0, 30); const old = SH.own; SH.own = Object.assign({}, SH.own, {id:SH.uid, nm:v});
+  if(await teamRolesSave(SH.roles)) flash('已改名字'); else SH.own = old;
+}
 async function teamOwnMail(v){
   v = v.trim(); if(v && !MAIL_RE.test(v)){ say('Email 格式不對，請再檢查。'); $('#tmOwn').value = (SH.own && SH.own.mail) || ''; return; }
-  const old = SH.own; SH.own = {id:SH.uid, mail:v};
+  const old = SH.own; SH.own = Object.assign({}, SH.own, {id:SH.uid, mail:v});
   if(await teamRolesSave(SH.roles)) flash(v ? '已存 Email' : '已清除 Email'); else SH.own = old;
 }
 
