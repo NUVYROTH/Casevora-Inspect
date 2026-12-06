@@ -670,6 +670,8 @@ main:has(.split){max-width:1320px}
 .trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line,#dde2e8)}.trow .tn{min-width:120px}
 .trow select{width:auto;min-width:130px;flex:0 0 auto}
 .ttbl{width:100%;border-collapse:collapse}.ttbl th,.ttbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line,#dde2e8)}
+.ttbl td{vertical-align:middle}.ttbl td:nth-child(2),.ttbl td:nth-child(3),.ttbl button{white-space:nowrap}
+@media (max-width:699px){.ttbl,.ttbl tbody,.ttbl tr,.ttbl td{display:block;width:auto}.ttbl tr:first-child{display:none}.ttbl tr{border:1px solid var(--line,#dde2e8);border-radius:8px;padding:8px 10px;margin-bottom:10px;background:var(--card)}.ttbl td{border:0;padding:4px 0}.ttbl td:nth-child(2),.ttbl td:nth-child(3){display:inline-block;margin-right:14px}.ttbl td:nth-child(2)::before{content:"身分：";color:var(--muted,#6b7280)}.ttbl td:nth-child(3)::before{content:"單位：";color:var(--muted,#6b7280)}.ttbl td:last-child:empty{display:none}}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}.qgrid figure{margin:0;border:1px dashed #999;border-radius:8px;padding:6px;background:#fff}.qgrid img{width:100%;display:block}
 #ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
 .ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
