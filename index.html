@@ -1300,7 +1300,9 @@ const GUIDES = {
     gStep(4,'給同事用同一份清單', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}`)+gR(`${gB('從備份還原',{hl:1,n:2})}`)),
       `<p>常用選項只存在這台電腦的這個瀏覽器。「下載備份」${gN(1)}會一起存；同事「從備份還原」${gN(2)}時會<b>合併</b>進他的清單。</p><p class="muted small">⚠ 還原會取代對方的案件資料，只適合新電腦。</p>`),
     gStep(5,'📅 公司休假日', gC(gR(`${gIn('從 2027/02/05',1)}${gIn('到 2027/02/13',1)}`)+gR(`${gIn('春節連假')}${gB('新增',{dk:1,hl:1,n:1})}`),'📅 公司休假日'),
-      `<p>統計分析的「改善天數」不算六日；國定假日、連假、颱風假、公司停工也不想算的話，在「📅 公司休假日」選<b>從～到</b>、打名稱，按「新增」${gN(1)}（只有一天時「到」可以不填；六日會自動略過）。</p><p>加好後統計頁的天數會自動重算。休假日跟常用選項一起存在「下載備份」裡；從備份還原時會合併。</p>`)
+      `<p>統計分析的「改善天數」不算六日；國定假日、連假、颱風假、公司停工也不想算的話，在「📅 公司休假日」選<b>從～到</b>、打名稱，按「新增」${gN(1)}（只有一天時「到」可以不填；六日會自動略過）。</p><p>加好後統計頁的天數會自動重算。休假日跟常用選項一起存在「下載備份」裡；從備份還原時會合併。</p>`),
+    gStep(6,'清單不見了：從已存案件找回', gC(gR(gB('🔎 從已存案件找回',{dk:1,hl:1,n:1}))+gR(`<span class="gx-s">☑ 包裝區（5 件）</span>${gN(2)}`)+gR(gB('加入勾選的',{dk:1,hl:1,n:3}))),
+      `<p>換電腦、換瀏覽器、清除瀏覽紀錄，常用選項會變空的（案件不會不見）。按「🔎 從已存案件找回」${gN(1)}，工具會把<b>案件與稽核紀錄裡用過、清單上還沒有的</b>區域、人員、單位列出來，後面寫用過幾次。</p><p>把要的打勾${gN(2)}（預設全勾，打錯字或不常用的取消勾），按「加入勾選的」${gN(3)}。只會加入清單，不會改到任何案件。</p>`)
   ]}
 };
 const GUIDE_KEY = 'qaHygieneTracker_v1_guide_';
@@ -4833,6 +4835,35 @@ function mapKeyUndo(){
 
 /* ---------- 常用選項頁 ---------- */
 const OPT_USE = { area:'缺失區域', people:'巡檢人員、負責人、已通知對象、執行人、複查人員、結案確認人員', dept:'負責單位、改善執行單位' };
+/* 從已存案件找回常用選項：案件、複查、稽核用過、清單上還沒有的名稱（只加清單，不改案件） */
+function optHarvest(){
+  const C = {area:new Map(), people:new Map(), dept:new Map()};
+  const put = (k, v) => { v = nclean(v); if(!v || v==='其它' || v.length > 40 || optFind(k, v)) return; const key = nkey(v), o = C[k].get(key); if(o) o.n++; else C[k].set(key, {v, n:1}); };
+  (records||[]).forEach(r => { if(!r || r.deleted) return;
+    Object.entries(OPT_FIELDS).forEach(([k, fs]) => fs.forEach(f => put(k, r[f])));
+    (r.reviews||[]).forEach(v => put('people', v && v.by)); });
+  (typeof AUDITS!=='undefined' ? AUDITS : []).forEach(a => a && put('people', a.auditor));
+  const out = {}; Object.keys(C).forEach(k => out[k] = [...C[k].values()].sort((a,b)=>b.n-a.n || a.v.localeCompare(b.v,'zh-Hant'))); return out;
+}
+function optRecover(){
+  const H = optHarvest(), tot = Object.values(H).reduce((a,b)=>a+b.length,0);
+  if(!tot){ say('已存的案件裡沒有找到清單上還沒有的名稱（可能都已經在清單上了）。'); return; }
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:560px;width:calc(100vw - 32px)"><div class="msg"><b>從已存案件找回常用選項</b><br><span class="muted small">以下是案件裡用過、清單上還沒有的名稱（括號是用過幾次）。打錯字或不常用的取消勾選。只會加入清單，不會改到任何案件。</span></div>
+    <div style="max-height:min(55vh,480px);overflow:auto;margin:10px 0">${Object.keys(OPT_KINDS).filter(k=>H[k].length).map(k=>`<div class="st-sec" style="margin-top:8px">${OPT_KINDS[k]}（${H[k].length}）　<button class="lite small" data-all="${k}">全選／全不選</button></div>
+      ${H[k].map((x,i)=>`<label style="display:flex;gap:8px;align-items:center;padding:4px 0;font-weight:normal"><input type="checkbox" data-k="${k}" data-i="${i}" checked style="width:auto"><span>${esc(x.v)}</span><span class="muted small">（${x.n}）</span></label>`).join('')}`).join('')}</div>
+    <div class="row"><button id="orNo">取消</button><button class="primary" id="orOk">加入勾選的</button></div></div>`;
+  m.querySelectorAll('[data-all]').forEach(b => b.onclick = () => { const cs = [...m.querySelectorAll(`input[data-k="${b.dataset.all}"]`)], on = !cs.every(c=>c.checked); cs.forEach(c => c.checked = on); });
+  m.querySelector('#orNo').onclick = () => m.remove();
+  m.querySelector('#orOk').onclick = () => {
+    const add = {area:[], people:[], dept:[]}; m.querySelectorAll('input[data-k]:checked').forEach(c => add[c.dataset.k].push(H[c.dataset.k][+c.dataset.i].v));
+    const n = Object.values(add).reduce((a,b)=>a+b.length,0); if(!n){ say('沒有勾選任何名稱。'); return; }
+    const old = {}; Object.keys(add).forEach(k => { old[k] = OPTS[k]; OPTS[k] = optList([...OPTS[k], ...add[k]]); });
+    if(!saveOpts()){ Object.assign(OPTS, old); return; }
+    m.remove(); renderOpts(); flash(`已加入 ${n} 個常用選項`);
+  };
+  document.body.appendChild(m); m.querySelector('#orOk').focus();
+}
 const OPT_PH = { area:'例：包裝區', people:'例：品保 王小明', dept:'例：生產課' };
 async function showOpts(){
   if(dirty && !(await ask('有尚未儲存的修改，確定要離開嗎？'))) return;
@@ -4849,6 +4880,7 @@ function renderOpts(){
     </div>
     <div class="notice info small">把常用的區域、人員、單位加進來，填缺失單時就能用下拉選單直接選；不常用的請在下拉選「其它（自己打字）」。<br>
       常用選項只存在此裝置此瀏覽器，「下載備份」會一起備份。刪除選項不會改到已經存好的案件。人員名稱不會送給 AI。</div>
+    <div class="row" style="margin:0 0 12px;gap:10px;align-items:center;flex-wrap:wrap"><button onclick="optRecover()">🔎 從已存案件找回</button><span class="muted small">換電腦、換瀏覽器或清除瀏覽紀錄後清單變空時用：把案件裡用過、清單上還沒有的名稱找出來，勾選後加入。</span></div>
     <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${holCard()}</div>
     ${guideBox('opts')}`;
 }
