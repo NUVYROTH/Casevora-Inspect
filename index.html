@@ -681,6 +681,7 @@ main:has(.split){max-width:1320px}
 .dfct{width:100%;border-collapse:collapse;font-size:13px}.dfct th,.dfct td{border:1px solid var(--line,#dde2e8);padding:5px 6px;text-align:left;vertical-align:top}.dfset{max-width:760px!important}
 .dfsheet{font-family:inherit;color:#111;padding:24px;font-size:14px;background:#fff}.dfsheet .t{font-size:22px;font-weight:700;text-align:center}.dfsheet .c{text-align:right;font-size:12px;margin-bottom:8px}.dfsheet table{width:100%;border-collapse:collapse}.dfsheet th,.dfsheet td{border:1px solid #333;padding:4px 6px;text-align:center;font-size:13px}.dfsheet tr.sh th{background:#eee}.dfsheet td.bad,.dfsheet span.bad{color:#c0392b;font-weight:700}.dfsheet td.na{color:#888}.dfsheet .blk{margin-top:10px;font-size:13px}.dfsheet .blk b{display:block;margin-bottom:2px}.dfsheet .sig img{width:200px;border:1px solid #ccc}.dfsheet .ft{margin-top:12px;font-size:11px;color:#555}
 @media (max-width:699px){.dft tr>th:first-child{width:auto;min-width:96px}.dfi{width:76px}.dft2 .dfi{width:60px}.dft th,.dft td{padding:5px 4px}}
+#busyBox{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:200;background:#16213a;color:#fffdf8;padding:18px 26px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);white-space:pre-line;text-align:center;font-size:16px;line-height:1.7;min-width:min(280px,calc(100vw - 32px));max-width:calc(100vw - 32px);box-sizing:border-box}
 #ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
 .ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ntk{font-size:12px;border-radius:10px;padding:1px 8px;color:#fff;background:#c0392b;white-space:nowrap}.ntk.rep{background:#2e7d4f}
@@ -799,6 +800,28 @@ async function preloadPhotos(rs){
   await Promise.all(rs.flatMap(r => r.photos.concat(r.improvePhotos)).filter(isRef).map(phGet));
 }
 /* 舊資料：把存在案件資料裡的照片搬進 IndexedDB */
+/* 照片編號用內容算（同一張照片永遠同一個編號），共用模式重按還原時不會重複上傳 */
+async function phHashId(d){ try{ const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(d)); return 'ph:h' + Array.from(new Uint8Array(h).slice(0,12), b=>b.toString(16).padStart(2,'0')).join(''); }catch(e){ return phNewId(); } }
+/* 進度框：還原這類要等很久的事，畫面上一直顯示做到哪裡 */
+function busy(t){ let b = document.getElementById('busyBox');
+  if(t===null){ if(b) b.parentNode.removeChild(b); window.onbeforeunload = null; return; }
+  if(!b){ b = document.createElement('div'); b.id = 'busyBox'; b.setAttribute('role','status'); b.setAttribute('aria-live','polite'); document.body.appendChild(b); }
+  b.textContent = t; window.onbeforeunload = () => '還原還沒完成'; }
+async function shRestoreCases(next, cnt, tot){
+  const show = () => busy(`還原中，請不要關閉或切換頁面\n案件 ${cnt.done}／${next.length}\n照片 ${cnt.ph}／${tot}`);
+  show();
+  for(const r of next){
+    for(const f of ['photos','improvePhotos']){ const arr = r[f] = Array.isArray(r[f]) ? r[f] : [];
+      await Promise.all(arr.map(async (p, i) => { if(!(typeof p==='string' && p.startsWith('data:'))) return;
+        const id = await phHashId(p);
+        if(await shPhHas(id)){ PH.cache.set(id, p); if(PH.ok) phReq('readwrite', st => st.put(p, id)).catch(()=>{}); }
+        else await phPut(id, p);
+        arr[i] = id; cnt.ph++; show(); })); }
+    const str = JSON.stringify(r); await SH.db.doc('case/'+r.id).set(JSON.parse(str)); SH.caseRaw.set(r.id, str);
+    const k = records.findIndex(x => x.id===r.id); if(k>=0) records[k] = r; else records.push(r);
+    cnt.done++; show();
+  }
+}
 async function phMoveOut(list){
   let moved = 0;
   for(const r of list){
@@ -1192,7 +1215,7 @@ const GUIDES = {
     gStep(7,'報表與匯出', gC(gR(`${gB('匯出報表（Excel）',{hl:1,n:1})}`)+gR(`${gB('📸 改善前後報告',{n:2})}`)+gR(`${gB('📗 改善通知單 Excel',{hl:1,n:3})}`)),
       `<p>「匯出報表」${gN(1)}：選年月、狀態，公司表單或完整資料。</p><p>「改善前後報告」${gN(2)}會下載一個網頁檔，用瀏覽器打開後列印或存成 PDF；「改善通知單 Excel」${gN(3)}照公司通知單格式含照片。有勾選案件時只做勾選的；沒勾選時，依<b>目前的分頁和篩選</b>（例：只選「打漿組」，就是打漿組的報告，可以直接交給該單位）。</p>`),
     gStep(8,'備份（每兩週到一個月）', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}${gB('從備份還原',{n:2})}`)) + `<div class="gx-warn">⚠ 清除瀏覽資料、無痕視窗 → 資料會不見</div>`,
-      `<p>按「下載備份」${gN(1)}會存成<b>一個檔案</b>（Casevoras_完整備份_日期.json），建議存到雲端硬碟。裡面有全部資料：</p><p>✔ 案件與照片（含「最近刪除」）<br>✔ 常用選項<br>✔ 廠區地圖所有圖層（缺失區域、清潔分區、易碎品、動線、病媒防治、平面圖與參考照片）<br>✔ 稽核紀錄、易碎品檢查紀錄<br>✔ 畫面設定（風險顏色、磁鐵、地圖高度…）</p><p>換電腦時用「從備份還原」${gN(2)}，<b>會取代目前的資料</b>（常用選項是合併）。網址版和 claude.ai 版的資料分開存，要各自下載備份。</p>`),
+      `<p>按「下載備份」${gN(1)}會存成<b>一個檔案</b>（Casevoras_完整備份_日期.json），建議存到雲端硬碟。裡面有全部資料：</p><p>✔ 案件與照片（含「最近刪除」）<br>✔ 常用選項<br>✔ 廠區地圖所有圖層（缺失區域、清潔分區、易碎品、動線、病媒防治、平面圖與參考照片）<br>✔ 稽核紀錄、易碎品檢查紀錄<br>✔ 畫面設定（風險顏色、磁鐵、地圖高度…）</p><p>換電腦時用「從備份還原」${gN(2)}，<b>會取代目前的資料</b>（常用選項是合併）。網址版和 claude.ai 版的資料分開存，要各自下載備份。</p>${SH.on?'<p>☁️ <b>claude.ai 共用資料</b>：還原是把備份「加進共用資料」（同編號的案件會更新，不會刪掉共用資料裡其他的案件），照片會上傳到共用照片空間。畫面中間會顯示「案件 幾／幾、照片 幾／幾」，<b>照片多時要幾分鐘，過程中不要關閉或切換頁面</b>。中途斷掉了，再按一次「從備份還原」選同一個檔，會接著做，已上傳的照片不會重複上傳。</p>':''}`),
     ...(SH.on ? [gStep(9,'🔔 通知與 📧 Email', gC(`<div class="ntr" style="border:0"><span class="ntk">新缺失</span><b>QA-…-001</b><span class="ntd">包裝區（假）・地面積水</span></div>`)+gC(gR(`${gN(1)}${gB('不用通知')}${gB('複製內容')}${gB('📧 用 Gmail 寫信',{dk:1,hl:1})}`)),
       `<p><b>🔔 通知</b>：左邊「缺失清單」旁的紅色數字，和清單最上面的「🔔 通知」列出還沒看過的事：<b>組長</b>看到品管開給自己單位的新缺失；<b>管理者、被授權者、品管人員</b>看到組長、管衛人員填好的改善情形。點一筆打開就算看過；也可以按「全部標為已讀」。只算開始使用這個功能之後的新事件，舊案件不會跳出來。</p><p><b>📧 寄信通知</b>${gN(1)}：在清單勾選要通知的案件（沒勾選就是清單上全部未結案的），按「📧 寄信通知」，<b>幾件都寫成一封信</b>，內容只寫「幾年幾月幾日缺失幾件尚未結案」，細節請對方打開工具看。品管人員寄給這些案件負責單位的組長；組長、管衛人員寄給管理者、被授權者、品管人員；收件人可以自己改。選「📧 用 Gmail 寫信」或「📧 用 Outlook 寫信」（看公司信箱是哪一種），會開新分頁、信件內容已經填好，<b>你自己按「傳送」才會寄</b>；不想通知就按「不用通知」。上次選的會記住、下次排在亮的按鈕。都打不開時按「複製內容」貼到信箱寄。收件人是「👥 人員設定」裡填的公司信箱。</p>`)] : [])
   ]},
@@ -2553,23 +2576,28 @@ function restore(input){
       if(!data || !Array.isArray(data.records)) throw 0;
       const incoming = data.records.filter(r=>!r.deleted), inTrash = data.records.filter(r=>r.deleted);
       const trashN = records.filter(r=>r.deleted).length;
-      if(!(await ask(`備份檔內有 ${incoming.length} 筆紀錄${inTrash.length?`（另有「最近刪除」${inTrash.length} 筆）`:''}。\n還原會「取代」目前瀏覽器中的 ${live().length} 筆資料，目前「最近刪除」裡的 ${trashN} 筆案件也會一併被取代，${data.map&&Array.isArray(data.map.maps)&&data.map.maps.length?'\n備份裡的廠區地圖（含所有圖層）也會取代目前的地圖。':''}\n確定嗎？`))) return;
+      const phN = data.records.reduce((n,r)=>n+['photos','improvePhotos'].reduce((m,f)=>m+(Array.isArray(r[f])?r[f]:[]).filter(p=>typeof p==='string'&&p.startsWith('data:')).length,0),0);
+      if(SH.on){ if(!(await ask(`備份檔內有 ${incoming.length} 筆案件${inTrash.length?`（另有「最近刪除」${inTrash.length} 筆）`:''}、${phN} 張照片。\n會把它們放進共用資料：同編號的案件會更新，共用資料裡其他的案件不會刪。${data.map&&Array.isArray(data.map.maps)&&data.map.maps.length?'\n備份裡的廠區地圖會取代目前的地圖。':''}\n照片要一張一張上傳，${phN>50?'大約要幾分鐘，':''}畫面會顯示進度，過程中請不要關閉或切換頁面。\n中途斷掉的話，再按一次「從備份還原」選同一個檔，會接著做，已上傳的照片不會重複上傳。\n確定嗎？`))) return; }
+      else if(!(await ask(`備份檔內有 ${incoming.length} 筆紀錄${inTrash.length?`（另有「最近刪除」${inTrash.length} 筆）`:''}。\n還原會「取代」目前瀏覽器中的 ${live().length} 筆資料，目前「最近刪除」裡的 ${trashN} 筆案件也會一併被取代，${data.map&&Array.isArray(data.map.maps)&&data.map.maps.length?'\n備份裡的廠區地圖（含所有圖層）也會取代目前的地圖。':''}\n確定嗎？`))) return;
       const old = records, oldT = tombs.slice();
       const next = [...incoming, ...inTrash].map(r=>Object.assign(blankRecord(), migrate(r)));
-      if(PH.ok){ try{ await phMoveOut(next); }catch(e){ say('照片存不進去，瀏覽器的儲存空間可能已滿，還原已取消，目前資料沒有變動。'); return; } }
-      if(SH.on){ const ids = new Set(next.map(r=>r.id)); records = records.filter(r=>!ids.has(r.id)).concat(next); } else records = next;
+      if(SH.on){ const cnt = {done:0, ph:0};
+        try{ await shRestoreCases(next, cnt, phN); }
+        catch(e){ busy(null); say(`還原到一半停住了：已放進共用 ${cnt.done}／${next.length} 筆案件、${cnt.ph}／${phN} 張照片${e && e.code==='quota_exceeded' ? '（共用照片空間已滿）' : e && e.code==='not_granted' ? '（你的分享權限不能寫入，請管理者把你設成「編輯者」）' : ''}。\n已經放上去的會保留。請檢查網路後，再按一次「從備份還原」選同一個檔，會從還沒放上去的接著做。`); showList(); return; }
+      } else { if(PH.ok){ try{ await phMoveOut(next); }catch(e){ say('照片存不進去，瀏覽器的儲存空間可能已滿，還原已取消，目前資料沒有變動。'); return; } } records = next; }
       const have = new Set(tombs.map(t=>t.id));
       (Array.isArray(data.tombs)?data.tombs:[]).forEach(t=>{ if(t && t.id && !have.has(t.id)) tombs.push(t); });
       if(!persistAll()){ records = old; tombs = oldT; return; }
       /* 常用選項：跟目前的合併，不會刪掉現有的 */
       if(data.opts){ Object.keys(OPT_KINDS).forEach(k=>{ OPTS[k] = optList([...OPTS[k], ...optList(data.opts[k])]); }); OPTS.holidays = holList([...(OPTS.holidays||[]), ...holList(data.opts.holidays)]); saveOpts(); }
       /* 備份裡有廠區地圖時，一起還原（取代目前的地圖） */
-      if(data.map && Array.isArray(data.map.maps) && data.map.maps.length) await mapApply(data.map, data.mapImages);
-      if(Array.isArray(data.audits)) await auditsRestore(data.audits);
+      if(data.map && Array.isArray(data.map.maps) && data.map.maps.length){ if(SH.on) busy('還原中，請不要關閉或切換頁面\n正在放上廠區地圖'); await mapApply(data.map, data.mapImages); }
+      if(Array.isArray(data.audits)){ if(SH.on && data.audits.length) busy('還原中，請不要關閉或切換頁面\n正在放上稽核紀錄'); await auditsRestore(data.audits); }
+      busy(null);
       if(Array.isArray(data.fragChecks)){ FRAGCHK = data.fragChecks.filter(c=>c && c.id && Array.isArray(c.results)); saveFragChk(); }
       if(data.prefs){ prefsSet(data.prefs); { const v = lyLS('mapNum'); if(['month','mst','open'].includes(v)) MV_NUM = v; } MV_RISK = lyLS('mapRisk')!=='0'; MV_LOCK = lyLS('mapLock')==='1'; MV_ZBG = lyLS('mapZbg')!=='0'; MV_SNAP = lyLS('mapSnap')!=='0'; try{ MV_HIDE = new Set(JSON.parse(lyLS('mapHide')||'[]')); }catch(e){} if(LAYERS[lyLS('mapLayer')]) MV.layer = lyLS('mapLayer'); }
       optUnify(); flash('還原完成'); showList();
-    }catch(e){ say('無法讀取：這不是本工具的備份檔。'); }
+    }catch(e){ busy(null); say('無法讀取：這不是本工具的備份檔。'); }
   };
   fr.readAsText(file);
 }
