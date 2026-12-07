@@ -1186,7 +1186,7 @@ const GUIDES = {
     gStep(6,'產出 PDF 歸檔', gC(gR(`${gB('📄 產出 PDF',{hl:1,n:1})}`)),
       `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：日期在左上，各時段數值（超出範圍標紅）、備註（含異常處理、更正紀錄）、覆核簽名與時間；每頁下方左邊是表單編號、中間是版次、右邊是頁次。項目名稱寫成「群組・項目」的（例：金檢機・模組編號），同一群組會合併成一格，跟 Word 一樣。存到公司的歸檔資料夾。</p><p>按「📝 匯出 Word（原表格式）」會下載跟紙本<b>一模一樣格式</b>的 Word 檔：數值填進原本的格子，超出範圍的字是紅色，可否會打 ■，備註格放備註、異常處理和更正，覆核人放簽名和時間；頁尾跟 PDF 一樣：左邊表單編號、中間版次、右邊頁次（第幾頁／共幾頁）；填的數值一律置中。PDF 的巡檢時段列會寫「巡檢員 誰 已送出 年/月/日 時:分」。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本，也可以匯入／匯出表單檔（含 Word 範本）。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':SH.on?'':'<p>「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本（自己的 Word 檔，格子裡放 {{代號}}）。要加區塊或項目：按「匯出表單檔」，用記事本改，再匯入。表單檔是你自己的資料，<b>不要放到公開的地方</b>。</p>'}`),
     gStep(7,'表單設定（管理者）', gC(gR(`${gB('⚙️ 表單設定',{hl:1,n:1})}`)+gR(`${gIn('例：品名A',1)}${gB('新增',{dk:1,n:2})}`)),
-      `<p>管理者按「⚙️ 表單設定」${gN(1)}：① 表格改必填、可填 NA、下限、上限（往下捲時表頭會固定在上面）；依品名判讀的溫度（例：水槽前段、後段），下限、上限也直接填在表格裡，是「沒有另外列的品名」用的標準。</p><p>② 常用選項是一張一張卡片，每張寫著用在哪些項目；在框裡打字按「新增」${gN(2)}（一次加好幾個用 / 隔開），可以上下移、編輯、刪除。不同區塊可以用不同的清單（例：包裝室的品名跟其他區分開）。改完按「存檔」才會生效。</p>`)
+      `<p>管理者按「⚙️ 表單設定」${gN(1)}：① 表格改必填、可填 NA、下限、上限（往下捲時表頭會固定在上面）；依品名判讀的溫度（例：水槽前段、後段），下限、上限也直接填在表格裡，是「沒有另外列的品名」用的標準。</p><p>② 常用選項是一張一張卡片，每張寫著用在哪些項目；在框裡打字按「新增」${gN(2)}（一次加好幾個用 / 隔開），可以上下移、編輯、刪除。不同區塊、甚至同一區塊的不同欄（例：1F、2F）都可以用不同的清單。改完按「存檔」才會生效。</p>`)
   ]},
   team: { t:'人員設定怎麼用（只有管理者、被授權者看得到）', steps:() => [
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
@@ -6388,6 +6388,9 @@ async function dfCbAdd(btn){
   cur0[name] = (cur0[name]||[]).concat([v]);
   try{ await dfDb().doc('dly/_opts').set({s:JSON.stringify(cur0), at:Date.now(), by:dfMe()}); DF.opts = cur0; DF_CBO.delete(box.dataset.ck); flash('已加入常用：' + v); dfSoft(); }catch(e){ dfErr(e); }
 }
+/* 常用選項清單：row.optc 可以每一欄用不同清單（例：1F、2F 分開），沒有就用 row.opt（名稱＋編號預設 item） */
+function dfOptOf(row, k){ const ci = +String(k).split('|')[2] || 0; return (Array.isArray(row.optc) && row.optc[ci]) || row.opt || (row.type==='pick' ? 'item' : ''); }
+function dfRowLists(sec, row){ const cs = dfColsOf(sec, row); if(Array.isArray(row.optc)) return cs.map((c, ci) => [row.optc[ci] || row.opt || (row.type==='pick' ? 'item' : ''), cs.length > 1 ? c : '']).filter(x => x[0]); const n = row.type==='pick' ? (row.opt||'item') : row.opt; return n ? [[n, '']] : []; }
 function dfInp(row, k, v, lock, g){
   const d = lock ? 'disabled' : '', K = esc(k), st = g && g.dec===0 ? '1' : '0.1', im = g && g.dec===0 ? 'numeric' : 'decimal';
   let h;
@@ -6401,14 +6404,14 @@ function dfInp(row, k, v, lock, g){
   else if(row.type==='temp' || row.type==='num') h = `<span class="dft1">${tIn(v)}${esc(dfU(row))}</span>`;
   else if(row.type==='ok') h = `<span class="dfok">${['可','否'].map(o => `<label class="${v===o?'on':''} ${o==='否'?'no':''}"><input type="radio" name="r_${K}" value="${o}" ${v===o?'checked':''} ${d} data-k="${K}" onchange="dfSet(this)">${o}</label>`).join('')}</span>`;
   else if(row.type==='pick' && row.multi){ const es = dfMParse(v), N = Math.max(1, Math.min(99, parseInt(row.no, 10) || 20)), NL = row.noLabel || '編號', U = row.noUnit || '桶'; if(!es.length) es.push({nm:'', nos:[]});
-    h = `<span class="dfmul">${es.map((e, i) => `<span class="dfent" data-nos="${esc(e.nos.join('.'))}">${dfCombo(row.opt||'item', K, e.nm, d, 'nm'+i)}<span class="dfnos">${e.nos.map(n => `<span class="dfchip">第${esc(n)}${esc(U)}${d?'':`<button type="button" aria-label="移除" onclick="dfMNo(this,'${esc(n)}',0)">✕</button>`}</span>`).join('')}${d?'':`<select data-k="${K}" data-p="no${i}" onchange="dfMNo(this,this.value,1)" aria-label="加${esc(NL)}"><option value="">＋${esc(NL)}</option>${Array.from({length:N}, (_, j) => String(j+1)).filter(n => !e.nos.includes(n)).map(n => `<option value="${n}">第${n}${esc(U)}</option>`).join('')}</select>`}</span>${!d && e.nm && !e.nos.length ? `<div class="small" style="color:#c0392b">⚠ 請加${esc(NL)}（必填）</div>` : ''}${!d && es.length > 1 ? '<button type="button" class="lite dfadd" onclick="dfMDel(this)">✕ 刪除這項</button>' : ''}</span>`).join('')}${d?'':'<button type="button" class="lite dfadd dfmnew" onclick="dfMNew(this)">＋ 再加一項</button>'}</span>`; }
+    h = `<span class="dfmul">${es.map((e, i) => `<span class="dfent" data-nos="${esc(e.nos.join('.'))}">${dfCombo(dfOptOf(row, k), K, e.nm, d, 'nm'+i)}<span class="dfnos">${e.nos.map(n => `<span class="dfchip">第${esc(n)}${esc(U)}${d?'':`<button type="button" aria-label="移除" onclick="dfMNo(this,'${esc(n)}',0)">✕</button>`}</span>`).join('')}${d?'':`<select data-k="${K}" data-p="no${i}" onchange="dfMNo(this,this.value,1)" aria-label="加${esc(NL)}"><option value="">＋${esc(NL)}</option>${Array.from({length:N}, (_, j) => String(j+1)).filter(n => !e.nos.includes(n)).map(n => `<option value="${n}">第${n}${esc(U)}</option>`).join('')}</select>`}</span>${!d && e.nm && !e.nos.length ? `<div class="small" style="color:#c0392b">⚠ 請加${esc(NL)}（必填）</div>` : ''}${!d && es.length > 1 ? '<button type="button" class="lite dfadd" onclick="dfMDel(this)">✕ 刪除這項</button>' : ''}</span>`).join('')}${d?'':'<button type="button" class="lite dfadd dfmnew" onclick="dfMNew(this)">＋ 再加一項</button>'}</span>`; }
   else if(row.type==='pick'){ const s = String(v||''), m = /^(.*)\/(\d+)$/.exec(s), nm = m ? m[1] : s, no = m ? m[2] : '', N = Math.max(1, Math.min(99, parseInt(row.no, 10) || 20));
-    h = `<span class="dfpick">${dfCombo(row.opt||'item', K, nm, d, 'nm')}<label class="dfno">${esc(row.noLabel||'編號')}<select ${d} data-k="${K}" data-p="no" onchange="dfSet(this)"><option value="">—</option>${Array.from({length:N}, (_,i) => `<option ${String(i+1)===no?'selected':''}>${i+1}</option>`).join('')}</select></label>${!d && nm.trim() && !no ? `<div class="small" style="color:#c0392b;width:100%">⚠ 請選${esc(row.noLabel||'編號')}（必填）</div>` : ''}</span>`; }
+    h = `<span class="dfpick">${dfCombo(dfOptOf(row, k), K, nm, d, 'nm')}<label class="dfno">${esc(row.noLabel||'編號')}<select ${d} data-k="${K}" data-p="no" onchange="dfSet(this)"><option value="">—</option>${Array.from({length:N}, (_,i) => `<option ${String(i+1)===no?'selected':''}>${i+1}</option>`).join('')}</select></label>${!d && nm.trim() && !no ? `<div class="small" style="color:#c0392b;width:100%">⚠ 請選${esc(row.noLabel||'編號')}（必填）</div>` : ''}</span>`; }
   else if(row.type==='sel'){ const N = Math.max(1, Math.min(999, parseInt(row.n, 10) || 99)), pre = row.pre || '';
     h = `<select class="dfsel" ${d} data-k="${K}" onchange="dfSet(this)"><option value="">— 請選擇 —</option>${Array.from({length:N}, (_,i) => { const x = pre + (i+1); return `<option ${x===v?'selected':''}>${esc(x)}</option>`; }).join('')}</select>`; }
   else if(row.type==='date'){ const [dv, fm] = String(v||'').split('|');
     h = `<span class="dfdtw"><input type="date" class="dfdt" value="${esc(dv||'')}" ${d} data-k="${K}" onchange="dfSet(this)"><label class="dfdmy"><input type="checkbox" ${fm==='dmy'?'checked':''} ${d} data-k="${K}" data-p="dmy" onchange="dfSet(this)"> 日/月/年</label>${dv ? `<span class="small muted">標示：${esc(dfDate(v))}</span>` : ''}</span>`; }
-  else if(row.opt) h = dfCombo(row.opt, K, dfHas(v) ? String(v) : '', d, '');
+  else if(row.opt || Array.isArray(row.optc)) h = dfCombo(dfOptOf(row, k), K, dfHas(v) ? String(v) : '', d, '');
   else h = `<input type="text" class="dfi dftx" value="${esc(dfHas(v)?v:'')}" ${d} data-k="${K}" onchange="dfSet(this)">`;
   return `<span class="dfcell" data-cell="${K}">${h}</span>`;
 }
@@ -6709,9 +6712,9 @@ function dfSettings(){
   const colsL = L => L.ci>=0 ? [[L.ci, '']] : dfColsOf(L.sec, L.row).map((c, ci) => [ci, dfColsOf(L.sec, L.row).length > 1 ? c : '']);
   const reqH = L => colsL(L).map(([ci, c]) => `<label class="small" style="white-space:nowrap"><input type="checkbox" data-s="${L.si}" data-r="${L.ri}" data-c="${ci}" data-f="reqc" ${dfReq(L.row, ci)?'checked':''}>${esc(c)}</label>`).join(' ');
   const naH = L => !dfIsT(L.row) ? '' : colsL(L).map(([ci, c]) => `<label class="small" style="white-space:nowrap">${esc(c)}<select data-s="${L.si}" data-r="${L.ri}" data-c="${ci}" data-f="nac"><option value="">不可</option>${L.row.type==='temp2' ? `<option value="pre" ${dfNaOf(L.row, ci)==='pre'?'selected':''}>前段</option><option value="all" ${['all',true].includes(dfNaOf(L.row, ci))?'selected':''}>前後</option>` : `<option value="all" ${dfNaOf(L.row, ci)?'selected':''}>可</option>`}</select></label>`).join(' ');
-  const lists = []; (T.sections||[]).forEach(s => s.rows.forEach(r => { const n = r.type==='pick' ? (r.opt||'item') : r.opt; if(n && !lists.includes(n)) lists.push(n); }));
+  const lists = []; (T.sections||[]).forEach(s => s.rows.forEach(r => dfRowLists(s, r).forEach(([n]) => { if(!lists.includes(n)) lists.push(n); })));
   const listT = n => ((T.optNames||{})[n]) || n;
-  const listUse = n => { const u = []; (T.sections||[]).forEach(s => s.rows.forEach(r => { if((r.type==='pick' ? (r.opt||'item') : r.opt)===n) u.push(`${s.name}・${r.label}`); })); return u.join('、'); };
+  const listUse = n => { const u = []; (T.sections||[]).forEach(s => s.rows.forEach(r => { const cs = dfRowLists(s, r).filter(x => x[0]===n); if(!cs.length) return; const all = dfRowLists(s, r).every(x => x[0]===n); u.push(`${s.name}・${r.label}${all ? '' : '（' + cs.map(x => x[1]).join('、') + '）'}`); })); return u.join('、'); };
   const lks = []; (T.sections||[]).forEach(s => s.rows.forEach(r => (r.lk && r.lk.t || []).forEach(t => { if(t && !lks.includes(t)) lks.push(t); })));
   m.innerHTML = `<div class="box mlbox dfset" role="dialog" aria-modal="true"><b style="font-size:16px">⚙️ 表單設定</b>
     <div class="dfscr">
