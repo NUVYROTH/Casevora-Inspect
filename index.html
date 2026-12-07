@@ -1174,7 +1174,7 @@ const GUIDES = {
   ]},
   daily: { t:'日常巡檢怎麼用', steps:() => [
     gStep(1,'選日期、選時段', gC(gR(`${gB('◀ 前一天')}${gIn('2026/12/07',1)}${gB('後一天 ▶')}`)+gR(`${gB('巡檢時段 1',{dk:1,hl:1,n:1})}${gB('巡檢時段 2')}`)),
-      `<p>一天一張表，上面選日期；一天有幾個巡檢時段，就切換「巡檢時段 1、2」${gN(1)}各填一次。</p><p><b>巡檢時段</b>（時間）和<b>巡檢人員</b>會自動帶入現在時間和登入者的名字，可以改。</p>`),
+      `<p>打開工具（或按 F5 重新整理）時，左邊選單就有「🌡️ 日常巡檢」，<b>不用等</b>缺失資料載完就能先點進來填。</p><p>一天一張表，上面選日期；一天有幾個巡檢時段，就切換「巡檢時段 1、2」${gN(1)}各填一次。</p><p><b>巡檢時段</b>（時間）和<b>巡檢人員</b>會自動帶入現在時間和登入者的名字，可以改。</p>`),
     gStep(2,'填寫', gC(gR(`${gIn('室溫 *')}${gIn('18.5 ℃',1)}`)+gR(`${gIn('溫度')}<span class="gx-b rd">12 ℃（超出）</span>`)+gR(`${gB('可')}${gB('否',{rd:1})}`)),
       `<p>打 <b>*</b> 的是必填（冷凍、冷藏、室溫等）。項目下面寫著<b>標準範圍</b>，填的溫度超出範圍、或判定「否」，格子會變紅，下面要寫<b>異常處理</b>，才能送出。標「整數」的不能有小數點。</p><p>有些溫度會依你選的<b>品名</b>自動判讀，標準不會顯示在畫面上；不符合時格子變紅。</p><p>有<b>常用選項</b>的欄位用下拉選；清單沒有的選「其它（自己打字）」，按「＋加入常用」下次就能直接選。名稱＋編號的欄位兩個都要選（必填）。有的欄位可以放<b>好幾項</b>：按「＋ 再加一項」，每一項選名稱，再用「＋桶號」加一個或好幾個（例：品名A-第4.5.6桶、品名B-第1桶），按 ✕ 拿掉。有些日期填好後，相關的日期會自動帶一樣的，可以再改；標示是「日/月/年」（DD/MM/YYYY）的，勾旁邊的「日/月/年」。依品名判讀的溫度，要<b>先選品名</b>才能判讀，沒選會提醒。</p><p>這個時段某條線沒有生產，按「本時段未生產」那一格，那一欄就不用填。下面有<b>📝 備註</b>可以補充說明。</p>`),
     gStep(3,'暫存、送出', gC(gR(`${gB('💾 暫存')}${gB('✅ 送出（送出後鎖定）',{dk:1,hl:1,n:1})}`)),
@@ -5697,6 +5697,7 @@ async function shBoot(){
   SH.role = SH.uid ? (SH.roles[SH.uid] || null) : null;
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
   if(!SH.owner && SH.role && SH.role.r==='rd') return 'rd';   /* 品研組長不載入缺失、稽核、地圖 */
+  try{ shNav(); }catch(e){}   /* 身分一確定就先換左側選單（日常巡檢不用等缺失、稽核載完） */
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
   const got = await shMapLoad();
   if(canSet()) await shMapOwnerSync(got);
@@ -5831,7 +5832,7 @@ function shNav(){
   const foot = side.querySelector('.sfoot');
   if(foot) foot.innerHTML = `<b>CASEVORAS QUALITY & HYGIENE</b><br>${SH.owner?'管理者':SH.role?esc(ROLE_T[SH.role.r]||'')+(SH.role.unit?'・'+esc(SH.role.unit):''):''}・共用資料模式<br>v16`;
   const help = side.querySelector('button[data-v="help"]');
-  if(isLead()){
+  if(isLead() && !side.querySelector('button[data-v="self"]')){
     side.querySelectorAll('button[data-v]').forEach(b => { if(b.dataset.v!=='help' && b.dataset.v!=='list') b.remove(); });
     const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.innerHTML = '<span class="ic">📋</span>我的單位缺失';
     side.querySelector('button[data-v="list"]').insertAdjacentHTML('beforebegin', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
@@ -5839,8 +5840,8 @@ function shNav(){
   if(isHyg()){
     side.querySelectorAll('button[data-v]').forEach(b => { if(!['help','list','stats'].includes(b.dataset.v)) b.remove(); });
   }
-  if(canDaily() && !isRd()){ const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
-  if(isMgr()){ const o = side.querySelector('button[data-v="opts"]'); o.insertAdjacentHTML('afterend', `<button data-v="team" id="teamBtn" onclick="showTeam()"><span class="ic">👥</span>人員設定<b class="nb"></b></button>`); shBadge(); }
+  if(canDaily() && !isRd() && !side.querySelector('button[data-v="daily"]')){ const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
+  if(isMgr() && !$('#teamBtn')){ const o = side.querySelector('button[data-v="opts"]'); o.insertAdjacentHTML('afterend', `<button data-v="team" id="teamBtn" onclick="showTeam()"><span class="ic">👥</span>人員設定<b class="nb"></b></button>`); shBadge(); }
   document.body.classList.toggle('sh-ro', !canSet());
   document.body.classList.toggle('sh-lead', isLead());
 }
@@ -6693,6 +6694,7 @@ async function dfExport(){
   if(sh==='wait'){ shWaitPage(); return; }
   if(sh==='rd'){ shRdPage(); showDaily(); return; }
   if(SH.on){ shNav(); shRO(); }
+  if($('#dfPage')) return;   /* 載入時已經先點進日常巡檢，就留在那裡 */
   const hm = /^#self-([A-Za-z0-9]+)$/.exec(location.hash||'');
   if(hm && SH.on && !isHyg() && areaById(hm[1]) && itemsOf(hm[1]).length){ if(!isLead() || leadAreas().mine.some(a=>a.id===hm[1])){ selfStart(hm[1]); return; } showLead(); say('這個 QR 是其他單位的區域，請掃你負責區域的 QR。'); return; }
   if(isLead()){ showLead(); return; }
