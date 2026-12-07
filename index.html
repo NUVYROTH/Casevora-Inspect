@@ -6554,7 +6554,7 @@ function dfSheetHTML(){
   });
   const nl = s => esc(s).replace(/\n/g, '<br>');
   return `<div class="dfsheet"><div class="c">${esc(DF.date.replace(/-/g,' / '))}</div><div class="t">${esc(T.title||'巡檢表單')}</div>
-    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}" style="text-align:left">${esc(r.time||'—')}　${r.st==='sub'?`巡檢員 ${esc(r.subBy||r.by||'')} 已送出 ${esc(dfTime(r.subAt))}`:'未送出'}</td>`).join('')}</tr>
+    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(r.time||'—')}</span><span>${r.st==='sub'?`巡檢員 ${esc(r.subBy||r.by||'')} 已送出 ${esc(dfTime(r.subAt))}`:'未送出'}</span></div></td>`).join('')}</tr>
     <tr><th colspan="2">巡檢人員</th>${R.map(r => `<td colspan="${U}">${esc(r.by||'—')}</td>`).join('')}</tr>${body}
     <tr><th colspan="2">備註</th>${R.map((r, i) => `<td colspan="${U}" style="text-align:left;vertical-align:top">${nl(dfNoteText(i+1)) || ''}</td>`).join('')}</tr></table>
     <div class="blk sig"><b>覆核人</b>${S && S.at ? `<div><img src="${esc(S.img||'')}"></div><div>${esc(S.by||'')}　簽核時間 ${esc(dfTime(S.at))}${S.note?'　覆核意見：'+esc(S.note):''}</div>` : '<div style="height:64px"></div>'}</div>
