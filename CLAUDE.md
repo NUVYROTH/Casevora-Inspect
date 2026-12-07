@@ -14,8 +14,9 @@
   1. `python3 tools/build_claude_html.py <暫存資料夾>/hygiene-claude.html`
   2. 用 Artifact 工具發布該檔案，`url` 填上面的 claude.ai 版網址。
   3. capabilities 維持（要整組寫出來，少寫的會被收回）：
-     `{"sample":{}, "downloads":true, "assets":{}, "user":{"scopes":["profile"]}, "db":{"rules":[{"path":"cfg","read":"view","write":"admin"},{"path":"req","read":"admin","write":"admin"},{"path":"req/{self}","read":"view","write":"interact"},{"path":"aud","read":"view","write":"interact"},{"path":"phm","read":"view","write":"interact"},{"path":"case","read":"view","write":"interact"}]}}`
+     `{"sample":{}, "downloads":true, "assets":{}, "user":{"scopes":["profile"]}, "db":{"rules":[{"path":"cfg","read":"view","write":"admin"},{"path":"req","read":"admin","write":"admin"},{"path":"req/{self}","read":"view","write":"interact"},{"path":"aud","read":"view","write":"interact"},{"path":"phm","read":"view","write":"interact"},{"path":"case","read":"view","write":"interact"},{"path":"dly","read":"view","write":"interact"}]}}`
      （2026-12-07 擁有者同意、老闆同意改用共用資料。）
+     `dly` 是日常巡檢（2026-12-07 上線）。日常巡檢的表單內容、品名溫度標準、常用選項、Word 範本存在 `cfg/dform`、`cfg/dformx`、`dly/_opts`，只在 claude.ai，不放倉庫；匯入檔由擁有者保管。
   - 測試版：`python3 tools/build_claude_html.py <暫存資料夾>/hygiene-staging.html https://claude.ai/artifact/5XbQDSGaZF2ZeSw2j9TrG4`，再把第一個 `<title>` 改成「共用測試版」，發布到測試版網址。
 
 ## 修改流程
