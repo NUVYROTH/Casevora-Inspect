@@ -674,13 +674,14 @@ main:has(.split){max-width:1320px}
 @media (max-width:699px){.ttbl,.ttbl tbody,.ttbl tr,.ttbl td{display:block;width:auto}.ttbl tr:first-child{display:none}.ttbl tr{border:1px solid var(--line,#dde2e8);border-radius:8px;padding:8px 10px;margin-bottom:10px;background:var(--card)}.ttbl td{border:0;padding:4px 0}.ttbl td:nth-child(2),.ttbl td:nth-child(3){display:inline-block;margin-right:14px}.ttbl td:nth-child(2)::before{content:"身分：";color:var(--muted,#6b7280)}.ttbl td:nth-child(3)::before{content:"單位：";color:var(--muted,#6b7280)}.ttbl td:last-child:empty{display:none}}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}.qgrid figure{margin:0;border:1px dashed #999;border-radius:8px;padding:6px;background:#fff}.qgrid img{width:100%;display:block}
 .dfdate{gap:6px;align-items:center;flex-wrap:wrap}.dftabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.dftabs button{display:flex;flex-direction:column;align-items:flex-start;min-width:140px}.dftabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}.dftabs small{font-size:12px;opacity:.85}
-.dfsec h3{margin:0 0 6px}.dfoff{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px;color:var(--muted,#6b7280)}.dft{width:100%;border-collapse:collapse}.dft th,.dft td{border:1px solid var(--line,#dde2e8);padding:6px;text-align:left;vertical-align:middle}.dft tr>th:first-child{width:28%;background:var(--brand-soft,#f6f1e7)}.dft td.bad,.dfmulti .bad{background:#fde8e6}.dft .rq{color:#c0392b}
+.dfsec h3{margin:0 0 6px}.dfoff{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px;color:var(--muted,#6b7280);font-size:15px}.dfoff label{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--field);border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink,#16213a);background:#fff;min-height:44px;box-sizing:border-box}.dfoff label.on{background:#fff3cd;border-color:#c99a2e}.dfoff input{width:24px;height:24px;margin:0}.dft{width:100%;border-collapse:collapse}.dft th,.dft td{border:1px solid var(--line,#dde2e8);padding:6px;text-align:left;vertical-align:middle}.dft tr>th:first-child{width:28%;background:var(--brand-soft,#f6f1e7)}.dft td.bad,.dfmulti .bad{background:#fde8e6}.dft .rq{color:#c0392b}
 .dfi{width:90px;max-width:100%;box-sizing:border-box}.dftx{width:100%}.dft1,.dft2{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}.dft2 label{display:inline-flex;gap:3px;align-items:center}.dft2 .dfi{width:70px}.dfok{display:inline-flex;gap:6px}.dfok label{border:1px solid var(--field);border-radius:6px;padding:4px 12px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}.dfok label.on{background:#e6f4ea;border-color:#2e7d4f}.dfok label.no.on{background:#fde8e6;border-color:#c0392b}.dfok input{margin:0}
 .dfmulti{display:flex;gap:12px;flex-wrap:wrap}.dfmulti>div{display:flex;gap:4px;align-items:center;padding:2px 6px;border-radius:6px}.dfcl{font-size:13px;color:var(--muted,#6b7280)}.dfna{color:#8a8f99;font-size:13px}.dfab{margin-top:8px;padding:8px 10px;border:1px solid #e6b0aa;background:#fff6f5;border-radius:8px}.dfab textarea{width:100%;box-sizing:border-box}
 .dfsigned{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dfsigned img{width:240px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}.dfpad canvas{width:100%;max-width:480px;aspect-ratio:3/1;border:2px dashed var(--field);border-radius:8px;background:#fff;touch-action:none;display:block}.dfpad input{width:100%;max-width:480px;box-sizing:border-box}
 .dfct{width:100%;border-collapse:collapse;font-size:13px}.dfct th,.dfct td{border:1px solid var(--line,#dde2e8);padding:5px 6px;text-align:left;vertical-align:top}.dfset{max-width:760px!important}
 .dfsheet{font-family:inherit;color:#111;padding:24px;font-size:14px;background:#fff}.dfsheet .t{font-size:22px;font-weight:700;text-align:center}.dfsheet .c{text-align:right;font-size:12px;margin-bottom:8px}.dfsheet table{width:100%;border-collapse:collapse}.dfsheet th,.dfsheet td{border:1px solid #333;padding:4px 6px;text-align:center;font-size:13px}.dfsheet tr.sh th{background:#eee}.dfsheet td.bad,.dfsheet span.bad{color:#c0392b;font-weight:700}.dfsheet td.na{color:#888}.dfsheet .blk{margin-top:10px;font-size:13px}.dfsheet .blk b{display:block;margin-bottom:2px}.dfsheet .sig img{width:200px;border:1px solid #ccc}.dfsheet .ft{margin-top:12px;font-size:11px;color:#555}
-@media (max-width:699px){.dft tr>th:first-child{width:auto;min-width:96px}.dfi{width:76px}.dft2 .dfi{width:60px}.dft th,.dft td{padding:5px 4px}}
+.dfcell{display:inline-block;max-width:100%}.dfcmb{display:inline-flex;flex-direction:column;gap:4px;max-width:100%}.dfcmb select{max-width:100%}.dfcbo{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.dfcbo[hidden]{display:none}.dfcbo .dftx{width:150px}.dfadd{font-size:13px;padding:4px 8px}.dfpick{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:flex-start}.dfno{display:inline-flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap}.dfsel,.dfdt{max-width:100%}td>.dfcell>textarea.dftx,.card>.dfcell{display:block}.card>.dfcell textarea{width:100%;box-sizing:border-box}
+@media (max-width:699px){.dft tr>th:first-child{width:auto;min-width:76px}.dfmulti{flex-direction:column;gap:6px}.dfmulti>div{flex-wrap:wrap}.dft,.dft tbody{display:block}.dft tr{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}.dft tr>th:first-child{grid-column:1/-1;border-bottom:0}.dft tr.dfh>th:first-child{display:none}.dft td.dfall{grid-column:1/-1}.dft td{min-width:0}.dfcell,.dfcmb,.dfpick{width:100%}.dfcmb select,.dfcbo .dftx,.dfsel,.dfdt{width:100%;box-sizing:border-box}.dfcbo .dftx{flex:1 1 90px}.dfok label{padding:4px 10px}.dfi{width:76px}.dft2 .dfi{width:60px}.dft th,.dft td{padding:5px 4px}}
 #busyBox{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:200;background:#16213a;color:#fffdf8;padding:18px 26px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);white-space:pre-line;text-align:center;font-size:16px;line-height:1.7;min-width:min(280px,calc(100vw - 32px));max-width:calc(100vw - 32px);box-sizing:border-box}
 #ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
 .ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1174,8 +1175,8 @@ const GUIDES = {
   daily: { t:'日常巡檢怎麼用', steps:() => [
     gStep(1,'選日期、選時段', gC(gR(`${gB('◀ 前一天')}${gIn('2026/12/07',1)}${gB('後一天 ▶')}`)+gR(`${gB('巡檢時段 1',{dk:1,hl:1,n:1})}${gB('巡檢時段 2')}`)),
       `<p>一天一張表，上面選日期；一天有幾個巡檢時段，就切換「巡檢時段 1、2」${gN(1)}各填一次。</p><p><b>巡檢時段</b>（時間）和<b>巡檢人員</b>會自動帶入現在時間和登入者的名字，可以改。</p>`),
-    gStep(2,'填寫', gC(gR(`${gIn('室溫 *')}${gIn('18.5 ℃',1)}`)+gR(`${gIn('冷藏室')}<span class="gx-b rd">12 ℃（超出）</span>`)+gR(`${gB('可')}${gB('否',{rd:1})}`)),
-      `<p>打 <b>*</b> 的是必填（冷凍、冷藏、室溫等）。項目下面寫著<b>標準範圍</b>，填的溫度超出範圍、或判定「否」，格子會變紅，下面要寫<b>異常處理</b>，才能送出。</p><p>這個時段某條線沒有生產，勾「本時段未生產」，那一欄就不用填。</p>`),
+    gStep(2,'填寫', gC(gR(`${gIn('室溫 *')}${gIn('18.5 ℃',1)}`)+gR(`${gIn('溫度')}<span class="gx-b rd">12 ℃（超出）</span>`)+gR(`${gB('可')}${gB('否',{rd:1})}`)),
+      `<p>打 <b>*</b> 的是必填（冷凍、冷藏、室溫等）。項目下面寫著<b>標準範圍</b>，填的溫度超出範圍、或判定「否」，格子會變紅，下面要寫<b>異常處理</b>，才能送出。標「整數」的不能有小數點。</p><p>有些溫度會依你選的<b>品名</b>自動判讀，標準不會顯示在畫面上；不符合時格子變紅。</p><p>有<b>常用選項</b>的欄位用下拉選；清單沒有的選「其它（自己打字）」，按「＋加入常用」下次就能直接選。編號類的欄位用選的。有些日期填好後，相關的日期會自動帶一樣的，可以再改。</p><p>這個時段某條線沒有生產，按「本時段未生產」那一格，那一欄就不用填。下面有<b>📝 備註</b>可以補充說明。</p>`),
     gStep(3,'暫存、送出', gC(gR(`${gB('💾 暫存')}${gB('✅ 送出（送出後鎖定）',{dk:1,hl:1,n:1})}`)),
       `<p>還沒填完可以先「💾 暫存」。填完按「✅ 送出」${gN(1)}：<b>送出後原始數據就鎖定</b>，不能直接改。</p>`),
     gStep(4,'填錯了：更正', gC(gR(`${gB('✏️ 更正',{dk:1,hl:1,n:1})}`)+gR(gIn('更正原因：抄寫錯誤…',1))),
@@ -1183,7 +1184,7 @@ const GUIDES = {
     gStep(5,'組長覆核簽核', gC(`<div class="gx-dash">✍ 在框內簽名</div>`+gR(`${gB('✍️ 確認簽核',{dk:1,hl:1,n:1})}`)),
       `<p>每天的紀錄都送出後，由<b>品研組長</b>（或管理者、被授權者）在「🖋 覆核」框內手寫簽名，按「✍️ 確認簽核」${gN(1)}。會記下簽核帳號、名字和時間。簽核後如果又有更正，會提醒要重新簽核。</p><p class="muted small">🔴 這是公司內部的電子簽核紀錄，不是政府認證的電子簽章；要給外部稽核使用前，請先確認對方接受。</p>`),
     gStep(6,'產出 PDF 歸檔', gC(gR(`${gB('📄 產出 PDF',{hl:1,n:1})}`)),
-      `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：各時段數值（超出範圍標紅）、異常處理、更正紀錄、覆核簽名與時間，存到公司的歸檔資料夾。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填和標準範圍，也可以匯入／匯出表單檔。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':''}`)
+      `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：各時段數值（超出範圍標紅）、備註（含異常處理、更正紀錄）、覆核簽名與時間，存到公司的歸檔資料夾。</p><p>按「📝 匯出 Word（原表格式）」會下載跟紙本<b>一模一樣格式</b>的 Word 檔：數值填進原本的格子，超出範圍的字是紅色，可否會打 ■，備註格放備註、異常處理和更正，覆核人放簽名和時間。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本，也可以匯入／匯出表單檔（含 Word 範本）。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':''}`)
   ]},
   team: { t:'人員設定怎麼用（只有管理者、被授權者看得到）', steps:() => [
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
@@ -6128,35 +6129,53 @@ async function teamOwnMail(v){
 }
 
 /* ---------- 🌡️ 日常巡檢表單 ----------
-   表單內容（區塊、項目、溫度範圍）存在共用資料 cfg/dform，由管理者匯入；程式裡不放公司表單。
+   表單內容（區塊、項目、溫度範圍、常用選項、依品名的標準、Word 範本）都存在共用資料 cfg/，由管理者匯入；程式裡不放公司表單。
    每天每個巡檢時段一份 dly/<日期>_r<n>，覆核簽核 dly/<日期>_s。
    送出後鎖定；要改只能走「更正」：填原因，保留改前改後。 */
-const DF = { tpl:null, tplAt:0, date:'', rd:{}, sign:undefined, unsub:[], tab:1, work:{}, dirty:false };
+const DF = { tpl:null, tplAt:0, opts:{}, docx:null, date:'', rd:{}, sign:undefined, unsub:[], tab:1, work:{}, dirty:false };
+const DF_TYPES = ['temp','temp2','ok','num','text','pick','sel','date'];
 const canDaily = () => SH.on && (SH.owner || (!!SH.role && ['auth','qa','rd'].includes(SH.role.r)));
 const canDfSign = () => SH.on && (SH.owner || isAuth() || isRd());
 const dfKey = (sid, k, ci) => sid + '|' + k + '|' + ci;
 const dfColsOf = (sec, row) => row.cols || sec.cols || [''];
+const dfIsT = row => ['temp','temp2','num'].includes(row.type);
 const dfU = row => row.type==='num' ? (row.unit || '') : '℃';
 const dfHas = x => x!==undefined && x!==null && x!=='';
 function dfNum(x){ if(!dfHas(x)) return null; const n = Number(x); return isFinite(n) ? n : null; }
-function dfRange(row){ const a = dfHas(row.min) ? row.min : null, b = dfHas(row.max) ? row.max : null, u = dfU(row);
-  return a!==null && b!==null ? `${a}～${b}${u}` : a!==null ? `≥ ${a}${u}` : b!==null ? `≤ ${b}${u}` : ''; }
-function dfBad(row, v){
-  if(row.type==='ok') return v==='否';
-  if(!['temp','temp2','num'].includes(row.type)) return false;
-  const vs = row.type==='temp2' ? (Array.isArray(v) ? v : []) : [v];
-  return vs.some(x => { const n = dfNum(x); if(n===null) return false; return (dfHas(row.min) && n < Number(row.min)) || (dfHas(row.max) && n > Number(row.max)); });
+/* 名稱＋編號存成「名稱/5」；查標準時只看名稱 */
+function dfItemName(v){ const s = String(v||'').trim(), m = /^(.*)\/(\d+)$/.exec(s); return (m ? m[1] : s).trim(); }
+/* 標準範圍：項目設定 → 每一欄自己的範圍（cr）→ 依品名查表（lk；查表的標準不顯示在畫面上） */
+function dfRng(sec, row, ci, r){
+  const o = {min:row.min, max:row.max, dec:row.dec, hid:false};
+  const c = Array.isArray(row.cr) ? row.cr[ci] : null; if(c) ['min','max','dec'].forEach(f => { if(dfHas(c[f])) o[f] = c[f]; });
+  if(row.lk && DF.tpl){ const tn = (row.lk.t||[])[ci], tb = tn && DF.tpl.lk ? DF.tpl.lk[tn] : null;
+    if(tb){ o.hid = true; const nm = r ? dfItemName((r.v||{})[dfKey(sec.id, row.lk.by||'item', ci)]) : '', e = nm ? tb[nm] : null;
+      o.min = e && dfHas(e[0]) ? e[0] : undefined; o.max = e && dfHas(e[1]) ? e[1] : undefined; } }
+  return o;
 }
-function dfEmpty(row, v){ if(row.type==='temp2') return !(Array.isArray(v) && dfHas(v[0]) && dfHas(v[1])); return !dfHas(v) || String(v).trim()===''; }
+function dfRangeText(row, g){ if(g.hid) return ''; const a = dfHas(g.min) ? g.min : null, b = dfHas(g.max) ? g.max : null, u = dfU(row);
+  return (a!==null && b!==null ? `${a}～${b}${u}` : a!==null ? `≥ ${a}${u}` : b!==null ? `≤ ${b}${u}` : '') + (g.dec===0 && (a!==null || b!==null) ? '（整數）' : ''); }
+function dfBad(row, v, g){
+  if(row.type==='ok') return v==='否';
+  if(!dfIsT(row)) return false;
+  g = g || {min:row.min, max:row.max};
+  const vs = row.type==='temp2' ? (Array.isArray(v) ? v : []) : [v];
+  return vs.some(x => { const n = dfNum(x); if(n===null) return false; return (dfHas(g.min) && n < Number(g.min)) || (dfHas(g.max) && n > Number(g.max)); });
+}
+const dfBadAt = (r, sec, row, ci, v) => dfBad(row, v===undefined ? (r.v||{})[dfKey(sec.id, row.k, ci)] : v, dfRng(sec, row, ci, r));
+function dfDecBad(row, v, g){ if(!dfIsT(row) || g.dec!==0) return false; const vs = row.type==='temp2' ? (Array.isArray(v) ? v : []) : [v]; return vs.some(x => { const n = dfNum(x); return n!==null && !Number.isInteger(n); }); }
+function dfEmpty(row, v){ if(row.type==='temp2') return !(Array.isArray(v) && dfHas(v[0]) && dfHas(v[1])); if(row.type==='pick') return !dfItemName(v); return !dfHas(v) || String(v).trim()===''; }
 function dfFmt(row, v){
   if(row.type==='temp2'){ const a = Array.isArray(v) ? v : []; return dfHas(a[0]) || dfHas(a[1]) ? `前 ${dfHas(a[0])?a[0]:'—'}／後 ${dfHas(a[1])?a[1]:'—'}℃` : ''; }
   if(!dfHas(v)) return '';
+  if(row.type==='date') return String(v).replace(/-/g, '/');
   return row.type==='temp' ? v + '℃' : row.type==='num' ? v + (row.unit||'') : String(v);
 }
 function dfCells(cb){ (DF.tpl.sections||[]).forEach(sec => (sec.rows||[]).forEach(row => dfColsOf(sec, row).forEach((c, ci) => cb(sec, row, ci, c)))); }
-const dfName = (sec, row, c) => `${sec.name}・${row.label}${c ? '（'+c+'）' : ''}`;
+const DF_NOTE = {sec:{id:'_', name:'備註'}, row:{k:'_note', label:'備註', type:'text'}, ci:0, c:''};
+const dfName = (sec, row, c) => sec.id==='_' ? '備註' : `${sec.name}・${row.label}${c ? '（'+c+'）' : ''}`;
 const dfIsOff = (r, sec, row, ci) => !row.cols && !!(r.off||{})[sec.id+'|'+ci];
-function dfFind(key){ let f = null; dfCells((sec, row, ci, c) => { if(!f && dfKey(sec.id, row.k, ci)===key) f = {sec, row, ci, c}; }); return f; }
+function dfFind(key){ if(key==='_note') return DF_NOTE; let f = null; dfCells((sec, row, ci, c) => { if(!f && dfKey(sec.id, row.k, ci)===key) f = {sec, row, ci, c}; }); return f; }
 function dfBlank(n){ return {date:DF.date, n, time:'', by:'', st:'draft', v:{}, ab:{}, off:{}, corr:[]}; }
 const dfRound = n => DF.rd[n] || dfBlank(n);
 function dfWork(){
@@ -6167,16 +6186,21 @@ function dfWork(){
   return DF.work[n];
 }
 function dfCheck(r){
-  const miss = [], ab = [];
-  dfCells((sec, row, ci, c) => { if(dfIsOff(r, sec, row, ci)) return; const k = dfKey(sec.id, row.k, ci), v = (r.v||{})[k];
+  const miss = [], ab = [], fmt = [];
+  dfCells((sec, row, ci, c) => { if(dfIsOff(r, sec, row, ci)) return; const k = dfKey(sec.id, row.k, ci), v = (r.v||{})[k], g = dfRng(sec, row, ci, r);
     if(row.req && dfEmpty(row, v)) miss.push(dfName(sec, row, c));
-    if(dfBad(row, v) && !String((r.ab||{})[k]||'').trim()) ab.push(dfName(sec, row, c)); });
+    if(dfDecBad(row, v, g)) fmt.push(dfName(sec, row, c));
+    if(dfBad(row, v, g) && !String((r.ab||{})[k]||'').trim()) ab.push(dfName(sec, row, c)); });
   if(!String(r.time||'').trim()) miss.unshift('巡檢時段'); if(!String(r.by||'').trim()) miss.unshift('巡檢人員');
-  return {miss, ab};
+  return {miss, ab, fmt};
 }
+/* 常用選項：表單檔內建的（tpl.opts）＋大家按「加入常用」的（dly/_opts；品管、品研組長也能寫） */
+function dfList(name){ const a = ((DF.tpl && DF.tpl.opts) || {})[name] || [], b = DF.opts[name] || [], out = []; [...a, ...b].forEach(x => { x = String(x||'').trim(); if(x && !out.includes(x)) out.push(x); }); return out; }
 async function dfLoadTpl(){
   try{ const d = await SH.db.doc('cfg/dform').get(); const v = d.exists ? d.data() : null; DF.tpl = v && v.s ? JSON.parse(v.s) : null; DF.tplAt = (v && v.at) || 0; }
   catch(e){ DF.tpl = null; }
+  try{ const d = await SH.db.doc('dly/_opts').get(); const v = d.exists ? d.data() : null; DF.opts = v && v.s ? JSON.parse(v.s) : {}; }catch(e){ DF.opts = {}; }
+  try{ const d = await SH.db.doc('cfg/dformx').get(); const v = d.exists ? d.data() : null; DF.docx = v && v.b ? {name:v.name||'', at:v.at||0} : null; }catch(e){ DF.docx = null; }
   return DF.tpl;
 }
 async function showDaily(date){
@@ -6220,7 +6244,7 @@ function dfRender(){
   $('#app').innerHTML = `<div id="dfPage">
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>🌡️ 日常巡檢｜${esc(T.title||'巡檢表單')}</h1><span class="muted">${esc(T.code||'')}</span></div><span class="lbadge">● 共用資料模式</span></div>
       <div class="hc-bot"><div class="row dfdate"><button class="lite" onclick="dfShift(-1)">◀ 前一天</button><input type="date" value="${esc(DF.date)}" max="${today()}" onchange="dfGo(this.value)"><button class="lite" onclick="dfShift(1)" ${DF.date>=today()?'disabled':''}>後一天 ▶</button>${DF.date!==today()?`<button class="lite" onclick="dfGo(today())">回今天</button>`:''}</div>
-      <div class="ptools"><button class="lite" onclick="dfPdf()">📄 產出 PDF</button>${isMgr()?`<button class="lite" onclick="dfSettings()">⚙️ 表單設定</button>`:''}</div></div></div>
+      <div class="ptools">${DF.docx?`<button class="lite" onclick="dfDocx()">📝 匯出 Word（原表格式）</button>`:''}<button class="lite" onclick="dfPdf()">📄 產出 PDF</button>${isMgr()?`<button class="lite" onclick="dfSettings()">⚙️ 表單設定</button>`:''}</div></div></div>
     ${guideBox('daily')}
     <div class="dftabs">${Array.from({length:N}, (_,i) => i+1).map(n => `<button class="${n===DF.tab?'on':''}" onclick="dfTab(${n})">巡檢時段 ${n}<small>${dfStat(n)}</small></button>`).join('')}</div>
     <div class="card dfhead"><div class="grid">
@@ -6229,6 +6253,7 @@ function dfRender(){
       ${lock ? `<div class="notice ok small">✅ 已於 ${esc(dfTime(w.subAt))} 由 ${esc(w.subBy||w.by||'')} 送出，原始數據已鎖定。要修改請按下面的「✏️ 更正」。</div>` : `<div class="small muted">打 * 的是必填；超出範圍會變紅，要填「異常處理」；這個時段沒有生產的線，勾「未生產」就不用填。</div>`}
     </div>
     ${(T.sections||[]).map(sec => dfSecHTML(sec, w, lock)).join('')}
+    ${T.note ? `<div class="card"><h3 style="margin-top:0">📝 備註</h3><span class="dfcell" data-cell="_note"><textarea rows="3" class="dftx" ${lock?'disabled':''} data-k="_note" onchange="dfSet(this)" placeholder="這個時段要補充說明的事（可不填）">${esc((w.v||{})._note||'')}</textarea></span></div>` : ''}
     <div class="card dfact"><div class="row">${lock
       ? `<button class="primary" onclick="dfCorr(${DF.tab})">✏️ 更正</button><span class="small muted">更正要填原因，改前、改後都會保留在「更正紀錄」。</span>`
       : `<button onclick="dfSave(false)">💾 暫存</button><button class="primary" onclick="dfSave(true)">✅ 送出（送出後鎖定）</button>`}</div></div>
@@ -6247,48 +6272,83 @@ function dfRender(){
 function dfTime(ms){ if(!ms) return ''; const d = new Date(ms); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function dfSecHTML(sec, w, lock){
   const cols = sec.cols || [''];
-  const offRow = cols.length && cols[0]!=='' ? `<div class="dfoff small">本時段未生產：${cols.map((c, ci) => `<label><input type="checkbox" ${(w.off||{})[sec.id+'|'+ci]?'checked':''} ${lock?'disabled':''} onchange="dfOffSet('${esc(sec.id)}',${ci},this.checked)"> ${esc(c)}</label>`).join('')}</div>` : '';
+  const offRow = cols.length && cols[0]!=='' ? `<div class="dfoff">本時段未生產：${cols.map((c, ci) => `<label class="${(w.off||{})[sec.id+'|'+ci]?'on':''}"><input type="checkbox" ${(w.off||{})[sec.id+'|'+ci]?'checked':''} ${lock?'disabled':''} onchange="dfOffSet('${esc(sec.id)}',${ci},this.checked)"> ${esc(c)}</label>`).join('')}</div>` : '';
   const abs = [];
   const rows = (sec.rows||[]).map(row => {
     const own = !!row.cols, rc = dfColsOf(sec, row);
-    const cell = (ci, c) => { const k = dfKey(sec.id, row.k, ci), v = (w.v||{})[k], off = dfIsOff(w, sec, row, ci), bad = !off && dfBad(row, v);
+    const cell = (ci, c) => { const k = dfKey(sec.id, row.k, ci), v = (w.v||{})[k], off = dfIsOff(w, sec, row, ci), g = dfRng(sec, row, ci, w), bad = !off && dfBad(row, v, g);
       if(bad) abs.push({k, name: dfName(sec, row, c), val: dfFmt(row, v)});
-      return off ? `<span class="dfna">NA（未生產）</span>` : `${own && c ? `<span class="dfcl">${esc(c)}</span>` : ''}${dfInp(row, k, v, lock, bad)}`; };
-    const tds = own ? `<td colspan="${cols.length}"><div class="dfmulti">${rc.map((c, ci) => `<div class="${dfBad(row,(w.v||{})[dfKey(sec.id,row.k,ci)])?'bad':''}">${cell(ci, c)}</div>`).join('')}</div></td>`
-      : cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci); return `<td class="${!dfIsOff(w,sec,row,ci) && dfBad(row,(w.v||{})[k])?'bad':''}">${cell(ci, c)}</td>`; }).join('');
-    return `<tr><th>${esc(row.label)}${row.req?' <span class="rq">*</span>':''}${dfRange(row)?`<div class="small muted">標準 ${esc(dfRange(row))}</div>`:''}</th>${tds}</tr>`;
+      const rt = own && Array.isArray(row.cr) && row.cr[ci] ? dfRangeText(row, g) : '';
+      return off ? `<span class="dfna">NA（未生產）</span>` : `${own && c ? `<span class="dfcl">${esc(c)}${rt?` <small>${esc(rt)}</small>`:''}</span>` : ''}${dfInp(row, k, v, lock, g)}${!off && dfDecBad(row, v, g) ? '<div class="small" style="color:#c0392b">請填整數</div>' : ''}${g.hid && !off && bad ? '<div class="small" style="color:#c0392b">不符合這個品名的標準</div>' : ''}`; };
+    const tds = own ? `<td class="dfall" colspan="${cols.length}"><div class="dfmulti">${rc.map((c, ci) => `<div class="${dfBadAt(w, sec, row, ci)?'bad':''}">${cell(ci, c)}</div>`).join('')}</div></td>`
+      : cols.map((c, ci) => `<td class="${!dfIsOff(w,sec,row,ci) && dfBadAt(w, sec, row, ci)?'bad':''}">${cell(ci, c)}</td>`).join('');
+    const rg = row.cr ? '' : dfRangeText(row, dfRng(sec, row, 0, null));
+    return `<tr><th>${esc(row.label)}${row.req?' <span class="rq">*</span>':''}${rg?`<div class="small muted">標準 ${esc(rg)}</div>`:''}</th>${tds}</tr>`;
   }).join('');
   return `<div class="card dfsec"><h3>${esc(sec.name)}</h3>${offRow}
-    <div class="tblwrap"><table class="dft">${cols.length && cols[0]!=='' ? `<tr><th></th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` : ''}${rows}</table></div>
+    <div class="tblwrap"><table class="dft" style="--n:${cols.length}">${cols.length && cols[0]!=='' ? `<tr class="dfh"><th></th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` : ''}${rows}</table></div>
     ${abs.length ? `<div class="dfab"><b>⚠ 異常處理（超出範圍或判定「否」，請寫處理方式）</b>${abs.map(a => `<label class="f">${esc(a.name)}：${esc(a.val)}</label><textarea rows="2" ${lock?'disabled':''} oninput="dfWork().ab['${esc(a.k)}']=this.value;DF.dirty=true" placeholder="例：已通知操作人員調整，10 分鐘後複測 4℃">${esc((w.ab||{})[a.k]||'')}</textarea>`).join('')}</div>` : ''}
   </div>`;
 }
-function dfInp(row, k, v, lock, bad){
-  const d = lock ? 'disabled' : '', K = esc(k);
-  if(row.type==='temp2'){ const a = Array.isArray(v) ? v : []; return `<span class="dft2"><label>前<input type="number" step="0.1" inputmode="decimal" class="dfi" value="${esc(dfHas(a[0])?a[0]:'')}" ${d} data-k="${K}" data-i="0" onchange="dfSet(this)"></label><label>後<input type="number" step="0.1" inputmode="decimal" class="dfi" value="${esc(dfHas(a[1])?a[1]:'')}" ${d} data-k="${K}" data-i="1" onchange="dfSet(this)"></label>℃</span>`; }
-  if(row.type==='temp' || row.type==='num') return `<span class="dft1"><input type="number" step="${row.type==='temp'?'0.1':'any'}" inputmode="decimal" class="dfi" value="${esc(dfHas(v)?v:'')}" ${d} data-k="${K}" onchange="dfSet(this)">${esc(dfU(row))}</span>`;
-  if(row.type==='ok') return `<span class="dfok">${['可','否'].map(o => `<label class="${v===o?'on':''} ${o==='否'?'no':''}"><input type="radio" name="r_${K}" value="${o}" ${v===o?'checked':''} ${d} data-k="${K}" onchange="dfSet(this)">${o}</label>`).join('')}</span>`;
-  return `<input type="text" class="dfi dftx" value="${esc(dfHas(v)?v:'')}" ${d} data-k="${K}" onchange="dfSet(this)">`;
+/* 有常用選項的欄位：下拉選；清單沒有的選「其它」自己打，可以「＋加入常用」 */
+function dfCombo(list, K, v, d, part){
+  const L = dfList(list), other = (!!v && !L.includes(v)) || !L.length;
+  return `<span class="dfcmb" data-l="${esc(list)}"><select ${d} onchange="dfCbPick(this)" aria-label="常用選項"><option value="">— 請選擇 —</option>${L.map(x => `<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x)}</option>`).join('')}<option value="__o" ${other?'selected':''}>其它（自己打字）</option></select><span class="dfcbo" ${other?'':'hidden'}><input type="text" class="dfi dftx" value="${esc(v||'')}" ${d} data-k="${K}" ${part?`data-p="${part}"`:''} onchange="dfSet(this)">${d?'':'<button type="button" class="lite dfadd" onclick="dfCbAdd(this)">＋加入常用</button>'}</span></span>`;
+}
+function dfCbPick(sel){ const box = sel.closest('.dfcmb'), o = box.querySelector('.dfcbo'), inp = o.querySelector('input'), other = sel.value==='__o';
+  o.hidden = !other; inp.value = other ? '' : sel.value; inp.dispatchEvent(new Event('change', {bubbles:true})); if(other) inp.focus(); }
+async function dfCbAdd(btn){
+  const box = btn.closest('.dfcmb'), name = box.dataset.l, v = box.querySelector('input').value.trim();
+  if(!v){ say('請先在框裡打字，再按「加入常用」。'); return; }
+  if(dfList(name).includes(v)){ flash('已經在常用裡'); return; }
+  let cur0 = {}; try{ const d = await SH.db.doc('dly/_opts').get(); cur0 = d.exists && d.data().s ? JSON.parse(d.data().s) : {}; }catch(e){}
+  cur0[name] = (cur0[name]||[]).concat([v]);
+  try{ await SH.db.doc('dly/_opts').set({s:JSON.stringify(cur0), at:Date.now(), by:myName()}); DF.opts = cur0; flash('已加入常用：' + v); dfSoft(); }catch(e){ shErr(e); }
+}
+function dfInp(row, k, v, lock, g){
+  const d = lock ? 'disabled' : '', K = esc(k), st = g && g.dec===0 ? '1' : '0.1', im = g && g.dec===0 ? 'numeric' : 'decimal';
+  let h;
+  if(row.type==='temp2'){ const a = Array.isArray(v) ? v : []; h = `<span class="dft2"><label>前<input type="number" step="${st}" inputmode="${im}" class="dfi" value="${esc(dfHas(a[0])?a[0]:'')}" ${d} data-k="${K}" data-i="0" onchange="dfSet(this)"></label><label>後<input type="number" step="${st}" inputmode="${im}" class="dfi" value="${esc(dfHas(a[1])?a[1]:'')}" ${d} data-k="${K}" data-i="1" onchange="dfSet(this)"></label>℃</span>`; }
+  else if(row.type==='temp' || row.type==='num') h = `<span class="dft1"><input type="number" step="${row.type==='temp'?st:'any'}" inputmode="${row.type==='temp'?im:'decimal'}" class="dfi" value="${esc(dfHas(v)?v:'')}" ${d} data-k="${K}" onchange="dfSet(this)">${esc(dfU(row))}</span>`;
+  else if(row.type==='ok') h = `<span class="dfok">${['可','否'].map(o => `<label class="${v===o?'on':''} ${o==='否'?'no':''}"><input type="radio" name="r_${K}" value="${o}" ${v===o?'checked':''} ${d} data-k="${K}" onchange="dfSet(this)">${o}</label>`).join('')}</span>`;
+  else if(row.type==='pick'){ const s = String(v||''), m = /^(.*)\/(\d+)$/.exec(s), nm = m ? m[1] : s, no = m ? m[2] : '', N = Math.max(1, Math.min(99, parseInt(row.no, 10) || 20));
+    h = `<span class="dfpick">${dfCombo(row.opt||'item', K, nm, d, 'nm')}<label class="dfno">${esc(row.noLabel||'編號')}<select ${d} data-k="${K}" data-p="no" onchange="dfSet(this)"><option value="">—</option>${Array.from({length:N}, (_,i) => `<option ${String(i+1)===no?'selected':''}>${i+1}</option>`).join('')}</select></label></span>`; }
+  else if(row.type==='sel'){ const N = Math.max(1, Math.min(999, parseInt(row.n, 10) || 99)), pre = row.pre || '';
+    h = `<select class="dfsel" ${d} data-k="${K}" onchange="dfSet(this)"><option value="">— 請選擇 —</option>${Array.from({length:N}, (_,i) => { const x = pre + (i+1); return `<option ${x===v?'selected':''}>${esc(x)}</option>`; }).join('')}</select>`; }
+  else if(row.type==='date') h = `<input type="date" class="dfdt" value="${esc(dfHas(v)?v:'')}" ${d} data-k="${K}" onchange="dfSet(this)">`;
+  else if(row.opt) h = dfCombo(row.opt, K, dfHas(v) ? String(v) : '', d, '');
+  else h = `<input type="text" class="dfi dftx" value="${esc(dfHas(v)?v:'')}" ${d} data-k="${K}" onchange="dfSet(this)">`;
+  return `<span class="dfcell" data-cell="${K}">${h}</span>`;
+}
+/* 從一格的輸入框讀出值（填表、更正共用） */
+function dfRead(box, row){
+  if(row.type==='temp2') return [...box.querySelectorAll('input[data-i]')].map(i => i.value);
+  if(row.type==='ok'){ const c = box.querySelector('input:checked'); return c ? c.value : ''; }
+  if(row.type==='pick'){ const nm = ((box.querySelector('input[data-p="nm"]')||{}).value||'').trim(), no = (box.querySelector('select[data-p="no"]')||{}).value||''; return nm ? nm + (no ? '/' + no : '') : ''; }
+  if(row.type==='sel') return (box.querySelector('select')||{}).value || '';
+  const i = box.querySelector('textarea, input'); return i ? (row.type==='text' ? i.value.trim() : i.value) : '';
 }
 function dfSet(el){
   const w = dfWork(), k = el.dataset.k, f = dfFind(k); if(!f || w.st==='sub') return;
-  if(f.row.type==='temp2'){ const a = Array.isArray(w.v[k]) ? w.v[k].slice() : ['','']; a[+el.dataset.i] = el.value; w.v[k] = a; }
-  else w.v[k] = el.value;
+  const box = el.closest('.dfcell'); if(!box) return;
+  const old = w.v[k], nv = dfRead(box, f.row); w.v[k] = nv;
+  /* 有 copy 的日期：填好後，指定的另一格跟著帶（那一格還沒填，或原本跟這格一樣時） */
+  if(f.row.copy && f.sec.id!=='_'){ const tk = dfKey(f.sec.id, f.row.copy, f.ci), tv = w.v[tk]; if(!dfHas(tv) || tv===old) w.v[tk] = nv; }
   DF.dirty = true; dfSoft();
 }
 /* 改完一格後重畫：等目前的事件做完再畫，並把游標放回原本那一格 */
 let dfSoftT = 0;
 function dfSoft(){ clearTimeout(dfSoftT); dfSoftT = setTimeout(() => {
-  const a = document.activeElement, k = a && a.dataset ? a.dataset.k : '', i = a && a.dataset ? a.dataset.i : '';
+  const a = document.activeElement, k = a && a.dataset ? a.dataset.k : '', i = a && a.dataset ? (a.dataset.i||a.dataset.p||'') : '';
   dfRender();
-  if(k){ const e = [...document.querySelectorAll('#dfPage [data-k]')].find(x => x.dataset.k===k && (x.dataset.i||'')===(i||'')); if(e && e.type!=='radio') e.focus(); }
+  if(k){ const e = [...document.querySelectorAll('#dfPage [data-k]')].find(x => x.dataset.k===k && (x.dataset.i||x.dataset.p||'')===i); if(e && e.type!=='radio' && e.offsetParent) e.focus(); }
 }, 0); }
 function dfOffSet(sid, ci, on){ const w = dfWork(); w.off = w.off || {}; if(on) w.off[sid+'|'+ci] = true; else delete w.off[sid+'|'+ci]; DF.dirty = true; dfSoft(); }
 async function dfSave(submit){
   const w = dfWork(), n = DF.tab; if(w.st==='sub') return;
   if(submit){
     const c = dfCheck(w);
-    if(c.miss.length || c.ab.length){ say((c.miss.length ? '還沒填（必填）：\n- ' + c.miss.join('\n- ') : '') + (c.ab.length ? (c.miss.length?'\n\n':'') + '超出範圍或判定「否」，請填異常處理：\n- ' + c.ab.join('\n- ') : '')); return; }
+    if(c.miss.length || c.ab.length || c.fmt.length){ say([c.miss.length ? '還沒填（必填）：\n- ' + c.miss.join('\n- ') : '', c.fmt.length ? '請填整數（不要有小數點）：\n- ' + c.fmt.join('\n- ') : '', c.ab.length ? '超出範圍或判定「否」，請填異常處理：\n- ' + c.ab.join('\n- ') : ''].filter(Boolean).join('\n\n')); return; }
     if(!(await ask(`送出巡檢時段 ${n}？\n送出後原始數據會鎖定，之後要改只能用「更正」，並填寫修改原因。`))) return;
   }
   const doc = Object.assign({}, w, {date:DF.date, n, at:Date.now(), byId:SH.uid});
@@ -6300,6 +6360,7 @@ async function dfSave(submit){
 function dfCorr(n){
   const r = dfRound(n); if(r.st!=='sub') return;
   const opts = []; dfCells((sec, row, ci, c) => { if(dfIsOff(r, sec, row, ci)) return; const k = dfKey(sec.id, row.k, ci); opts.push({k, t: dfName(sec, row, c) + '：' + (dfFmt(row, r.v[k]) || '（空白）')}); });
+  if(DF.tpl.note) opts.push({k:'_note', t:'備註：' + ((r.v||{})._note || '（空白）')});
   const m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = `<div class="box mlbox" role="dialog" aria-modal="true"><b style="font-size:16px">✏️ 更正（巡檢時段 ${n}）</b>
     <p class="small" style="margin:6px 0">原始數據不會被蓋掉：改前、改後、原因、更正人、時間都會留在「更正紀錄」。</p>
@@ -6310,18 +6371,23 @@ function dfCorr(n){
     <div class="row" style="margin-top:10px"><button class="dfcn">取消</button><button class="primary dfco">確認更正</button></div></div>`;
   document.body.appendChild(m);
   const sel = m.querySelector('.dfcs'), box = m.querySelector('.dfcv'), abBox = m.querySelector('.dfca');
-  const val = () => { const f = dfFind(sel.value); if(!f) return undefined; if(f.row.type==='temp2') return [...box.querySelectorAll('input')].map(i => i.value); if(f.row.type==='ok'){ const c = box.querySelector('input:checked'); return c ? c.value : ''; } const i = box.querySelector('input'); return i ? i.value : ''; };
-  const chk = () => { const f = dfFind(sel.value); abBox.hidden = !(f && dfBad(f.row, val())); };
-  sel.onchange = () => { const f = dfFind(sel.value); box.innerHTML = f ? `<label class="f">更正後</label>${dfInp(f.row, '_c', r.v[sel.value], false, false).replace(/onchange="dfSet\(this\)"/g, '').replace(/name="r__c"/g, 'name="dfcr"')}` : ''; box.querySelectorAll('input').forEach(i => i.addEventListener('input', chk)); box.querySelectorAll('input').forEach(i => i.addEventListener('change', chk)); chk(); };
+  const val = () => { const f = dfFind(sel.value), c = box.querySelector('.dfcell'); return f && c ? dfRead(c, f.row) : undefined; };
+  const after = nw => { const f = dfFind(sel.value); const t = JSON.parse(JSON.stringify(r)); t.v[sel.value] = nw; return {f, t}; };
+  const isBad = nw => { const {f, t} = after(nw); return f && f.sec.id!=='_' && dfBadAt(t, f.sec, f.row, f.ci, nw); };
+  const chk = () => { abBox.hidden = !isBad(val()); };
+  sel.onchange = () => { const f = dfFind(sel.value);
+    box.innerHTML = f ? `<label class="f">更正後</label>${f.sec.id==='_' ? `<span class="dfcell"><textarea rows="3" class="dftx">${esc((r.v||{})._note||'')}</textarea></span>` : dfInp(f.row, '_c', r.v[sel.value], false, dfRng(f.sec, f.row, f.ci, r)).replace(/onchange="dfSet\(this\)"/g, '').replace(/name="r__c"/g, 'name="dfcr"').replace(/<button type="button" class="lite dfadd"[^>]*>[^<]*<\/button>/g, '')}` : '';
+    box.querySelectorAll('input,select,textarea').forEach(i => { i.addEventListener('input', chk); i.addEventListener('change', chk); }); chk(); };
   m.querySelector('.dfcn').onclick = () => m.remove();
   m.querySelector('.dfco').onclick = async () => {
     const k = sel.value, f = dfFind(k); if(!f){ say('請選要更正的項目。'); return; }
     const nw = val(), why = m.querySelector('.dfcw').value.trim(), old = r.v[k];
     if(JSON.stringify(nw) === JSON.stringify(old === undefined ? (f.row.type==='temp2' ? ['',''] : '') : old)){ say('更正後的值跟原本一樣。'); return; }
     if(f.row.req && dfEmpty(f.row, nw)){ say('這是必填項目，更正後不能空白。'); return; }
+    if(f.sec.id!=='_' && dfDecBad(f.row, nw, dfRng(f.sec, f.row, f.ci, r))){ say('這一格請填整數（不要有小數點）。'); return; }
     if(!why){ say('請填寫更正原因。'); return; }
-    const abn = m.querySelector('.dfcb').value.trim(); if(dfBad(f.row, nw) && !abn){ say('新的值超出範圍或判定「否」，請填異常處理。'); return; }
-    const doc = JSON.parse(JSON.stringify(r)); doc.v[k] = nw; if(dfBad(f.row, nw)) doc.ab[k] = abn;
+    const bad = isBad(nw), abn = m.querySelector('.dfcb').value.trim(); if(bad && !abn){ say('新的值超出範圍或判定「否」，請填異常處理。'); return; }
+    const doc = JSON.parse(JSON.stringify(r)); doc.v[k] = nw; if(bad) doc.ab[k] = abn;
     doc.corr = (doc.corr||[]).concat([{at:Date.now(), by:myName(), byId:SH.uid, key:k, old: old===undefined ? '' : old, nw, why}]);
     try{ await SH.db.doc(`dly/${DF.date}_r${n}`).set(doc); DF.rd[n] = doc; delete DF.work[n]; m.remove(); flash('已更正，改前改後已保留'); dfRender(); }catch(e){ shErr(e); }
   };
@@ -6348,37 +6414,43 @@ async function dfSign(){
   const doc = {date:DF.date, by:myName(), byId:SH.uid, at:Date.now(), img:c.toDataURL('image/png'), note:($('#dfNote')||{}).value || '', hist:((DF.sign && DF.sign.hist) || []).concat(old)};
   try{ await SH.db.doc(`dly/${DF.date}_s`).set(doc); DF.sign = doc; flash('已簽核'); dfRender(); }catch(e){ shErr(e); }
 }
+/* 異常處理、更正、備註：PDF 和 Word 都會用到 */
+function dfAbLines(r, sh){ const out = []; Object.entries(r.ab||{}).forEach(([k, t]) => { const f = dfFind(k); if(f && f.sec.id!=='_' && String(t).trim() && dfBadAt(r, f.sec, f.row, f.ci)) out.push(`${sh ? f.row.label + (f.c ? '（'+f.c+'）' : '') : dfName(f.sec, f.row, f.c)}：${dfFmt(f.row, r.v[k])} → ${t}`); }); return out; }
+function dfCorrLines(r, sh){ return (r.corr||[]).map(c => { const f = dfFind(c.key); return `${dfTime(c.at)} ${f ? (sh && f.sec.id!=='_' ? f.row.label + (f.c ? '（'+f.c+'）' : '') : dfName(f.sec, f.row, f.c)) : c.key}：${f ? dfFmt(f.row, c.old) : c.old} → ${f ? dfFmt(f.row, c.nw) : c.nw}（原因：${c.why}；更正人：${c.by}）`; }); }
+function dfNoteText(n, sh){ const r = dfRound(n), a = dfAbLines(r, sh), c = dfCorrLines(r, sh), out = [];
+  if(String((r.v||{})._note||'').trim()) out.push(String(r.v._note).trim());
+  if(a.length) out.push('異常處理：' + a.join('；'));
+  if(c.length) out.push('更正：' + c.join('；'));
+  return out.join('\n'); }
 /* PDF：把整天的紀錄排成一張表，轉成圖片放進 PDF（中文字不用另外裝字型） */
 let DFLIB = null;
+function dfLoad(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('元件載入失敗')); document.head.appendChild(s); }); }
 function dfLib(){
   if(DFLIB) return DFLIB;
-  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('PDF 元件載入失敗')); document.head.appendChild(s); });
-  DFLIB = Promise.all([load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'), load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e => { DFLIB = null; throw e; });
+  DFLIB = Promise.all([dfLoad('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'), dfLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e => { DFLIB = null; throw e; });
   return DFLIB;
 }
 function dfSheetHTML(){
   const T = DF.tpl, N = T.rounds || 1, R = Array.from({length:N}, (_,i) => dfRound(i+1)), S = DF.sign;
-  const head = `<tr><th colspan="2">日期</th>${R.map((r,i) => `<th colspan="${'{span}'}">巡檢時段 ${i+1}</th>`).join('')}</tr>`;
+  const maxSpan = Math.max(...(T.sections||[]).map(s => (s.cols||['']).length));
   let body = '';
-  const maxSpan0 = Math.max(...(T.sections||[]).map(s => (s.cols||['']).length));
   (T.sections||[]).forEach(sec => {
-    const cols = sec.cols || [''], span = maxSpan0, cs = ci => ci===cols.length-1 ? ` colspan="${maxSpan0 - cols.length + 1}"` : '';
+    const cols = sec.cols || [''], cs = ci => ci===cols.length-1 ? ` colspan="${maxSpan - cols.length + 1}"` : '';
     body += `<tr class="sh"><th colspan="2">${esc(sec.name)}</th>${R.map(() => cols.map((c, ci) => `<th${cs(ci)}>${esc(c)}</th>`).join('')).join('')}</tr>`;
     (sec.rows||[]).forEach(row => {
-      const tds = R.map(r => { if(row.cols){ const t = row.cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k]; return `${c?esc(c)+'：':''}<span class="${dfBad(row,v)?'bad':''}">${esc(dfFmt(row, v))||'—'}</span>`; }).join('　'); return `<td colspan="${span}">${t}</td>`; }
-        return cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k]; return dfIsOff(r, sec, row, ci) ? `<td class="na"${cs(ci)}>NA</td>` : `<td class="${dfBad(row,v)?'bad':''}"${cs(ci)}>${esc(dfFmt(row, v))}</td>`; }).join(''); }).join('');
-      body += `<tr><th colspan="2">${esc(row.label)}${dfRange(row)?`<br><small>${esc(dfRange(row))}</small>`:''}</th>${tds}</tr>`;
+      const tds = R.map(r => { if(row.cols){ const t = row.cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k]; return `${c?esc(c)+'：':''}<span class="${dfBadAt(r, sec, row, ci)?'bad':''}">${esc(dfFmt(row, v))||'—'}</span>`; }).join('　'); return `<td colspan="${maxSpan}">${t}</td>`; }
+        return cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k]; return dfIsOff(r, sec, row, ci) ? `<td class="na"${cs(ci)}>NA</td>` : `<td class="${dfBadAt(r, sec, row, ci)?'bad':''}"${cs(ci)}>${esc(dfFmt(row, v))}</td>`; }).join(''); }).join('');
+      const rg = row.cr ? (row.cols||[]).map((c, ci) => dfRangeText(row, dfRng(sec, row, ci, null)) ? `${c} ${dfRangeText(row, dfRng(sec, row, ci, null))}` : '').filter(Boolean).join('、') : dfRangeText(row, dfRng(sec, row, 0, null));
+      body += `<tr><th colspan="2">${esc(row.label)}${rg?`<br><small>${esc(rg)}</small>`:''}</th>${tds}</tr>`;
     });
   });
-  const maxSpan = Math.max(...(T.sections||[]).map(s => (s.cols||['']).length));
-  const ab = []; R.forEach((r, i) => Object.entries(r.ab||{}).forEach(([k, t]) => { const f = dfFind(k); if(f && String(t).trim() && dfBad(f.row, r.v[k])) ab.push(`時段 ${i+1}・${dfName(f.sec, f.row, f.c)}：${dfFmt(f.row, r.v[k])} → ${t}`); }));
-  const corr = []; R.forEach((r, i) => (r.corr||[]).forEach(c => { const f = dfFind(c.key); corr.push(`${dfTime(c.at)}　時段 ${i+1}・${f ? dfName(f.sec, f.row, f.c) : c.key}：${f ? dfFmt(f.row, c.old) : c.old} → ${f ? dfFmt(f.row, c.nw) : c.nw}　原因：${c.why}　更正人：${c.by}`); }));
-  return `<div class="dfsheet"><div class="t">${esc(T.title||'巡檢表單')}</div><div class="c">${esc(T.code||'')}</div>
-    <table>${head.replace(/\{span\}/g, maxSpan)}<tr><th colspan="2">${esc(DF.date)}</th>${R.map(r => `<td colspan="${maxSpan}">時間 ${esc(r.time||'—')}　巡檢人員 ${esc(r.by||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt)):'未送出'}</td>`).join('')}</tr>${body}</table>
-    <div class="blk"><b>異常處理</b>${ab.length ? ab.map(x => `<div>${esc(x)}</div>`).join('') : '<div>無</div>'}</div>
-    <div class="blk"><b>更正紀錄</b>${corr.length ? corr.map(x => `<div>${esc(x)}</div>`).join('') : '<div>無</div>'}</div>
+  const nl = s => esc(s).replace(/\n/g, '<br>');
+  return `<div class="dfsheet"><div class="t">${esc(T.title||'巡檢表單')}</div><div class="c">${esc(DF.date.replace(/-/g,' / '))}</div>
+    <table><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${maxSpan}">${i+1}．${esc(r.time||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt)):'未送出'}</td>`).join('')}</tr>
+    <tr><th colspan="2">巡檢人員</th>${R.map(r => `<td colspan="${maxSpan}">${esc(r.by||'—')}</td>`).join('')}</tr>${body}
+    <tr><th colspan="2">備註</th>${R.map((r, i) => `<td colspan="${maxSpan}" style="text-align:left;vertical-align:top">${nl(dfNoteText(i+1)) || ''}</td>`).join('')}</tr></table>
     <div class="blk sig"><b>覆核人</b>${S && S.at ? `<div><img src="${esc(S.img||'')}"></div><div>${esc(S.by||'')}　簽核時間 ${esc(dfTime(S.at))}${S.note?'　覆核意見：'+esc(S.note):''}</div>` : '<div>（尚未簽核）</div>'}</div>
-    <div class="ft">本文件由 Casevoras 衛生缺失追蹤助手產生；電子簽核紀錄含簽核帳號與時間。產生時間 ${esc(dfTime(Date.now()))}</div></div>`;
+    <div class="ft">${esc(T.code||'')}　本文件由 Casevoras 衛生缺失追蹤助手產生；電子簽核紀錄含簽核帳號與時間。產生時間 ${esc(dfTime(Date.now()))}</div></div>`;
 }
 async function dfPdf(){
   if(DF.dirty && !(await ask('這個時段還有沒儲存的內容，PDF 只會放已儲存的資料。要繼續嗎？'))) return;
@@ -6398,47 +6470,164 @@ async function dfPdf(){
     await download(pdf.output('blob'), `${(DF.tpl.title||'巡檢紀錄').replace(/[\\/:*?"<>|()（）]/g,'')}_${DF.date}.pdf`, 'application/pdf');
   }catch(e){ say('PDF 產生失敗：' + (e && e.message || e) + '\n請稍後再試，或檢查網路。'); }
 }
-/* 表單設定：必填、標準範圍；匯入／匯出表單檔（表單檔只放在 claude.ai，不放公開網址） */
+/* Word：把資料填進管理者匯入的 Word 範本（cfg/dformx），格式跟原本的紙本表一樣。
+   範本裡的 {{記號}}：Y 西元年、R 民國年、M 月、D 日；t|時段 時間、b|時段 巡檢人員；
+   v|區塊|項目|欄|時段[|0前/1後] 數值；ok|區塊|項目|欄|時段 可否勾選；note|時段 備註；sig 簽名圖；signer 覆核人與時間 */
+let DFZIP = null;
+function dfZip(){ if(DFZIP) return DFZIP; DFZIP = dfLoad('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js').catch(e => { DFZIP = null; throw e; }); return DFZIP; }
+const dfX = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function dfTok(tok){
+  const p = tok.split('|'), d = DF.date.split('-'), S = DF.sign;
+  switch(p[0]){
+    case 'Y': return {t:d[0]}; case 'R': return {t:String(+d[0] - 1911)}; case 'M': return {t:d[1]}; case 'D': return {t:d[2]};
+    case 't': return {t:dfRound(+p[1]).time || ''};
+    case 'b': return {t:dfRound(+p[1]).by || ''};
+    case 'note': return {t:dfNoteText(+p[1], true)};
+    case 'signer': return {t:S && S.at ? `${S.by||''}（${dfTime(S.at)}）` : ''};
+    case 'v': case 'ok': {
+      const [, sid, k, ci, n, sub] = p, key = dfKey(sid, k, ci), f = dfFind(key); if(!f) return {t:''};
+      const r = dfRound(+n); if(dfIsOff(r, f.sec, f.row, f.ci)) return {t:'NA'};
+      const v = (r.v||{})[key], g = dfRng(f.sec, f.row, f.ci, r);
+      if(p[0]==='ok') return {t: v==='可' ? '■可  □否' : v==='否' ? '□可  ■否' : '□可  □否', bad: v==='否'};
+      if(f.row.type==='temp2'){ const x = (Array.isArray(v) ? v : [])[+sub||0]; return {t: dfHas(x) ? String(x) : '', bad: dfBad(f.row, [x], g)}; }
+      if(f.row.type==='date') return {t: dfHas(v) ? String(v).replace(/-/g, '/') : ''};
+      return {t: dfHas(v) ? String(v) : '', bad: dfBad(f.row, v, g)};
+    }
+  }
+  return {t:''};
+}
+function dfRedRpr(rpr){
+  const col = '<w:color w:val="C00000"/>';
+  if(!rpr) return `<w:rPr>${col}</w:rPr>`;
+  rpr = rpr.replace(/<w:color\b[^>]*\/>/g, '');
+  const m = /<w:(spacing|w|kern|position|sz|szCs|highlight|u|effect|bdr|shd|fitText|vertAlign|rtl|cs|em|lang|eastAsianLayout)[\s\/>]/.exec(rpr);
+  return m ? rpr.slice(0, m.index) + col + rpr.slice(m.index) : rpr.replace('</w:rPr>', col + '</w:rPr>');
+}
+const DF_SIG_RUN = '<w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="1080000" cy="360000"/><wp:docPr id="9901" name="dfsig"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="9901" name="dfsig.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rIdDfSig"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1080000" cy="360000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+function dfFillXml(xml, st){
+  return xml.replace(/<w:r(?:\s[^>]*)?>(?:(?!<\/w:r>)[\s\S])*?<\/w:r>/g, run => {
+    if(!run.includes('{{')) return run;
+    const rpr = (run.match(/<w:rPr>[\s\S]*?<\/w:rPr>/) || [''])[0];
+    const txt = (run.match(/<w:t(?:\s[^>]*)?>[\s\S]*?<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join('');
+    if(txt.trim()==='{{sig}}'){ if(DF.sign && DF.sign.at && DF.sign.img){ st.sig = true; return DF_SIG_RUN; } return ''; }
+    let bad = false, na = false;
+    let out = txt.replace(/\{\{([^{}]+)\}\}/g, (_, k) => { const r = dfTok(k.trim()); if(r.bad) bad = true; if(r.t==='NA') na = true; return r.t==='' ? '    ' : dfX(r.t); });
+    if(na) out = 'NA';
+    const body = out.split('\n').map(s => `<w:t xml:space="preserve">${s}</w:t>`).join('<w:br/>');
+    return `<w:r>${bad ? dfRedRpr(rpr) : rpr}${body}</w:r>`;
+  });
+}
+async function dfDocx(){
+  if(DF.dirty && !(await ask('這個時段還有沒儲存的內容，Word 只會放已儲存的資料。要繼續嗎？'))) return;
+  flash('Word 產生中…');
+  try{
+    const d = await SH.db.doc('cfg/dformx').get(), b = d.exists ? (d.data()||{}).b : '';
+    if(!b){ say('還沒匯入 Word 範本，請管理者到「⚙️ 表單設定」匯入。'); return; }
+    await dfZip();
+    const zip = await window.JSZip.loadAsync(b, {base64:true}), st = {sig:false};
+    const parts = Object.keys(zip.files).filter(n => /^word\/(document|header\d*|footer\d*)\.xml$/.test(n));
+    for(const name of parts){
+      const xml = await zip.file(name).async('string'); if(!xml.includes('{{')) continue;
+      const before = st.sig; st.sig = false;
+      zip.file(name, dfFillXml(xml, st));
+      if(st.sig){ const rp = name.replace(/^word\//, 'word/_rels/') + '.rels', rf = zip.file(rp);
+        let rels = rf ? await rf.async('string') : '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+        if(!rels.includes('rIdDfSig')) rels = rels.replace('</Relationships>', '<Relationship Id="rIdDfSig" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/dfsig.png"/></Relationships>');
+        zip.file(rp, rels); }
+      st.sig = st.sig || before;
+    }
+    if(st.sig){ zip.file('word/media/dfsig.png', DF.sign.img.split(',')[1], {base64:true});
+      let ct = await zip.file('[Content_Types].xml').async('string'); if(!/Extension="png"/i.test(ct)) ct = ct.replace('<Default ', '<Default Extension="png" ContentType="image/png"/><Default '); zip.file('[Content_Types].xml', ct); }
+    const out = await zip.generateAsync({type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    await download(out, `${(DF.tpl.title||'巡檢紀錄').replace(/[\\/:*?"<>|()（）]/g,'')}_${DF.date}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }catch(e){ say('Word 產生失敗：' + (e && e.message || e) + '\n請稍後再試，或檢查網路。'); }
+}
+/* 表單設定：必填、標準範圍、整數、常用選項、依品名的標準、Word 範本；匯入／匯出表單檔（只放在 claude.ai，不放公開網址） */
 function dfSettings(){
   if(!isMgr()) return;
   const T = DF.tpl; const m = document.createElement('div'); m.className = 'modal';
-  const typeT = {temp:'溫度', temp2:'溫度（前／後）', ok:'可／否', num:'數字', text:'文字'};
+  const typeT = {temp:'溫度', temp2:'溫度（前／後）', ok:'可／否', num:'數字', text:'文字', pick:'名稱＋編號', sel:'編號選單', date:'日期'};
+  const lines = []; (T.sections||[]).forEach((sec, si) => (sec.rows||[]).forEach((row, ri) => {
+    if(Array.isArray(row.cr) && row.cols) row.cols.forEach((c, ci) => lines.push({si, ri, ci, sec, row, label:`${row.label}（${c}）`, o:row.cr[ci]||{}}));
+    else lines.push({si, ri, ci:-1, sec, row, label:row.label, o:row}); }));
+  const num = (L, f) => dfIsT(L.row) && !L.row.lk ? `<input type="number" step="0.1" data-s="${L.si}" data-r="${L.ri}" data-c="${L.ci}" data-f="${f}" value="${esc(dfHas(L.o[f])?L.o[f]:'')}" style="width:76px">` : (L.row.lk && f==='min' ? '<span class="small muted">依品名</span>' : '');
+  const lists = []; (T.sections||[]).forEach(s => s.rows.forEach(r => { const n = r.type==='pick' ? (r.opt||'item') : r.opt; if(n && !lists.includes(n)) lists.push(n); }));
+  const listT = n => ((T.optNames||{})[n]) || n;
+  const lks = []; (T.sections||[]).forEach(s => s.rows.forEach(r => (r.lk && r.lk.t || []).forEach(t => { if(t && !lks.includes(t)) lks.push(t); })));
   m.innerHTML = `<div class="box mlbox dfset" role="dialog" aria-modal="true"><b style="font-size:16px">⚙️ 表單設定</b>
-    <p class="small" style="margin:6px 0">改「必填」和「標準範圍」（下限、上限可以只填一個）。存檔後大家馬上用新的設定；已送出的紀錄不會被改。</p>
-    <div class="tblwrap" style="max-height:52vh;overflow:auto"><table class="dfct"><tr><th>區塊</th><th>項目</th><th>類型</th><th>必填</th><th>下限</th><th>上限</th></tr>
-    ${(T.sections||[]).map((sec, si) => (sec.rows||[]).map((row, ri) => `<tr><td>${esc(sec.name)}</td><td>${esc(row.label)}</td><td>${typeT[row.type]||row.type}</td><td><input type="checkbox" data-s="${si}" data-r="${ri}" data-f="req" ${row.req?'checked':''}></td><td>${['temp','temp2','num'].includes(row.type)?`<input type="number" step="0.1" data-s="${si}" data-r="${ri}" data-f="min" value="${esc(dfHas(row.min)?row.min:'')}" style="width:80px">`:''}</td><td>${['temp','temp2','num'].includes(row.type)?`<input type="number" step="0.1" data-s="${si}" data-r="${ri}" data-f="max" value="${esc(dfHas(row.max)?row.max:'')}" style="width:80px">`:''}</td></tr>`).join('')).join('')}</table></div>
+    <div style="max-height:62vh;overflow:auto">
+    <p class="small" style="margin:6px 0">① 必填、標準範圍（下限、上限可以只填一個；「整數」打勾的不能有小數點）。存檔後大家馬上用新的設定；已送出的紀錄不會被改。</p>
+    <div class="tblwrap"><table class="dfct"><tr><th>區塊</th><th>項目</th><th>類型</th><th>必填</th><th>下限</th><th>上限</th><th>整數</th></tr>
+    ${lines.map(L => `<tr><td>${esc(L.sec.name)}</td><td>${esc(L.label)}</td><td>${typeT[L.row.type]||L.row.type}</td><td>${L.ci<=0?`<input type="checkbox" data-s="${L.si}" data-r="${L.ri}" data-c="-1" data-f="req" ${L.row.req?'checked':''}>`:''}</td><td>${num(L,'min')}</td><td>${num(L,'max')}</td><td>${dfIsT(L.row) && !L.row.lk ? `<input type="checkbox" data-s="${L.si}" data-r="${L.ri}" data-c="${L.ci}" data-f="dec" ${L.o.dec===0?'checked':''}>` : ''}</td></tr>`).join('')}</table></div>
+    <p class="small" style="margin:12px 0 4px">② 常用選項（一行一個）</p>
+    ${lists.map(n => `<label class="f">${esc(listT(n))}</label><textarea rows="3" class="dftx" data-list="${esc(n)}">${esc(dfList(n).join('\n'))}</textarea>`).join('') || '<p class="small muted">這張表單沒有常用選項欄位。</p>'}
+    ${lks.length ? `<p class="small" style="margin:12px 0 4px">③ 依品名判讀溫度（填表畫面<b>不會顯示</b>這些標準，只會在溫度不符時變紅）。一行一個：<code>品名,下限,上限</code>，沒有下限或上限就空著，例：<code>品名A,85,95</code></p>
+      ${lks.map(t => `<label class="f">${esc(t)}</label><textarea rows="3" class="dftx" data-lk="${esc(t)}">${esc(Object.entries((T.lk||{})[t]||{}).map(([k, v]) => `${k},${dfHas(v[0])?v[0]:''},${dfHas(v[1])?v[1]:''}`).join('\n'))}</textarea>`).join('')}` : ''}
+    <p class="small" style="margin:12px 0 4px">④ Word 範本（匯出 Word 用，格式跟紙本一樣）：${DF.docx ? `已匯入${DF.docx.name?'「'+esc(DF.docx.name)+'」':''}（${esc(dfTime(DF.docx.at))}）` : '還沒匯入'}</p>
+    <div class="row"><button onclick="$('#dfDx').click()">📥 匯入 Word 範本（.docx）</button><input type="file" id="dfDx" accept=".docx" hidden onchange="dfDocxImport(this)"></div>
+    </div>
     <div class="row" style="margin-top:10px;flex-wrap:wrap"><button onclick="$('#dfImp2').click()">📥 匯入表單檔</button><input type="file" id="dfImp2" accept=".json" hidden onchange="dfImport(this)"><button onclick="dfExport()">📤 匯出表單檔</button><span class="spacer"></span><button class="dfsn">取消</button><button class="primary dfso">存檔</button></div></div>`;
   document.body.appendChild(m);
   m.querySelector('.dfsn').onclick = () => m.remove();
   m.querySelector('.dfso').onclick = async () => {
     const t = JSON.parse(JSON.stringify(T)); let bad = '';
-    m.querySelectorAll('[data-f]').forEach(el => { const row = t.sections[+el.dataset.s].rows[+el.dataset.r];
-      if(el.dataset.f==='req') row.req = el.checked; else { const v = el.value.trim(); if(v==='') delete row[el.dataset.f]; else if(!isFinite(Number(v))) bad = row.label; else row[el.dataset.f] = Number(v); } });
-    t.sections.forEach(s => s.rows.forEach(r => { if(dfHas(r.min) && dfHas(r.max) && Number(r.min) > Number(r.max)) bad = r.label + '（下限大於上限）'; }));
+    m.querySelectorAll('[data-f]').forEach(el => { const row = t.sections[+el.dataset.s].rows[+el.dataset.r], ci = +el.dataset.c, f = el.dataset.f;
+      const o = ci>=0 ? (row.cr[ci] = row.cr[ci] || {}) : row;
+      if(f==='req') row.req = el.checked;
+      else if(f==='dec'){ if(el.checked) o.dec = 0; else delete o.dec; }
+      else { const v = el.value.trim(); if(v==='') delete o[f]; else if(!isFinite(Number(v))) bad = row.label; else o[f] = Number(v); } });
+    t.sections.forEach(s => s.rows.forEach(r => [r, ...(Array.isArray(r.cr) ? r.cr : [])].forEach(o => { if(o && dfHas(o.min) && dfHas(o.max) && Number(o.min) > Number(o.max)) bad = r.label + '（下限大於上限）'; })));
+    const lk = {}; m.querySelectorAll('[data-lk]').forEach(el => { const tb = {}; el.value.split('\n').forEach(line => { const a = line.split(/[,，\t]/).map(x => x.trim()); if(!a[0]) return; const lo = a[1]==='' || a[1]===undefined ? null : Number(a[1]), hi = a[2]==='' || a[2]===undefined ? null : Number(a[2]); if((lo!==null && !isFinite(lo)) || (hi!==null && !isFinite(hi))){ bad = el.dataset.lk + '：' + a[0]; return; } tb[a[0]] = [lo, hi]; }); lk[el.dataset.lk] = tb; });
+    if(Object.keys(lk).length) t.lk = lk;
     if(bad){ say('範圍不對：' + bad); return; }
-    if(await dfTplSave(t)){ m.remove(); flash('表單設定已存檔'); dfRender(); }
+    const op = {}; m.querySelectorAll('[data-list]').forEach(el => { op[el.dataset.list] = el.value.split('\n').map(x => x.trim()).filter((x, i, a) => x && a.indexOf(x)===i); });
+    t.opts = op;
+    if(!(await dfTplSave(t))) return;
+    try{ await SH.db.doc('dly/_opts').set({s:'{}', at:Date.now(), by:myName()}); DF.opts = {}; }catch(e){ shErr(e); return; }
+    m.remove(); flash('表單設定已存檔'); dfRender();
   };
+}
+async function dfDocxImport(inp){
+  const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
+  if(!/\.docx$/i.test(f.name)){ say('請選 Word 檔（.docx）。'); return; }
+  if(f.size > 600000){ say('Word 範本太大了（請小於 600KB，範本裡不要放照片）。'); return; }
+  const b = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.onerror = () => ok(''); fr.readAsDataURL(f); });
+  if(!b){ say('讀不到這個檔案。'); return; }
+  await dfDocxSave(b, f.name);
+}
+async function dfDocxSave(b, name){
+  try{ await dfZip(); const z = await window.JSZip.loadAsync(b, {base64:true}); const x = z.file('word/document.xml'); if(!x) throw 0; const s = await x.async('string'); if(!s.includes('{{')){ if(!(await ask('這個 Word 檔裡沒有 {{記號}}，匯出時不會填入任何資料。還是要匯入嗎？'))) return false; } }
+  catch(e){ say('這不是 Word 檔（.docx），或檔案壞了。'); return false; }
+  try{ await SH.db.doc('cfg/dformx').set({b, name:name||'', at:Date.now(), by:myName()}); DF.docx = {name:name||'', at:Date.now()}; flash('已匯入 Word 範本'); document.querySelectorAll('.modal').forEach(x => x.remove()); dfRender(); return true; }
+  catch(e){ shErr(e); return false; }
 }
 function dfValid(t){
   if(!t || typeof t!=='object' || !Array.isArray(t.sections) || !t.sections.length) return '找不到 sections（區塊）';
   const ids = new Set();
   for(const s of t.sections){ if(!s.id || !s.name || !Array.isArray(s.rows)) return '區塊少了 id／name／rows'; if(ids.has(s.id)) return '區塊 id 重複：' + s.id; ids.add(s.id);
-    const ks = new Set(); for(const r of s.rows){ if(!r.k || !r.label || !['temp','temp2','ok','num','text'].includes(r.type)) return `「${s.name}」有項目少了 k／label，或類型不對`; if(ks.has(r.k)) return `「${s.name}」項目代號重複：${r.k}`; ks.add(r.k); } }
+    const ks = new Set(); for(const r of s.rows){ if(!r.k || !r.label || !DF_TYPES.includes(r.type)) return `「${s.name}」有項目少了 k／label，或類型不對`; if(ks.has(r.k)) return `「${s.name}」項目代號重複：${r.k}`; ks.add(r.k); } }
   return '';
 }
 async function dfTplSave(t){
-  const s = JSON.stringify(t); if(s.length > 200000){ say('表單檔太大了。'); return false; }
-  try{ await SH.db.doc('cfg/dform').set({s, at:Date.now(), by:myName()}); DF.tpl = t; DF.work = {}; return true; }catch(e){ shErr(e); return false; }
+  const c = Object.assign({}, t); delete c.docx;
+  const s = JSON.stringify(c); if(s.length > 300000){ say('表單檔太大了。'); return false; }
+  try{ await SH.db.doc('cfg/dform').set({s, at:Date.now(), by:myName()}); DF.tpl = c; DF.work = {}; return true; }catch(e){ shErr(e); return false; }
 }
 async function dfImport(inp){
   const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
   let t; try{ t = JSON.parse(await f.text()); }catch(e){ say('這不是表單檔（JSON 格式不對）。'); return; }
   const er = dfValid(t); if(er){ say('表單檔格式不對：' + er); return; }
   t.rounds = Math.min(6, Math.max(1, parseInt(t.rounds, 10) || 1));
-  if(!(await ask(`匯入「${t.title||'巡檢表單'}」？\n${t.sections.length} 個區塊、${t.sections.reduce((n,s)=>n+s.rows.length,0)} 個項目、每天 ${t.rounds} 個巡檢時段。\n會取代目前的表單設定；已送出的紀錄不會被改。`))) return;
-  if(await dfTplSave(t)){ document.querySelectorAll('.modal').forEach(x => x.remove()); flash('已匯入表單'); DF.date = DF.date || today(); dfOpen(DF.date); }
+  if(!(await ask(`匯入「${t.title||'巡檢表單'}」？\n${t.sections.length} 個區塊、${t.sections.reduce((n,s)=>n+s.rows.length,0)} 個項目、每天 ${t.rounds} 個巡檢時段${t.docx?'，含 Word 範本':''}。\n會取代目前的表單設定；已送出的紀錄不會被改。`))) return;
+  const dx = t.docx; delete t.docx;
+  if(await dfTplSave(t)){ if(dx && dx.b) await dfDocxSave(dx.b, dx.name); document.querySelectorAll('.modal').forEach(x => x.remove()); flash('已匯入表單'); DF.date = DF.date || today(); dfOpen(DF.date); }
 }
-function dfExport(){ if(!DF.tpl) return; download(JSON.stringify(DF.tpl, null, 2), `巡檢表單設定_${today()}.json`, 'application/json'); }
+async function dfExport(){
+  if(!DF.tpl) return; const t = JSON.parse(JSON.stringify(DF.tpl));
+  t.opts = {}; Object.keys(Object.assign({}, DF.tpl.opts, DF.opts)).forEach(n => { t.opts[n] = dfList(n); });
+  try{ const d = await SH.db.doc('cfg/dformx').get(); const v = d.exists ? d.data() : null; if(v && v.b) t.docx = {b:v.b, name:v.name||''}; }catch(e){}
+  download(JSON.stringify(t, null, 2), `巡檢表單設定_${today()}.json`, 'application/json');
+}
 
 /* ---------- 啟動 ---------- */
 /* 捲動超過一點點就把標題列縮小 */
