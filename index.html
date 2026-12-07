@@ -6180,7 +6180,7 @@ const dfReq = (row, ci) => Array.isArray(row.reqc) ? !!row.reqc[ci] : !!row.req;
 const dfReqAny = row => Array.isArray(row.reqc) ? row.reqc.some(Boolean) : !!row.req;
 const dfNaOf = (row, ci) => Array.isArray(row.nac) ? (row.nac[ci] || '') : (row.na || '');
 const dfNaOk = (row, ci, i) => { const n = dfNaOf(row, ci); return n==='all' || n===true || (n==='pre' && (row.type!=='temp2' || i===0)); };
-/* 品名比對：先找一字不差的；找不到時，用括號前面的名字找（例：上等鴨肉丸(詹)大5斤 → 上等鴨肉丸） */
+/* 品名比對：先找一字不差的；找不到時，用括號前面的名字找（例：品名A(甲) → 品名A） */
 function dfLkFind(tb, nm){ if(!nm) return null; if(tb[nm]) return tb[nm]; const b = nm.split(/[（(]/)[0].trim(); return (b && tb[b]) || tb['*'] || null; }
 const dfColsOf = (sec, row) => row.cols || sec.cols || [''];
 const dfIsT = row => ['temp','temp2','num'].includes(row.type);
@@ -6248,7 +6248,7 @@ function dfCheck(r){
     if(dfBad(row, v, g) && !String((r.ab||{})[k]||'').trim()) ab.push(dfName(sec, row, c)); });
   if(!String(r.time||'').trim()) miss.unshift('巡檢時段'); if(!String(r.by||'').trim()) miss.unshift('巡檢人員');
   let na = false; dfCells((sec, row, ci) => { if(dfIsOff(r, sec, row, ci)) return; const v = (r.v||{})[dfKey(sec.id, row.k, ci)]; if(v==='NA' || (Array.isArray(v) && v.includes('NA'))) na = true; });
-  if(na && !String((r.v||{})._note||'').trim()) miss.push('📝 備註（有填 NA，請寫原因，例：清洗中、已切未再煮）');
+  if(na && !String((r.v||{})._note||'').trim()) miss.push('📝 備註（有填 NA，請寫原因，例：清洗中）');
   return {miss, ab, fmt};
 }
 /* 常用選項：表單檔內建的（tpl.opts）＋大家按「加入常用」的（dly/_opts；品管、品研組長也能寫） */
