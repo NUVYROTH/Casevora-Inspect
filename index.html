@@ -1184,7 +1184,7 @@ const GUIDES = {
     gStep(5,'覆核簽核（選填）', gC(`<div class="gx-dash">✍ 在框內簽名</div>`+gR(`${gB('✍️ 確認簽核',{dk:1,hl:1,n:1})}`)),
       `<p><b>簽核是選填</b>：可以在工具內簽，也可以按「📝 匯出 Word」或「📄 產出 PDF」後，由主管在<b>紙本</b>上簽名（沒簽的話，簽名欄會留白）。</p><p>要在工具內簽：每天的紀錄都送出後，按「✍️ 在工具內簽核（選填）」展開，${SH.on?'由<b>品研組長</b>（或管理者、被授權者）在「🖋 覆核」框內手寫簽名，按「✍️ 確認簽核」'+gN(1)+'。會記下簽核帳號、名字和時間。':'填<b>覆核人</b>名字，在「🖋 覆核」框內手寫簽名，按「✍️ 確認簽核」'+gN(1)+'。會記下名字和時間。'}簽核後如果又有更正，會提醒要重新簽核。</p><p class="muted small">🔴 這是公司內部的電子簽核紀錄，不是政府認證的電子簽章；要給外部稽核使用前，請先確認對方接受。</p>`),
     gStep(6,'產出 PDF 歸檔', gC(gR(`${gB('📄 產出 PDF',{hl:1,n:1})}`)),
-      `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：日期在左上，各時段數值（超出範圍標紅）、備註（含異常處理、更正紀錄）、覆核簽名與時間；每頁下方左邊是表單編號、中間是版次、右邊是頁次。存到公司的歸檔資料夾。</p><p>按「📝 匯出 Word（原表格式）」會下載跟紙本<b>一模一樣格式</b>的 Word 檔：數值填進原本的格子，超出範圍的字是紅色，可否會打 ■，備註格放備註、異常處理和更正，覆核人放簽名和時間；頁尾跟 PDF 一樣：左邊表單編號、中間版次、右邊頁次（第幾頁／共幾頁）；填的數值一律置中。PDF 的巡檢時段列會寫「巡檢員 誰 已送出 年/月/日 時:分」。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本，也可以匯入／匯出表單檔（含 Word 範本）。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':SH.on?'':'<p>「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本（自己的 Word 檔，格子裡放 {{代號}}）。要加區塊或項目：按「匯出表單檔」，用記事本改，再匯入。表單檔是你自己的資料，<b>不要放到公開的地方</b>。</p>'}`)
+      `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：日期在左上，各時段數值（超出範圍標紅）、備註（含異常處理、更正紀錄）、覆核簽名與時間；每頁下方左邊是表單編號、中間是版次、右邊是頁次。項目名稱寫成「群組・項目」的（例：金檢機・模組編號），同一群組會合併成一格，跟 Word 一樣。存到公司的歸檔資料夾。</p><p>按「📝 匯出 Word（原表格式）」會下載跟紙本<b>一模一樣格式</b>的 Word 檔：數值填進原本的格子，超出範圍的字是紅色，可否會打 ■，備註格放備註、異常處理和更正，覆核人放簽名和時間；頁尾跟 PDF 一樣：左邊表單編號、中間版次、右邊頁次（第幾頁／共幾頁）；填的數值一律置中。PDF 的巡檢時段列會寫「巡檢員 誰 已送出 年/月/日 時:分」。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本，也可以匯入／匯出表單檔（含 Word 範本）。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':SH.on?'':'<p>「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本（自己的 Word 檔，格子裡放 {{代號}}）。要加區塊或項目：按「匯出表單檔」，用記事本改，再匯入。表單檔是你自己的資料，<b>不要放到公開的地方</b>。</p>'}`)
   ]},
   team: { t:'人員設定怎麼用（只有管理者、被授權者看得到）', steps:() => [
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
@@ -6540,7 +6540,10 @@ function dfSheetHTML(){
   (T.sections||[]).forEach(sec => {
     const cols = sec.cols || [''];
     body += `<tr class="sh"><th colspan="2">${esc(sec.name)}</th>${R.map(() => cols.map(c => `<th colspan="2">${esc(c)}</th>`).join('') + (maxSpan > cols.length ? `<th colspan="${(maxSpan-cols.length)*2}"></th>` : '')).join('')}</tr>`;
-    (sec.rows||[]).forEach(row => {
+    /* 項目名稱寫成「群組・項目」（例：金檢機・模組編號）的，連續同群組合併成一格，跟 Word 一樣 */
+    const grpOf = row => { const m = /^(.+?)・(.+)$/.exec(row.label||''); return m ? [m[1], m[2]] : null; };
+    const rows = sec.rows||[];
+    rows.forEach((row, ri) => {
       const tds = R.map(r => {
         if(row.cols && row.split) return Array.from({length:maxSpan}, (_, j) => { if(j >= cols.length) return blank(1); if(j >= row.cols.length) return '<td class="na" colspan="2">NA</td>'; const c = row.cols[j], v = r.v[dfKey(sec.id, row.k, j)]; return `<td class="${dfBadAt(r, sec, row, j)?'bad':''}" colspan="2">${c?esc(c)+'：':''}${esc(dfFmt(row, v))}</td>`; }).join('');
         if(row.cols){ const ci = 0, v = r.v[dfKey(sec.id, row.k, ci)]; return `<td class="${dfBadAt(r, sec, row, ci)?'bad':''}" colspan="${U}">${esc(dfFmt(row, v))}</td>`; }
@@ -6549,7 +6552,12 @@ function dfSheetHTML(){
           if(row.type==='temp2'){ const a = Array.isArray(v) ? v : [], g = dfRng(sec, row, ci, r); return [0, 1].map(i => { const one = ['','']; one[i] = a[i]; return `<td class="${dfBad(row, one, g)?'bad':''}">${i?'後':'前'} ${dfHas(a[i]) ? esc(a[i]) + '℃' : ''}</td>`; }).join(''); }
           return `<td class="${dfBadAt(r, sec, row, ci)?'bad':''}" colspan="2">${esc(dfFmt(row, v))}</td>`; }).join('') + blank(maxSpan - cols.length); }).join('');
       const rg = row.cr ? (row.cols||[]).map((c, ci) => dfRangeText(row, dfRng(sec, row, ci, null)) ? `${c} ${dfRangeText(row, dfRng(sec, row, ci, null))}` : '').filter(Boolean).join('、') : dfRangeText(row, dfRng(sec, row, 0, null));
-      body += `<tr><th colspan="2">${esc(row.label)}${rg?`<br><small>${esc(rg)}</small>`:''}</th>${tds}</tr>`;
+      const gp = grpOf(row), sm = rg ? `<br><small>${esc(rg)}</small>` : '';
+      let lab;
+      if(!gp) lab = `<th colspan="2">${esc(row.label)}${sm}</th>`;
+      else { const prev = ri ? grpOf(rows[ri-1]) : null; let n = 1; while(ri + n < rows.length && (grpOf(rows[ri+n])||[])[0]===gp[0]) n++;
+        lab = (prev && prev[0]===gp[0] ? '' : `<th rowspan="${n}" style="vertical-align:middle">${esc(gp[0])}</th>`) + `<th>${esc(gp[1])}${sm}</th>`; }
+      body += `<tr>${lab}${tds}</tr>`;
     });
   });
   const nl = s => esc(s).replace(/\n/g, '<br>');
