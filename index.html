@@ -6443,25 +6443,31 @@ function dfLib(){
   return DFLIB;
 }
 function dfSheetHTML(){
+  /* 跟原表一樣：每個時段 maxSpan 欄，每欄再分兩小格（前／後各一格），一格只放一個數值；欄數少的區塊，多出來的欄留白 */
   const T = DF.tpl, N = T.rounds || 1, R = Array.from({length:N}, (_,i) => dfRound(i+1)), S = DF.sign;
-  const maxSpan = Math.max(...(T.sections||[]).map(s => (s.cols||['']).length));
+  const maxSpan = Math.max(...(T.sections||[]).map(s => (s.cols||['']).length)), U = maxSpan * 2;
+  const blank = n => n > 0 ? `<td class="na" colspan="${n*2}"></td>` : '';
   let body = '';
   (T.sections||[]).forEach(sec => {
-    const cols = sec.cols || [''], cs = ci => ci===cols.length-1 ? ` colspan="${maxSpan - cols.length + 1}"` : '';
-    body += `<tr class="sh"><th colspan="2">${esc(sec.name)}</th>${R.map(() => cols.map((c, ci) => `<th${cs(ci)}>${esc(c)}</th>`).join('')).join('')}</tr>`;
+    const cols = sec.cols || [''];
+    body += `<tr class="sh"><th colspan="2">${esc(sec.name)}</th>${R.map(() => cols.map(c => `<th colspan="2">${esc(c)}</th>`).join('') + (maxSpan > cols.length ? `<th colspan="${(maxSpan-cols.length)*2}"></th>` : '')).join('')}</tr>`;
     (sec.rows||[]).forEach(row => {
-      const tds = R.map(r => { if(row.cols && row.split) return cols.map((c0, j) => { if(j >= row.cols.length) return `<td class="na"${cs(j)}>NA</td>`; const c = row.cols[j], v = r.v[dfKey(sec.id, row.k, j)]; return `<td class="${dfBadAt(r, sec, row, j)?'bad':''}"${cs(j)}>${c?esc(c)+'：':''}${esc(dfFmt(row, v))}</td>`; }).join('');
-        if(row.cols){ const t = row.cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k]; return `${c?esc(c)+'：':''}<span class="${dfBadAt(r, sec, row, ci)?'bad':''}">${esc(dfFmt(row, v))||'—'}</span>`; }).join('　'); return `<td colspan="${maxSpan}">${t}</td>`; }
-        return cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k]; return dfIsOff(r, sec, row, ci) ? `<td class="na"${cs(ci)}>NA</td>` : `<td class="${dfBadAt(r, sec, row, ci)?'bad':''}"${cs(ci)}>${esc(dfFmt(row, v))}</td>`; }).join(''); }).join('');
+      const tds = R.map(r => {
+        if(row.cols && row.split) return Array.from({length:maxSpan}, (_, j) => { if(j >= cols.length) return blank(1); if(j >= row.cols.length) return '<td class="na" colspan="2">NA</td>'; const c = row.cols[j], v = r.v[dfKey(sec.id, row.k, j)]; return `<td class="${dfBadAt(r, sec, row, j)?'bad':''}" colspan="2">${c?esc(c)+'：':''}${esc(dfFmt(row, v))}</td>`; }).join('');
+        if(row.cols){ const ci = 0, v = r.v[dfKey(sec.id, row.k, ci)]; return `<td class="${dfBadAt(r, sec, row, ci)?'bad':''}" colspan="${U}">${esc(dfFmt(row, v))}</td>`; }
+        return cols.map((c, ci) => { const k = dfKey(sec.id, row.k, ci), v = r.v[k];
+          if(dfIsOff(r, sec, row, ci)) return '<td class="na" colspan="2">NA</td>';
+          if(row.type==='temp2'){ const a = Array.isArray(v) ? v : [], g = dfRng(sec, row, ci, r); return [0, 1].map(i => { const one = ['','']; one[i] = a[i]; return `<td class="${dfBad(row, one, g)?'bad':''}">${i?'後':'前'} ${dfHas(a[i]) ? esc(a[i]) + '℃' : ''}</td>`; }).join(''); }
+          return `<td class="${dfBadAt(r, sec, row, ci)?'bad':''}" colspan="2">${esc(dfFmt(row, v))}</td>`; }).join('') + blank(maxSpan - cols.length); }).join('');
       const rg = row.cr ? (row.cols||[]).map((c, ci) => dfRangeText(row, dfRng(sec, row, ci, null)) ? `${c} ${dfRangeText(row, dfRng(sec, row, ci, null))}` : '').filter(Boolean).join('、') : dfRangeText(row, dfRng(sec, row, 0, null));
       body += `<tr><th colspan="2">${esc(row.label)}${rg?`<br><small>${esc(rg)}</small>`:''}</th>${tds}</tr>`;
     });
   });
   const nl = s => esc(s).replace(/\n/g, '<br>');
   return `<div class="dfsheet"><div class="t">${esc(T.title||'巡檢表單')}</div><div class="c">${esc(DF.date.replace(/-/g,' / '))}</div>
-    <table><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${maxSpan}">${i+1}．${esc(r.time||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt)):'未送出'}</td>`).join('')}</tr>
-    <tr><th colspan="2">巡檢人員</th>${R.map(r => `<td colspan="${maxSpan}">${esc(r.by||'—')}</td>`).join('')}</tr>${body}
-    <tr><th colspan="2">備註</th>${R.map((r, i) => `<td colspan="${maxSpan}" style="text-align:left;vertical-align:top">${nl(dfNoteText(i+1)) || ''}</td>`).join('')}</tr></table>
+    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}">${i+1}．${esc(r.time||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt)):'未送出'}</td>`).join('')}</tr>
+    <tr><th colspan="2">巡檢人員</th>${R.map(r => `<td colspan="${U}">${esc(r.by||'—')}</td>`).join('')}</tr>${body}
+    <tr><th colspan="2">備註</th>${R.map((r, i) => `<td colspan="${U}" style="text-align:left;vertical-align:top">${nl(dfNoteText(i+1)) || ''}</td>`).join('')}</tr></table>
     <div class="blk sig"><b>覆核人</b>${S && S.at ? `<div><img src="${esc(S.img||'')}"></div><div>${esc(S.by||'')}　簽核時間 ${esc(dfTime(S.at))}${S.note?'　覆核意見：'+esc(S.note):''}</div>` : '<div>（尚未簽核）</div>'}</div>
     <div class="ft">${esc(T.code||'')}　本文件由 Casevoras 衛生缺失追蹤助手產生；電子簽核紀錄含簽核帳號與時間。產生時間 ${esc(dfTime(Date.now()))}</div></div>`;
 }
