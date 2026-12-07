@@ -5,14 +5,18 @@
 | 版本 | 位置 | 說明 |
 |---|---|---|
 | 網址版 | GitHub 倉庫 `NUVYROTH/Casevora-Inspect` 的 `main` → https://nuvyroth.github.io/Casevora-Inspect/ | 公開，沒有 AI 分析 |
-| claude.ai 版 | https://claude.ai/artifact/LyD33BcGzozJwyHXEVQG77 | 私人，只給擁有者與品管使用（不分享給朋友），有「產生分析」 |
+| claude.ai 版 | https://claude.ai/artifact/LyD33BcGzozJwyHXEVQG77 | 私人，公司內部共用資料（管理者、被授權者、品管人員、管衛人員、組長、品研組長；不分享給公司外的人），有「產生分析」 |
+| 共用測試版 | https://claude.ai/artifact/5XbQDSGaZF2ZeSw2j9TrG4 | 只用來測試共用資料功能（假資料），QR 會連到測試版，不能貼現場 |
 
 - 原始檔只有一份：`index.html`。
 - **每次修改都要兩邊一起更新。claude.ai 版一律用上面同一個網址更新（Artifact 工具帶 `url`），不要建立新的 artifact。**
 - 更新 claude.ai 版的步驟：
   1. `python3 tools/build_claude_html.py <暫存資料夾>/hygiene-claude.html`
   2. 用 Artifact 工具發布該檔案，`url` 填上面的 claude.ai 版網址。
-  3. capabilities 維持 `{"sample": {}, "downloads": true}`。**不要宣告 `db`**（資料只存在各自瀏覽器）。
+  3. capabilities 維持（要整組寫出來，少寫的會被收回）：
+     `{"sample":{}, "downloads":true, "assets":{}, "user":{"scopes":["profile"]}, "db":{"rules":[{"path":"cfg","read":"view","write":"admin"},{"path":"req","read":"admin","write":"admin"},{"path":"req/{self}","read":"view","write":"interact"},{"path":"aud","read":"view","write":"interact"},{"path":"phm","read":"view","write":"interact"},{"path":"case","read":"view","write":"interact"}]}}`
+     （2026-12-07 擁有者同意、老闆同意改用共用資料。）
+  - 測試版：`python3 tools/build_claude_html.py <暫存資料夾>/hygiene-staging.html https://claude.ai/artifact/5XbQDSGaZF2ZeSw2j9TrG4`，再把第一個 `<title>` 改成「共用測試版」，發布到測試版網址。
 
 ## 修改流程
 
@@ -34,9 +38,12 @@
 - AI 分析建議只顯示在右欄，**不自動儲存**；「套用這張缺失單」會套用類別、描述、等級，要使用者按鈕並確認，再按儲存。
 - AI 依「缺失等級判定規則」（寫在 `index.html` 的 AI 提示詞裡）**建議**缺失等級並說明依據，最終由品管人員確認；建議改善期限不自動填入；AI 不判定結案、不寫人名。
 - claude.ai 不顯示 alert／confirm 視窗、不能列印：一律用頁面內的 `ask()`／`say()`；列印功能在 claude.ai 版提示改用網址版。
-- 頁面上的誠實文案（本機儲存、僅在此裝置此瀏覽器有效）不能拿掉。
-- 照片存在 IndexedDB（資料庫名稱 `qaHygienePhotos`），案件資料只記 `ph:編號`；備份檔要放照片本身（data URL），還原時再搬回 IndexedDB。照片不可存到雲端（不用 `assets`／`db`）。
-- 安安的條件：claude.ai 版只給擁有者與品管使用；要給朋友時另外做工具包（提示詞＋說明），不分享這個工具。
+- 頁面上的誠實文案不能拿掉，要依模式說實話：網址版寫「本機儲存、僅在此裝置此瀏覽器有效」；claude.ai 版寫「共用資料存在 claude.ai（Anthropic 的伺服器），分享名單上的人看得到、不送給 AI」。
+- 照片：網址版存在 IndexedDB（資料庫名稱 `qaHygienePhotos`）；claude.ai 版存在該 artifact 的照片空間（`assets`，`phm/ph:編號` 記對照），本機 IndexedDB 只當快取。案件資料只記 `ph:編號`；備份檔要放照片本身（data URL）。照片不送給 AI。
+- 身分限制（組長只看自己單位、管衛只填③、品研組長只看日常巡檢…）是「畫面上不給按」；所有人都是 Pro 的「編輯者」，平台上仍能讀寫共用資料、改寫工具本身，要跟擁有者講清楚。
+- Email 通知只用寄件人自己的信箱（Gmail／Outlook 網頁或郵件軟體），寄件人按「傳送」才寄；收件人信箱由管理者在人員設定手填公司信箱。
+- 安安的條件：claude.ai 版只給公司內部人員使用（2026-12 起含組長、管衛人員、被授權者、品研組長，老闆同意）；要給公司外的朋友時另外做工具包（提示詞＋說明），不分享這個工具。
+- **公司的表單內容（例：每日加工管制督導記錄表的欄位、品項、溫度範圍）不能放進這個公開倉庫**（任何分支都不要）：程式只放通用的表單引擎，表單內容做成匯入檔，只匯入到 claude.ai 版的共用資料。
 
 ## 待辦
 
