@@ -888,7 +888,10 @@ function optList(a){ if(!Array.isArray(a)) return []; const seen = new Set(), ou
   a.map(nclean).forEach(x=>{ const k = nkey(x); if(x && x!=='其它' && !seen.has(k)){ seen.add(k); out.push(x); } }); return out; }
 function optFind(kind, v){ const k = nkey(v); return k ? OPTS[kind].find(x=>nkey(x)===k) : undefined; }
 function loadOpts(){ let o = {}; try{ o = JSON.parse(localStorage.getItem(KEY_O)||'{}') || {}; }catch(e){}
-  return { area:optList(o.area), people:optList(o.people), dept: Array.isArray(o.dept) ? optList(o.dept) : ['生產課','儲運'], holidays:holList(o.holidays), hygNm: nclean(o.hygNm).slice(0,40) }; }
+  return { area:optList(o.area), people:optList(o.people), dept: Array.isArray(o.dept) ? optList(o.dept) : ['生產課','儲運'], holidays:holList(o.holidays), hygNm: nclean(o.hygNm).slice(0,40), areaOwner: aoClean(o.areaOwner) }; }
+/* 各區域預設負責人：{區域名稱: '負責人或說明'} */
+function aoClean(m){ const out = {}; if(m && typeof m==='object') Object.entries(m).forEach(([k,v]) => { k = nclean(k); v = nclean(v).slice(0,40); if(k && v) out[k] = v; }); return out; }
+function areaOwnerDefault(area){ const k = nkey(area); if(!k) return ''; const m = OPTS.areaOwner||{}; const hit = Object.keys(m).find(x=>nkey(x)===k); return hit ? m[hit] : ''; }
 /* 已通知對象預設：常用選項設的管衛人員；沒設時，共用模式帶人員設定裡的管衛人員 */
 function hygNames(){ const own = nclean(OPTS.hygNm||''); if(own) return own;
   try{ if(SH.on) return Object.values(SH.roles||{}).filter(x=>x && x.r==='hyg' && String(x.nm||'').trim()).map(x=>nclean(x.nm)).join('、'); }catch(e){} return ''; }
@@ -1311,7 +1314,9 @@ const GUIDES = {
     gStep(6,'清單不見了：從已存案件找回', gC(gR(gB('🔎 從已存案件找回',{dk:1,hl:1,n:1}))+gR(`<span class="gx-s">☑ 包裝區（5 件）</span>${gN(2)}`)+gR(gB('加入勾選的',{dk:1,hl:1,n:3}))),
       `<p>換電腦、換瀏覽器、清除瀏覽紀錄，常用選項會變空的（案件不會不見）。按「🔎 從已存案件找回」${gN(1)}，工具會把<b>案件與稽核紀錄裡用過、清單上還沒有的</b>區域、人員、單位列出來，後面寫用過幾次。</p><p>把要的打勾${gN(2)}（預設全勾，打錯字或不常用的取消勾），按「加入勾選的」${gN(3)}。只會加入清單，不會改到任何案件。</p>`),
     gStep(7,'🔔 已通知對象預設管衛人員', gC(gR(`${gIn('王小明',1)}${gB('儲存',{dk:1,hl:1,n:1})}`),'🔔 已通知對象（預設管衛人員）'),
-      `<p>新增缺失時，「已通知對象」會自動帶「<b>管衛人員：名字</b>」，填表時可以改。在「🔔 已通知對象」打管衛人員的名字，按「儲存」${gN(1)}（好幾位用「、」隔開）。</p><p class="muted small">${SH.on ? '沒設時，自動帶「人員設定」裡有設名字的管衛人員；兩邊都沒有就空白。' : '沒設時，已通知對象空白。'}只影響新增的缺失，已存的案件不會改。這個設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。</p>`)
+      `<p>新增缺失時，「已通知對象」會自動帶「<b>管衛人員：名字</b>」，填表時可以改。在「🔔 已通知對象」打管衛人員的名字，按「儲存」${gN(1)}（好幾位用「、」隔開）。</p><p class="muted small">${SH.on ? '沒設時，自動帶「人員設定」裡有設名字的管衛人員；兩邊都沒有就空白。' : '沒設時，已通知對象空白。'}只影響新增的缺失，已存的案件不會改。這個設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。</p>`),
+    gStep(8,'👤 各區域預設負責人', gC(gR(`<span class="gx-s" style="flex:1">A 區</span>${gIn('李組長',1)}`)+gR(gB('儲存',{dk:1,hl:1,n:1})),'👤 各區域預設負責人'),
+      `<p>「👤 各區域預設負責人」會列出缺失區域，在每一區後面打負責人，按「儲存」${gN(1)}。</p><p>新增缺失選了區域，「負責人或說明」就會自動帶這一區的人；換區域時也會跟著換（自己改過就不會再被蓋掉）。實際負責的是別的單位時，直接改掉就好。</p><p class="muted small">留空＝不預設。只影響新增的缺失，已存的案件不會改。設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。</p>`)
   ]}
 };
 const GUIDE_KEY = 'qaHygieneTracker_v1_guide_';
@@ -1548,7 +1553,8 @@ function openRecord(id, preset){
   cur = JSON.parse(JSON.stringify(r));
   cur = Object.assign(blankRecord(), migrate(cur), preset||{});
   if(!id && SH.on && !cur.finder) cur.finder = myName();
-  if(!id && !cur.notifyTarget) cur.notifyTarget = notifyDefault();   /* 已通知對象預設帶管衛人員，可改 */
+  if(!id && !cur.notifyTarget) cur.notifyTarget = notifyDefault();
+  if(!id && cur.area && !cur.ownerNote) cur.ownerNote = areaOwnerDefault(cur.area);   /* 各區域預設負責人，可改 */   /* 已通知對象預設帶管衛人員，可改 */
   /* 新增時：沒指定負責單位就依缺失區域帶入；改善執行單位／執行人沒填就先帶負責單位／負責人（都可以自己改） */
   if(!cur.closed){ if(!cur.ownerDept && cur.area){ const d = areaDeptDefault(cur.area); if(d) cur.ownerDept = d; }
     if(!cur.improveDept && cur.ownerDept) cur.improveDept = cur.ownerDept; if(!cur.improveNote && cur.ownerNote) cur.improveNote = cur.ownerNote; }
@@ -1829,7 +1835,8 @@ function onField(e){
   const oldFound = cur.foundDate, oldV = cur[f];
   cur[f] = el.type==='checkbox' ? el.checked : el.value;
   /* 預設帶入：缺失區域 → 負責單位；負責單位 → 改善執行單位；負責人 → 執行人。下面欄位自己改過（跟上面不一樣）就不再跟著變 */
-  if(f==='area'){ const d0 = areaDeptDefault(oldV), d1 = areaDeptDefault(cur.area); if(d1 && (!cur.ownerDept || cur.ownerDept===d0)) followSet('ownerDept', d1); }
+  if(f==='area'){ const d0 = areaDeptDefault(oldV), d1 = areaDeptDefault(cur.area); if(d1 && (!cur.ownerDept || cur.ownerDept===d0)) followSet('ownerDept', d1);
+    const o0 = areaOwnerDefault(oldV), o1 = areaOwnerDefault(cur.area); if((o1 || o0) && (!cur.ownerNote || cur.ownerNote===o0)) followSet('ownerNote', o1); }
   if(f==='ownerDept') followTo('improveDept', oldV, cur.ownerDept);
   if(f==='ownerNote') followTo('improveNote', oldV, cur.ownerNote);
   if(f==='foundDate' && cur.foundDate && oldFound && dlIsDefault(cur, oldFound)){
@@ -1851,7 +1858,8 @@ function areaDeptDefault(area){ const k = nkey(area); if(!k) return '';
   const r = live().filter(x=>x.id!==(cur&&cur.id) && nkey(x.area)===k && x.ownerDept && x.ownerDept!=='其它').sort((x,y)=>(y.foundDate||'').localeCompare(x.foundDate||''))[0];
   return r ? r.ownerDept : ''; }
 function followSet(f, v){ const old = cur[f]; cur[f] = v; const el = document.querySelector(`[data-f="${f}"]`); if(el){ el.value = v; const box = el.closest('.combo'); if(box) comboSync(box); }
-  if(f==='ownerDept') followTo('improveDept', old, v); }
+  if(f==='ownerDept') followTo('improveDept', old, v);
+  if(f==='ownerNote') followTo('improveNote', old, v); }
 function followTo(f, oldSrc, newSrc){ if(!cur[f] || cur[f]===oldSrc) followSet(f, newSrc||''); }
 window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue=''; } });
 
@@ -2608,7 +2616,7 @@ function restore(input){
       (Array.isArray(data.tombs)?data.tombs:[]).forEach(t=>{ if(t && t.id && !have.has(t.id)) tombs.push(t); });
       if(!persistAll()){ records = old; tombs = oldT; return; }
       /* 常用選項：跟目前的合併，不會刪掉現有的 */
-      if(data.opts){ Object.keys(OPT_KINDS).forEach(k=>{ OPTS[k] = optList([...OPTS[k], ...optList(data.opts[k])]); }); OPTS.holidays = holList([...(OPTS.holidays||[]), ...holList(data.opts.holidays)]); if(!OPTS.hygNm && data.opts.hygNm) OPTS.hygNm = nclean(data.opts.hygNm).slice(0,40); saveOpts(); }
+      if(data.opts){ Object.keys(OPT_KINDS).forEach(k=>{ OPTS[k] = optList([...OPTS[k], ...optList(data.opts[k])]); }); OPTS.holidays = holList([...(OPTS.holidays||[]), ...holList(data.opts.holidays)]); if(!OPTS.hygNm && data.opts.hygNm) OPTS.hygNm = nclean(data.opts.hygNm).slice(0,40); OPTS.areaOwner = Object.assign(aoClean(data.opts.areaOwner), OPTS.areaOwner||{}); saveOpts(); }
       /* 備份裡有廠區地圖時，一起還原（取代目前的地圖） */
       if(data.map && Array.isArray(data.map.maps) && data.map.maps.length){ if(SH.on) busy('還原中，請不要關閉或切換頁面\n正在放上廠區地圖'); await mapApply(data.map, data.mapImages); }
       if(Array.isArray(data.audits)){ if(SH.on && data.audits.length) busy('還原中，請不要關閉或切換頁面\n正在放上稽核紀錄'); await auditsRestore(data.audits); }
@@ -4891,9 +4899,20 @@ function renderOpts(){
     <div class="notice info small">把常用的區域、人員、單位加進來，填缺失單時就能用下拉選單直接選；不常用的請在下拉選「其它（自己打字）」。<br>
       常用選項只存在此裝置此瀏覽器，「下載備份」會一起備份。刪除選項不會改到已經存好的案件。人員名稱不會送給 AI。</div>
     <div class="row" style="margin:0 0 12px;gap:10px;align-items:center;flex-wrap:wrap"><button onclick="optRecover()">🔎 從已存案件找回</button><span class="muted small">換電腦、換瀏覽器或清除瀏覽紀錄後清單變空時用：把案件裡用過、清單上還沒有的名稱找出來，勾選後加入。</span></div>
-    <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${hygCard()}${holCard()}</div>
+    <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${aoCard()}${hygCard()}${holCard()}</div>
     ${guideBox('opts')}`;
 }
+function aoCard(){
+  const A = OPTS.area||[];
+  return `<div class="card"><h2>👤 各區域預設負責人</h2><div class="muted small">用在：新增缺失選了「缺失區域」，「負責人或說明」自動帶這裡設的人，填表時可以改（例：A 區有問題，但負責的是別的單位）。</div>
+    ${A.length ? `<div style="margin:10px 0">${A.map((a,i)=>`<div class="grid" style="grid-template-columns:minmax(80px,38%) 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line,#e8e2d6)"><span>${esc(a)}</span><input type="text" data-ao="${i}" maxlength="40" value="${esc(areaOwnerDefault(a))}" placeholder="例：李組長"></div>`).join('')}</div>
+    <button class="primary" onclick="aoSave()">儲存</button><div class="muted small" style="margin-top:6px">留空＝這個區域不預設。只影響新增的缺失，已存的案件不會改。</div>`
+    : '<div class="muted small" style="margin:10px 0">先在「缺失區域」新增區域，這裡就會列出來。</div>'}</div>`;
+}
+function aoSave(){ const A = OPTS.area||[], old = OPTS.areaOwner||{}, m = {};
+  Object.entries(old).forEach(([k,v]) => { if(!A.some(a=>nkey(a)===nkey(k))) m[k] = v; });   /* 已從清單刪掉的區域保留原設定 */
+  document.querySelectorAll('[data-ao]').forEach(el => { const v = nclean(el.value).slice(0,40); if(v) m[A[+el.dataset.ao]] = v; });
+  OPTS.areaOwner = m; if(!saveOpts()){ OPTS.areaOwner = old; return; } renderOpts(); flash('已儲存各區域預設負責人'); }
 function hygCard(){
   const own = nclean(OPTS.hygNm||''), auto = (()=>{ try{ return SH.on ? Object.values(SH.roles||{}).filter(x=>x && x.r==='hyg' && String(x.nm||'').trim()).map(x=>nclean(x.nm)).join('、') : ''; }catch(e){ return ''; } })();
   const nd = notifyDefault();
@@ -4975,7 +4994,9 @@ async function optEdit(k,i){
     if(persistAll()) flash(`已合併到「${dup}」${hit.length?'，更新 '+hit.length+' 件案件':''}`);
     renderOpts(); return;
   }
-  OPTS[k][i] = v; if(!saveOpts()){ OPTS[k][i] = old; return; }
+  const aoOld = Object.assign({}, OPTS.areaOwner||{});
+  if(k==='area'){ const m = OPTS.areaOwner||{}, ok = Object.keys(m).find(x=>nkey(x)===nkey(old)); if(ok && !areaOwnerDefault(v)){ m[v] = m[ok]; delete m[ok]; } }
+  OPTS[k][i] = v; if(!saveOpts()){ OPTS[k][i] = old; OPTS.areaOwner = aoOld; return; }
   const hit = records.filter(r => OPT_FIELDS[k].some(f=>r[f]===old) || (k==='people' && (r.reviews||[]).some(x=>x.by===old)));
   if(hit.length && await ask(`已存的案件中有 ${hit.length} 件用到「${old}」，要一起改成「${v}」嗎？\n（選「取消」只改清單，舊案件維持原樣）`)){
     hit.forEach(r => { OPT_FIELDS[k].forEach(f=>{ if(r[f]===old) r[f]=v; }); if(k==='people') (r.reviews||[]).forEach(x=>{ if(x.by===old) x.by=v; }); });
