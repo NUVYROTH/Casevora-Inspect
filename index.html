@@ -1184,7 +1184,7 @@ const GUIDES = {
     gStep(5,'覆核簽核（選填）', gC(`<div class="gx-dash">✍ 在框內簽名</div>`+gR(`${gB('✍️ 確認簽核',{dk:1,hl:1,n:1})}`)),
       `<p><b>簽核是選填</b>：可以在工具內簽，也可以按「📝 匯出 Word」或「📄 產出 PDF」後，由主管在<b>紙本</b>上簽名（沒簽的話，簽名欄會留白）。</p><p>要在工具內簽：每天的紀錄都送出後，按「✍️ 在工具內簽核（選填）」展開，${SH.on?'由<b>品研組長</b>（或管理者、被授權者）在「🖋 覆核」框內手寫簽名，按「✍️ 確認簽核」'+gN(1)+'。會記下簽核帳號、名字和時間。':'填<b>覆核人</b>名字，在「🖋 覆核」框內手寫簽名，按「✍️ 確認簽核」'+gN(1)+'。會記下名字和時間。'}簽核後如果又有更正，會提醒要重新簽核。</p><p class="muted small">🔴 這是公司內部的電子簽核紀錄，不是政府認證的電子簽章；要給外部稽核使用前，請先確認對方接受。</p>`),
     gStep(6,'產出 PDF 歸檔', gC(gR(`${gB('📄 產出 PDF',{hl:1,n:1})}`)),
-      `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：日期在左上，各時段數值（超出範圍標紅）、備註（含異常處理、更正紀錄）、覆核簽名與時間；每頁下方左邊是表單編號、中間是版次、右邊是頁次。存到公司的歸檔資料夾。</p><p>按「📝 匯出 Word（原表格式）」會下載跟紙本<b>一模一樣格式</b>的 Word 檔：數值填進原本的格子，超出範圍的字是紅色，可否會打 ■，備註格放備註、異常處理和更正，覆核人放簽名和時間；頁尾跟 PDF 一樣：左邊表單編號、中間版次、右邊頁次（第幾頁／共幾頁）。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本，也可以匯入／匯出表單檔（含 Word 範本）。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':SH.on?'':'<p>「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本（自己的 Word 檔，格子裡放 {{代號}}）。要加區塊或項目：按「匯出表單檔」，用記事本改，再匯入。表單檔是你自己的資料，<b>不要放到公開的地方</b>。</p>'}`)
+      `<p>按「📄 產出 PDF」${gN(1)}，會下載當天的整張表：日期在左上，各時段數值（超出範圍標紅）、備註（含異常處理、更正紀錄）、覆核簽名與時間；每頁下方左邊是表單編號、中間是版次、右邊是頁次。存到公司的歸檔資料夾。</p><p>按「📝 匯出 Word（原表格式）」會下載跟紙本<b>一模一樣格式</b>的 Word 檔：數值填進原本的格子，超出範圍的字是紅色，可否會打 ■，備註格放備註、異常處理和更正，覆核人放簽名和時間；頁尾跟 PDF 一樣：左邊表單編號、中間版次、右邊頁次（第幾頁／共幾頁）；填的數值一律置中。PDF 的巡檢時段列會寫「巡檢員 誰 已送出 年/月/日 時:分」。</p>${isMgr()?'<p><b>管理者、被授權者</b>：「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本，也可以匯入／匯出表單檔（含 Word 範本）。表單檔只放在 claude.ai，<b>不要放到公開網址</b>。</p>':SH.on?'':'<p>「⚙️ 表單設定」可以改必填、標準範圍、整數、常用選項、依品名判讀的溫度、Word 範本（自己的 Word 檔，格子裡放 {{代號}}）。要加區塊或項目：按「匯出表單檔」，用記事本改，再匯入。表單檔是你自己的資料，<b>不要放到公開的地方</b>。</p>'}`)
   ]},
   team: { t:'人員設定怎麼用（只有管理者、被授權者看得到）', steps:() => [
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
@@ -6339,7 +6339,7 @@ function dfTimeInp(v, lock){ const d = lock ? 'disabled' : '', m = /^(\d{1,2}):(
 function dfTimeSet(){ const w = dfWork(); if(w.st==='sub') return; const h = ($('.dftmh')||{}).value, m = ($('.dftmm')||{}).value, ap = $('.dftmap');
   if(h==='' || m===''){ w.time = ''; DF.dirty = true; return; } const H = (+h) + (ap ? +ap.value : 0); w.time = String(H).padStart(2,'0') + ':' + m; DF.dirty = true; }
 function dfH24Set(on){ try{ localStorage.setItem('qaHygieneTracker_v1_dfH24', on ? '1' : '0'); }catch(e){} dfRender(); }
-function dfTime(ms){ if(!ms) return ''; const d = new Date(ms); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+function dfTime(ms){ if(!ms) return ''; const d = new Date(ms); return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
 function dfSecHTML(sec, w, lock){
   const cols = sec.cols || [''];
   const offRow = cols.length && cols[0]!=='' ? `<div class="dfoff">本時段未生產：${cols.map((c, ci) => `<label class="${(w.off||{})[sec.id+'|'+ci]?'on':''}"><input type="checkbox" ${(w.off||{})[sec.id+'|'+ci]?'checked':''} ${lock?'disabled':''} onchange="dfOffSet('${esc(sec.id)}',${ci},this.checked)"> ${esc(c)}</label>`).join('')}</div>` : '';
@@ -6554,7 +6554,7 @@ function dfSheetHTML(){
   });
   const nl = s => esc(s).replace(/\n/g, '<br>');
   return `<div class="dfsheet"><div class="c">${esc(DF.date.replace(/-/g,' / '))}</div><div class="t">${esc(T.title||'巡檢表單')}</div>
-    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}">${esc(r.time||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt))+(r.late?'<span class="bad">（逾時）</span>':''):'未送出'}</td>`).join('')}</tr>
+    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}" style="text-align:left">${esc(r.time||'—')}　${r.st==='sub'?`巡檢員 ${esc(r.subBy||r.by||'')} 已送出 ${esc(dfTime(r.subAt))}`+(r.late?'<span class="bad">（逾時）</span>':''):'未送出'}</td>`).join('')}</tr>
     <tr><th colspan="2">巡檢人員</th>${R.map(r => `<td colspan="${U}">${esc(r.by||'—')}</td>`).join('')}</tr>${body}
     <tr><th colspan="2">備註</th>${R.map((r, i) => `<td colspan="${U}" style="text-align:left;vertical-align:top">${nl(dfNoteText(i+1)) || ''}</td>`).join('')}</tr></table>
     <div class="blk sig"><b>覆核人</b>${S && S.at ? `<div><img src="${esc(S.img||'')}"></div><div>${esc(S.by||'')}　簽核時間 ${esc(dfTime(S.at))}${S.note?'　覆核意見：'+esc(S.note):''}</div>` : '<div style="height:64px"></div>'}</div>
@@ -6639,6 +6639,19 @@ function dfFillXml(xml, st){
     return `<w:r>${bad ? dfRedRpr(rpr) : rpr}${body}</w:r>`;
   });
 }
+/* Word：填數值的格子（{{v|…}}、{{ok|…}}、{{t|…}}、{{b|…}}）一律置中，避免範本的靠右／分散對齊把 NA 拉開 */
+function dfCenterXml(xml){
+  return xml.replace(/<w:p(?:\s[^>]*)?>(?:(?!<\/w:p>)[\s\S])*?<\/w:p>/g, p => {
+    const txt = (p.match(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g) || []).map(t => t.replace(/<[^>]+>/g, '')).join('');
+    if(!/\{\{\s*(v|ok|t|b)\|/.test(txt)) return p;
+    if(/<w:jc\s[^>]*\/>/.test(p.split('</w:pPr>')[0])) return p.replace(/<w:jc\s[^>]*\/>/, '<w:jc w:val="center"/>');
+    const m = /<w:pPr>([\s\S]*?)<\/w:pPr>/.exec(p);
+    if(!m) return p.replace(/^<w:p(\s[^>]*)?>/, x => x + '<w:pPr><w:jc w:val="center"/></w:pPr>');
+    const after = /<w:(textDirection|textAlignment|textboxTightWrap|outlineLvl|divId|cnfStyle|rPr|sectPr|pPrChange)[\s>\/]/.exec(m[1]);
+    const inner = after ? m[1].slice(0, after.index) + '<w:jc w:val="center"/>' + m[1].slice(after.index) : m[1] + '<w:jc w:val="center"/>';
+    return p.replace(m[0], `<w:pPr>${inner}</w:pPr>`);
+  });
+}
 async function dfDocx(){
   if(DF.dirty && !(await ask('這個時段還有沒儲存的內容，Word 只會放已儲存的資料。要繼續嗎？'))) return;
   flash('Word 產生中…');
@@ -6651,7 +6664,7 @@ async function dfDocx(){
     for(const name of parts){
       const xml = await zip.file(name).async('string'); if(!xml.includes('{{')) continue;
       const before = st.sig; st.sig = false;
-      zip.file(name, dfFillXml(xml, st));
+      zip.file(name, dfFillXml(name==='word/document.xml' ? dfCenterXml(xml) : xml, st));
       if(st.sig){ const rp = name.replace(/^word\//, 'word/_rels/') + '.rels', rf = zip.file(rp);
         let rels = rf ? await rf.async('string') : '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
         if(!rels.includes('rIdDfSig')) rels = rels.replace('</Relationships>', '<Relationship Id="rIdDfSig" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/dfsig.png"/></Relationships>');
