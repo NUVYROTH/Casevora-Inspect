@@ -1192,7 +1192,7 @@ const GUIDES = {
     gStep(1,'邀請同事', gC(gR(`${gB('分享',{hl:1,n:1})}`)+gR(`${gIn('同事的 Email')}${gB('編輯者',{dk:1,n:2})}`)),
       `<p>右上角「分享」${gN(1)}→ 輸入同事的 Email → 權限選「<b>編輯者</b>」${gN(2)}（Pro 方案沒有「參與者」，要填寫、拍照只能選編輯者）。</p>`),
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
-      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長／品研組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>✏️ 「✅ 已設定」的<b>名字</b>可以直接改成公司裡的稱呼（例：王小明）；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
+      `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長／品研組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>✏️ 「✅ 已設定」的<b>名字</b>可以直接改成公司裡的稱呼（例：王小明）；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。<b>改過名字的同事，自己的名字欄位（巡檢人員、稽核人員、複查人員、結案確認人員、日常巡檢的巡檢人員）會鎖定🔒，不能改成別的名字</b>；管理者本人不鎖。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
       `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。</p><p><b>管衛人員</b>：看得到各區域的缺失和統計分析；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF），缺失、稽核、地圖、統計都看不到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
@@ -1589,7 +1589,7 @@ function renderDetail(){
         ${fld('foundDate','發現日期','date',{req:1})}
         ${cfld('area','area','缺失區域',{req:1,ph:'例：包裝區、前處理室、冷藏庫'})}
         <div id="locBox" style="display:contents">${locSelHTML()}</div>
-        ${cfld('people','finder','巡檢人員',{ph:'例：品保 王小明'})}
+        ${!cur.id && myNameLock() && cur.finder===myName() ? `<div><label class="f">巡檢人員</label><div class="nmlock">${combo('people', cur.finder, 'data-f="finder"', '', true)}${NM_LOCK_TIP}</div></div>` : cfld('people','finder','巡檢人員',{ph:'例：品保 王小明'})}
         ${fld('rawDesc','缺失描述','textarea',{req:1,full:1,rows:4,ph:'例：包裝線輸送帶下方地面有一大片積水和丸子殘渣，當時正在包裝作業中，旁邊有還沒封口的成品。'})}
         <div class="full desc-guide">
           <div class="dg-t">描述寫到位，請包含這 5 點：</div>
@@ -1692,7 +1692,7 @@ function renderDetail(){
         <b>新增複查紀錄</b>
         <div class="grid" style="margin-top:8px">
           <div><label class="f req">複查日期</label><input type="date" id="rvDate" class="rv-input" value="${today()}" max="${today()}" ${r.foundDate?`min="${esc(r.foundDate)}"`:''}></div>
-          <div><label class="f">複查人員</label>${combo('people',SH.on?myName():'','id="rvBy"')}</div>
+          <div><label class="f">複查人員</label>${SH.on ? selfCombo('people',myName(),'id="rvBy"') : combo('people','','id="rvBy"')}</div>
           <div><label class="f req">複查結果</label>
             <select id="rvResult"><option value="">— 請選擇 —</option>
               ${Object.entries(REVIEW_RESULT).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}
@@ -1785,7 +1785,7 @@ function renderClose(){
     ${allOk&&r.id?'':'<div class="notice warn small">尚未符合結案條件，請繼續追蹤。</div>'}
     <div class="grid" style="margin-top:8px">
       <div><label class="f req">結案依據</label><select id="clBasis" onchange="closeBasisUI=this.value;renderClose()" ${r.id?'':'disabled'}><option value="pass" ${closeBasisUI==='pass'?'selected':''}>複查通過</option><option value="other" ${closeBasisUI==='other'?'selected':''}>其它（須填結案說明，例如硬體設備無法改善）</option></select></div>
-      <div><label class="f req">結案確認人員（品管人員）</label>${combo('people',SH.on?myName():'','id="clBy"','',!r.id)}</div>
+      <div><label class="f req">結案確認人員（品管人員）</label>${SH.on ? selfCombo('people',myName(),'id="clBy"','',!r.id) : combo('people','','id="clBy"','',!r.id)}</div>
       <div><label class="f req">結案日期</label><input type="date" id="clDate" value="${today()}" ${r.id?'':'disabled'}></div>
       <div class="full"><label class="f ${closeBasisUI==='other'?'req':''}">結案說明${closeBasisUI==='other'?'（選「其它」時必填，請寫明為什麼能結案）':''}</label><textarea id="clNote" rows="2" onchange="renderClose()" ${r.id?'':'disabled'}></textarea></div>
     </div>
@@ -1801,6 +1801,7 @@ function applyLock(){
   if(locked) $('#reviewForm').hidden = true;
   /* 已結案：負責單位仍可修改（自動存） */
   if(locked){ const ob = $('#ownerBox'); if(ob) ob.querySelectorAll('select,input,button').forEach(e => e.disabled = false); }
+  document.querySelectorAll('.nmlock select, .nmlock input, .nmlock button').forEach(e => e.disabled = true);
   document.querySelectorAll('.pzone').forEach(z => z.hidden = locked);
 }
 
@@ -3399,7 +3400,7 @@ function renderAudit(done){
     <div class="card">
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
         <div><label class="f req">稽核日期</label><input type="date" id="auDate" value="${esc(AUD.date)}" max="${today()}" ${done?'disabled':''}></div>
-        <div><label class="f">稽核人員</label>${done?`<div style="padding:8px 0">${esc(AUD.auditor||'—')}</div>`:combo('people', AUD.auditor, 'id="auBy"', '例：品管人員')}</div>
+        <div><label class="f">稽核人員</label>${done?`<div style="padding:8px 0">${esc(AUD.auditor||'—')}</div>`:selfCombo('people', AUD.auditor, 'id="auBy"', '例：品管人員')}</div>
       </div>
       ${done?'':`<details class="aguide" ${(()=>{ try{ return localStorage.getItem('qaHygieneTracker_v1_audGuide')==='0'?'':'open'; }catch(e){ return 'open'; } })()} ontoggle="try{localStorage.setItem('qaHygieneTracker_v1_audGuide',this.open?'1':'0')}catch(e){}"><summary>📖 現場稽核怎麼用（點這裡展開／收合）</summary><ol>
         <li>確認<b>稽核日期</b>、選<b>稽核人員</b>。</li>
@@ -5828,6 +5829,10 @@ async function shPhGet(id){
 }
 /* 介面：左側選單、狀態標籤 */
 function myName(){ return (SH.owner ? (SH.own && SH.own.nm) : (SH.role && SH.role.nm)) || SH.name || ''; }
+/* 管理者／被授權者在「人員設定」改過名字的人：自己的名字欄位（巡檢人員、稽核人員、複查人員、結案確認人員）鎖定，不能改成別的名字。管理者本人不鎖 */
+function myNameLock(){ return !!(SH.on && !SH.owner && SH.role && String(SH.role.nm||'').trim()); }
+const NM_LOCK_TIP = '<div class="small muted" style="margin-top:2px">🔒 名字由管理者在人員設定指定，不能改</div>';
+function selfCombo(kind, v, attr, ph, dis){ if(!myNameLock() || (v && v!==myName())) return combo(kind, v, attr, ph, dis); return `<div class="nmlock">${combo(kind, myName(), attr, ph, true)}${NM_LOCK_TIP}</div>`; }
 function dispName(id){ return (SH.roles[id] && SH.roles[id].nm) || SH.names[id] || ''; }
 function shBadge(){ const b = $('#teamBtn'); if(b) b.querySelector('.nb').textContent = SH.reqs.length ? SH.reqs.length : ''; }
 function shNav(){
@@ -5918,7 +5923,7 @@ async function renderTeam(){
     </div>
     <div class="card"><h2 style="margin-top:0">✅ 已設定（${rs.length}）</h2>
       ${rs.length || SH.own ? `<table class="ttbl"><tr><th>名字（可以改）</th><th>身分</th><th>單位</th><th>Email（通知用）</th><th></th></tr>${SH.own?`<tr><td><input class="tml" id="tnOwn" placeholder="管理者名字" ${SH.owner?'onchange="teamOwnName(this.value)"':'disabled'}></td><td>管理者</td><td>—</td><td><input type="email" class="tml" id="tmOwn" placeholder="公司信箱" ${SH.owner?'onchange="teamOwnMail(this.value)"':'disabled'}></td><td></td></tr>`:''}${rs.map(([id,r]) => `<tr><td><input class="tml tnx" placeholder="名字" ${r.r==='auth' && !SH.owner ? 'disabled' : `onchange="teamName('${esc(id)}', this)"`}></td><td>${esc(ROLE_T[r.r]||'')}</td><td>${esc(r.unit||'—')}</td><td><input type="email" class="tml tmx" placeholder="公司信箱" ${r.r==='auth' && !SH.owner ? 'disabled' : `onchange="teamMail('${esc(id)}', this)"`}></td><td>${r.r==='auth' && !SH.owner ? '<span class="small muted">只有管理者能改</span>' : `<button class="lite" onclick="teamDel('${esc(id)}')">重新設定</button>`}</td></tr>`).join('')}</table>` : '<p class="muted">還沒有設定任何人。</p>'}
-      <p class="small muted">✏️ 名字可以直接改（例：王小明），改完點旁邊就存；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。</p>
+      <p class="small muted">✏️ 名字可以直接改（例：王小明），改完點旁邊就存；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。<b>改過名字的同事，自己的名字欄位（巡檢人員、稽核人員、複查人員、結案確認人員、日常巡檢的巡檢人員）會鎖定🔒，不能改成別的名字</b>；管理者本人不鎖。</p>
       <p class="small muted">📧 Email 只用來寄通知：在缺失清單勾選案件按「📧 寄信通知」，幾件寫成一封：品管寄給負責單位的組長；組長、管衛人員寄給管理者、被授權者、品管人員。寄件人自己按「傳送」才會寄。🔴 請填<b>公司信箱</b>；分享名單上的編輯者都讀得到這些信箱。</p>
       <p class="small muted">設錯了按「重新設定」：對方回到上面的「⏳ 等待設定」，重新選身分就好。要完全不讓他打開，請到右上角「分享」把他刪掉。</p>
     </div>
@@ -6241,7 +6246,7 @@ const dfRound = n => DF.rd[n] || dfBlank(n);
 function dfWork(){
   const n = DF.tab;
   if(!DF.work[n]){ const w = Object.assign(dfBlank(n), JSON.parse(JSON.stringify(dfRound(n))));
-    if(w.st!=='sub'){ if(!w.time){ const d = new Date(); w.time = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); } if(!w.by) w.by = dfMe(); }
+    if(w.st!=='sub'){ if(!w.time){ const d = new Date(); w.time = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); } if(!w.by || myNameLock()) w.by = dfMe(); }
     DF.work[n] = w; }
   return DF.work[n];
 }
@@ -6313,7 +6318,7 @@ function dfRender(){
     <div class="dftabs">${Array.from({length:N}, (_,i) => i+1).map(n => `<button class="${n===DF.tab?'on':''}" onclick="dfTab(${n})">${esc(dfRndName(n))}${dfRnd(n).due ? `<small>${esc(dfRnd(n).due)} 前送出</small>` : ''}<small>${dfStat(n)}</small></button>`).join('')}</div>
     <div class="card dfhead"><div class="grid">
       <div><label class="f req">巡檢時段</label>${dfTimeInp(w.time, lock)}</div>
-      <div><label class="f req">巡檢人員</label><input type="text" value="${esc(w.by||'')}" ${lock?'disabled':''} onchange="dfWork().by=this.value.trim();DF.dirty=true"></div></div>
+      <div><label class="f req">巡檢人員</label>${!lock && myNameLock() ? `<input type="text" value="${esc(dfMe())}" disabled>${NM_LOCK_TIP}` : `<input type="text" value="${esc(w.by||'')}" ${lock?'disabled':''} onchange="dfWork().by=this.value.trim();DF.dirty=true">`}</div></div>
       ${lock ? `<div class="notice ok small">✅ 已於 ${esc(dfTime(w.subAt))} 由 ${esc(w.subBy||w.by||'')} 送出${w.late ? `（<b style="color:#c0392b">逾時</b>，原因：${esc(w.late.why)}）` : ''}，原始數據已鎖定。要修改請按下面的「✏️ 更正」。</div>` : `<div class="small muted">打 * 的是必填；超出範圍會變紅，要填「異常處理」；這個時段沒有生產的線，勾「未生產」就不用填。</div>`}
     </div>
     ${(T.sections||[]).map(sec => dfSecHTML(sec, w, lock)).join('')}
