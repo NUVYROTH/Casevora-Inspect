@@ -887,7 +887,8 @@ const nclean = v => String(v??'').replace(/[\u200b-\u200f\u2060\ufeff]/g,'').tri
 function optList(a){ if(!Array.isArray(a)) return []; const seen = new Set(), out = [];
   a.map(nclean).forEach(x=>{ const k = nkey(x); if(x && x!=='其它' && !seen.has(k)){ seen.add(k); out.push(x); } }); return out; }
 function optFind(kind, v){ const k = nkey(v); return k ? OPTS[kind].find(x=>nkey(x)===k) : undefined; }
-function loadOpts(){ let o = {}; try{ o = JSON.parse(localStorage.getItem(KEY_O)||'{}') || {}; }catch(e){}
+function loadOpts(){ let o = {}; try{ o = JSON.parse(localStorage.getItem(KEY_O)||'{}') || {}; }catch(e){} return optsNorm(o); }
+function optsNorm(o){ o = o || {};
   return { area:optList(o.area), people:optList(o.people), dept: Array.isArray(o.dept) ? optList(o.dept) : ['生產課','儲運'], holidays:holList(o.holidays), hygNm: nclean(o.hygNm).slice(0,40), areaOwner: aoClean(o.areaOwner) }; }
 /* 各區域預設負責人：{區域名稱: '負責人或說明'} */
 function aoClean(m){ const out = {}; if(m && typeof m==='object') Object.entries(m).forEach(([k,v]) => { k = nclean(k); v = nclean(v).slice(0,40); if(k && v) out[k] = v; }); return out; }
@@ -900,12 +901,40 @@ function notifyDefault(){ const n = hygNames(); return n ? '管衛人員：'+n :
 function holList(a){ if(!Array.isArray(a)) return []; const m = new Map(); a.forEach(x => { if(x && /^\d{4}-\d{2}-\d{2}$/.test(x.d||'')) m.set(x.d, {d:x.d, n:String(x.n||'').slice(0,30)}); }); return [...m.values()].sort((x,y)=>x.d.localeCompare(y.d)); }
 const holSet = () => new Set((OPTS.holidays||[]).map(x=>x.d));
 let OPTS = loadOpts();
-function saveOpts(){ try{ localStorage.setItem(KEY_O, JSON.stringify(OPTS)); return true; }catch(e){ say('常用選項存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
+/* 常用選項共用（claude.ai 版）：cfg/opts {s, at, by}。管理者按「改成共用」後大家同一份；只有管理者、被授權者能改 */
+const optsRO = () => !!(SH.on && SH.optsOn && !isMgr());   /* 不能修改、刪除、排序、改設定 */
+const optsCanAdd = () => !optsRO() || !!(SH.role && SH.role.r==='qa' && !SH.owner);   /* 品管人員可以新增區域、人員、單位，不能刪改 */
+/* 品管人員新增：先讀共用的最新一份，只加這一個名稱再存回去（不會蓋掉別人剛改的） */
+async function optsAddShared(kind, v){
+  try{ const d = await SH.db.doc('cfg/opts').get(); if(d.exists) optsApply(d.data()); }catch(e){}
+  if(optFind(kind, v)) return true;
+  OPTS[kind].push(v); const ok = await optsPush(); if(!ok) OPTS[kind] = OPTS[kind].filter(x=>x!==v); return ok;
+}
+function optWhere(){ return SH.on && SH.optsOn ? '這個設定是共用的（存在 claude.ai 共用資料），只有管理者、被授權者能改。' : '這個設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。'; }
+function optsApply(v){ try{ OPTS = optsNorm(JSON.parse(v.s)); SH.optsOn = true; SH.optsAt = v.at||0; SH.optsBy = v.by||''; return true; }catch(e){ return false; } }
+async function shOptsLoad(){
+  const db = SH.db; if(!db) return;
+  try{ const d = await db.doc('cfg/opts').get(); if(d.exists) optsApply(d.data()); }catch(e){}
+  db.doc('cfg/opts').onSnapshot(s => { if(!s.exists) return; const v = s.data() || {}; if(SH.optsOn && v.at && v.at===SH.optsAt) return;
+    if(!optsApply(v)) return; if($('#optsPage')) renderOpts(); document.querySelectorAll('.combo').forEach(b => { try{ comboSync(b); }catch(e){} }); }, ()=>{});
+}
+function optsPush(){ const at = Date.now(); SH.optsAt = at; SH.optsBy = myName();
+  return SH.db.doc('cfg/opts').set({s:JSON.stringify(OPTS), at, by:myName()}).then(() => true, e => { say('常用選項沒有存到共用資料，請重新整理後再試一次。\n（'+((e&&e.message)||e)+'）'); return false; }); }
+async function optsShare(){
+  if(!isMgr() || SH.optsOn) return;
+  const n = Object.keys(OPT_KINDS).reduce((a,k)=>a+OPTS[k].length,0);
+  if(!(await ask(`把這台瀏覽器的常用選項（${n} 個名稱，含休假日、各區域預設負責人、預設管衛人員）改成共用？\n\n改成共用後：\n・大家（所有裝置）看到同一份清單\n・存在 claude.ai（Anthropic 的伺服器）共用資料，分享名單上的人看得到，不送給 AI\n・只有管理者、被授權者能新增、修改、刪除`))) return;
+  SH.optsOn = true; if(!(await optsPush())){ SH.optsOn = false; return; }
+  renderOpts(); flash('常用選項已改成共用');
+}
+function saveOpts(){
+  if(SH.on && SH.optsOn){ if(!isMgr()) return true; try{ localStorage.setItem(KEY_O, JSON.stringify(OPTS)); }catch(e){} optsPush(); return true; }
+  try{ localStorage.setItem(KEY_O, JSON.stringify(OPTS)); return true; }catch(e){ say('常用選項存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
 /* 下拉選常用；選「其它（自己打字）」才出現輸入框。值仍存在原本的欄位（data-f 或 id） */
 function combo(kind, v, attr, ph, dis){
   v = v || '';
   return `<div class="combo" data-kind="${kind}"><select class="cmsel lockable" aria-label="${OPT_KINDS[kind]}常用選項" onchange="comboPick(this)" ${dis?'disabled':''}>${comboOpts(kind, comboSel(kind,v))}</select>
-    <div class="cmrow" ${comboSel(kind,v)==='__o'?'':'hidden'}><input type="text" ${attr} value="${esc(v)}" placeholder="${esc(ph||'')}" ${dis?'disabled':''}><button type="button" class="cmadd lockable" onclick="comboAdd(this)" ${dis?'disabled':''}>＋加入常用</button></div></div>`;
+    <div class="cmrow" ${comboSel(kind,v)==='__o'?'':'hidden'}><input type="text" ${attr} value="${esc(v)}" placeholder="${esc(ph||'')}" ${dis?'disabled':''}><button type="button" class="cmadd lockable" onclick="comboAdd(this)" ${dis?'disabled':''} ${optsCanAdd()?'':'hidden'}>＋加入常用</button></div></div>`;
 }
 /* 人員下拉：共用模式時，登入者自己的名字一定在清單最上面（預設帶自己的名字，可以改） */
 function comboSelf(kind){ try{ if(kind!=='people' || !SH.on) return ''; const n = String(myName()||'').trim(); return n && !optFind(kind, n) ? n : ''; }catch(e){ return ''; } }
@@ -927,12 +956,14 @@ function comboSync(box){
   sel.innerHTML = comboOpts(kind, k); box.querySelector('.cmrow').hidden = k!=='__o';
 }
 function comboAdd(btn){
+  if(!optsCanAdd()){ say('常用選項是共用的，只有管理者、被授權者、品管人員能新增。這次直接打字就好，要加進清單請找管理者。'); return; }
   const box = btn.closest('.combo'), kind = box.dataset.kind, v = box.querySelector('input').value.trim();
   if(!v){ say('請先在框裡輸入要加入的'+OPT_KINDS[kind]+'。'); return; }
   if(v==='其它'){ say('「其它」不能加入常用。'); return; }
+  const fin = () => { document.querySelectorAll(`.combo[data-kind=${kind}]`).forEach(comboSync); flash('已加入常用：'+v); };
+  if(optsRO()){ optsAddShared(kind, v).then(ok => { if(ok) fin(); }); return; }
   if(!optFind(kind, v)){ OPTS[kind].push(v); if(!saveOpts()){ OPTS[kind].pop(); return; } }
-  document.querySelectorAll(`.combo[data-kind=${kind}]`).forEach(comboSync);
-  flash('已加入常用：'+v);
+  fin();
 }
 function whoText(d,n){ return [d,n].filter(x=>x&&String(x).trim()).join('／'); }
 function ownerText(r){ return whoText(r.ownerDept,r.ownerNote); }
@@ -1307,6 +1338,8 @@ const GUIDES = {
       `<p>用 ↑↓${gN(1)} 調整下拉選單的順序。</p><p>「編輯」${gN(2)}改名時，會問你要不要把<b>舊案件</b>一起改；「刪除」${gN(3)}只會從清單移除，不會改到已存的案件。</p><p><b>合併重複的名稱</b>：只差全形／半形（例：打漿區１樓、打漿區1樓）或多了空白的，打開本工具時會<b>自動合併</b>。寫法不一樣的（例：1樓倉儲區、1F倉儲區），按其中一個的「編輯」，改成另一個的名稱，就會問你要不要合併，舊案件一起改，統計就會合在一起。</p>`),
     gStep(3,'填表時怎麼用', gC(gR(`${gN(1)}${gIn('其它（自己打字） ▾',1)}`)+gR(`${gIn('支援組')}${gB('＋加入常用',{hl:1,n:2})}`),'負責單位'),
       `<p>填缺失單時直接從下拉選；不在清單上的，選「其它（自己打字）」${gN(1)}輸入。</p><p>打完按「＋加入常用」${gN(2)}，下次就能直接選。</p>`),
+    SH.on ? gStep(4,'☁️ 大家用同一份（共用）', gC(gR(gB('☁️ 改成共用（大家同一份）',{dk:1,hl:1,n:1}))),
+      `<p>${SH.optsOn ? '常用選項<b>已經是共用的</b>：' : '管理者（或被授權者）按一次「☁️ 改成共用」'+gN(1)+'，把自己瀏覽器裡的常用選項放到共用資料；之後'}大家所有裝置看到同一份清單，換電腦、清瀏覽紀錄都不會不見。</p><p><b>誰能改</b>：管理者、被授權者能新增、修改、刪除、排序，也能設休假日、各區域預設負責人、預設管衛人員；<b>品管人員只能新增</b>區域、人員、單位（填表時的「＋加入常用」也可以）；其他身分只能選用。</p><p class="muted small">共用的常用選項存在 claude.ai（Anthropic 的伺服器），分享名單上的人看得到，不送給 AI。</p>`) :
     gStep(4,'給同事用同一份清單', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}`)+gR(`${gB('從備份還原',{hl:1,n:2})}`)),
       `<p>常用選項只存在這台電腦的這個瀏覽器。「下載備份」${gN(1)}會一起存；同事「從備份還原」${gN(2)}時會<b>合併</b>進他的清單。</p><p class="muted small">⚠ 還原會取代對方的案件資料，只適合新電腦。</p>`),
     gStep(5,'📅 公司休假日', gC(gR(`${gIn('從 2027/02/05',1)}${gIn('到 2027/02/13',1)}`)+gR(`${gIn('春節連假')}${gB('新增',{dk:1,hl:1,n:1})}`),'📅 公司休假日'),
@@ -1314,9 +1347,9 @@ const GUIDES = {
     gStep(6,'清單不見了：從已存案件找回', gC(gR(gB('🔎 從已存案件找回',{dk:1,hl:1,n:1}))+gR(`<span class="gx-s">☑ 包裝區（5 件）</span>${gN(2)}`)+gR(gB('加入勾選的',{dk:1,hl:1,n:3}))),
       `<p>換電腦、換瀏覽器、清除瀏覽紀錄，常用選項會變空的（案件不會不見）。按「🔎 從已存案件找回」${gN(1)}，工具會把<b>案件與稽核紀錄裡用過、清單上還沒有的</b>區域、人員、單位列出來，後面寫用過幾次。</p><p>把要的打勾${gN(2)}（預設全勾，打錯字或不常用的取消勾），按「加入勾選的」${gN(3)}。只會加入清單，不會改到任何案件。</p>`),
     gStep(7,'🔔 已通知對象預設管衛人員', gC(gR(`${gIn('王小明',1)}${gB('儲存',{dk:1,hl:1,n:1})}`),'🔔 已通知對象（預設管衛人員）'),
-      `<p>新增缺失時，「已通知對象」會自動帶「<b>管衛人員：名字</b>」，填表時可以改。在「🔔 已通知對象」打管衛人員的名字，按「儲存」${gN(1)}（好幾位用「、」隔開）。</p><p class="muted small">${SH.on ? '沒設時，自動帶「人員設定」裡有設名字的管衛人員；兩邊都沒有就空白。' : '沒設時，已通知對象空白。'}只影響新增的缺失，已存的案件不會改。這個設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。</p>`),
+      `<p>新增缺失時，「已通知對象」會自動帶「<b>管衛人員：名字</b>」，填表時可以改。在「🔔 已通知對象」打管衛人員的名字，按「儲存」${gN(1)}（好幾位用「、」隔開）。</p><p class="muted small">${SH.on ? '沒設時，自動帶「人員設定」裡有設名字的管衛人員；兩邊都沒有就空白。' : '沒設時，已通知對象空白。'}只影響新增的缺失，已存的案件不會改。${optWhere()}</p>`),
     gStep(8,'👤 各區域預設負責人', gC(gR(`<span class="gx-s" style="flex:1">A 區</span>${gIn('李組長',1)}`)+gR(gB('儲存',{dk:1,hl:1,n:1})),'👤 各區域預設負責人'),
-      `<p>「👤 各區域預設負責人」會列出缺失區域，在每一區後面打負責人，按「儲存」${gN(1)}。</p><p>新增缺失選了區域，「負責人或說明」就會自動帶這一區的人；換區域時也會跟著換（自己改過就不會再被蓋掉）。實際負責的是別的單位時，直接改掉就好。</p><p class="muted small">留空＝不預設。只影響新增的缺失，已存的案件不會改。設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。</p>`)
+      `<p>「👤 各區域預設負責人」會列出缺失區域，在每一區後面打負責人，按「儲存」${gN(1)}。</p><p>新增缺失選了區域，「負責人或說明」就會自動帶這一區的人；換區域時也會跟著換（自己改過就不會再被蓋掉）。實際負責的是別的單位時，直接改掉就好。</p><p class="muted small">留空＝不預設。只影響新增的缺失，已存的案件不會改。${optWhere()}</p>`)
   ]}
 };
 const GUIDE_KEY = 'qaHygieneTracker_v1_guide_';
@@ -4896,15 +4929,18 @@ function renderOpts(){
         <div class="ptools"><button class="lite" onclick="showList()">← 返回清單</button></div>
       </div>
     </div>
-    <div class="notice info small">把常用的區域、人員、單位加進來，填缺失單時就能用下拉選單直接選；不常用的請在下拉選「其它（自己打字）」。<br>
-      常用選項只存在此裝置此瀏覽器，「下載備份」會一起備份。刪除選項不會改到已經存好的案件。人員名稱不會送給 AI。</div>
-    <div class="row" style="margin:0 0 12px;gap:10px;align-items:center;flex-wrap:wrap"><button onclick="optRecover()">🔎 從已存案件找回</button><span class="muted small">換電腦、換瀏覽器或清除瀏覽紀錄後清單變空時用：把案件裡用過、清單上還沒有的名稱找出來，勾選後加入。</span></div>
+ <div class="notice info small" id="optsPage">把常用的區域、人員、單位加進來，填缺失單時就能用下拉選單直接選；不常用的請在下拉選「其它（自己打字）」。<br>
+      ${SH.on && SH.optsOn ? `☁️ <b>常用選項是共用的</b>：存在 claude.ai（Anthropic 的伺服器）的共用資料，分享名單上的人看得到、不送給 AI，大家所有裝置看到同一份。<b>管理者、被授權者</b>能新增、修改、刪除；<b>品管人員</b>只能新增區域、人員、單位。${SH.optsBy?`（最後修改：${esc(SH.optsBy)}）`:''}<br>`
+        : '常用選項只存在此裝置此瀏覽器，「下載備份」會一起備份。'}刪除選項不會改到已經存好的案件。人員名稱不會送給 AI。</div>
+    ${SH.on && !SH.optsOn && isMgr() ? `<div class="notice small" style="margin-bottom:12px">☁️ 目前每台裝置各存各的。按「改成共用」，把<b>這台瀏覽器的常用選項</b>（含休假日、各區域預設負責人、預設管衛人員）放到共用資料，之後大家所有裝置都用同一份。<div style="margin-top:8px"><button class="primary" onclick="optsShare()">☁️ 改成共用（大家同一份）</button></div></div>` : ''}
+    ${optsRO() ? '' : `<div class="row" style="margin:0 0 12px;gap:10px;align-items:center;flex-wrap:wrap"><button onclick="optRecover()">🔎 從已存案件找回</button><span class="muted small">換電腦、換瀏覽器或清除瀏覽紀錄後清單變空時用：把案件裡用過、清單上還沒有的名稱找出來，勾選後加入。</span></div>`}
     <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${aoCard()}${hygCard()}${holCard()}</div>
     ${guideBox('opts')}`;
+  if(optsRO()) document.querySelectorAll('.ocfg').forEach(c => { c.querySelectorAll('button').forEach(b => b.hidden = true); c.querySelectorAll('input').forEach(i => i.disabled = true); });
 }
 function aoCard(){
   const A = OPTS.area||[];
-  return `<div class="card"><h2>👤 各區域預設負責人</h2><div class="muted small">用在：新增缺失選了「缺失區域」，「負責人或說明」自動帶這裡設的人，填表時可以改（例：A 區有問題，但負責的是別的單位）。</div>
+  return `<div class="card ocfg"><h2>👤 各區域預設負責人</h2><div class="muted small">用在：新增缺失選了「缺失區域」，「負責人或說明」自動帶這裡設的人，填表時可以改（例：A 區有問題，但負責的是別的單位）。</div>
     ${A.length ? `<div style="margin:10px 0">${A.map((a,i)=>`<div class="grid" style="grid-template-columns:minmax(80px,38%) 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line,#e8e2d6)"><span>${esc(a)}</span><input type="text" data-ao="${i}" maxlength="40" value="${esc(areaOwnerDefault(a))}" placeholder="例：李組長"></div>`).join('')}</div>
     <button class="primary" onclick="aoSave()">儲存</button><div class="muted small" style="margin-top:6px">留空＝這個區域不預設。只影響新增的缺失，已存的案件不會改。</div>`
     : '<div class="muted small" style="margin:10px 0">先在「缺失區域」新增區域，這裡就會列出來。</div>'}</div>`;
@@ -4916,7 +4952,7 @@ function aoSave(){ const A = OPTS.area||[], old = OPTS.areaOwner||{}, m = {};
 function hygCard(){
   const own = nclean(OPTS.hygNm||''), auto = (()=>{ try{ return SH.on ? Object.values(SH.roles||{}).filter(x=>x && x.r==='hyg' && String(x.nm||'').trim()).map(x=>nclean(x.nm)).join('、') : ''; }catch(e){ return ''; } })();
   const nd = notifyDefault();
-  return `<div class="card"><h2>🔔 已通知對象（預設管衛人員）</h2><div class="muted small">用在：新增缺失時，「已通知對象」自動帶「管衛人員：名字」，填表時可以改。</div>
+  return `<div class="card ocfg"><h2>🔔 已通知對象（預設管衛人員）</h2><div class="muted small">用在：新增缺失時，「已通知對象」自動帶「管衛人員：名字」，填表時可以改。</div>
     <div style="margin:10px 0">目前預設：${nd ? `<b>${esc(nd)}</b>` : '<span class="muted">（沒有，已通知對象空白）</span>'}</div>
     <label class="f">管衛人員名字（好幾位用「、」隔開）</label>
     <div class="oadd"><input type="text" id="hygNm" maxlength="40" value="${esc(own)}" placeholder="例：王小明" onkeydown="if(event.key==='Enter')hygSave()"><button class="primary" onclick="hygSave()">儲存</button></div>
@@ -4925,7 +4961,7 @@ function hygCard(){
 function hygSave(){ const v = nclean($('#hygNm').value).replace(/^管衛人員[：:]\s*/,'').slice(0,40), old = OPTS.hygNm; OPTS.hygNm = v; if(!saveOpts()){ OPTS.hygNm = old; return; } renderOpts(); flash(v ? '已設定預設管衛人員' : '已清除，改用預設'); }
 function holCard(){
   const H = OPTS.holidays||[], ys = [...new Set(H.map(x=>x.d.slice(0,4)))].sort().reverse();
-  return `<div class="card"><h2>📅 公司休假日</h2><div class="muted small">用在：統計分析的「改善天數」，這些日子跟六日一樣不算（例：國定假日、連假、颱風假、公司停工）。</div>
+  return `<div class="card ocfg"><h2>📅 公司休假日</h2><div class="muted small">用在：統計分析的「改善天數」，這些日子跟六日一樣不算（例：國定假日、連假、颱風假、公司停工）。</div>
     ${H.length ? ys.map(y=>`<div class="st-sec" style="margin-top:10px">${y} 年（${H.filter(x=>x.d.startsWith(y)).length} 天）</div><ul class="optl">${H.filter(x=>x.d.startsWith(y)).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<li><span>${fmtDate(x.d)}（${'日一二三四五六'[new Date(x.d+'T00:00').getDay()]}）${x.n?'　'+esc(x.n):''}</span><button class="danger" onclick="holDel('${x.d}')">刪除</button></li>`).join('')}</ul>`).join('') : '<div class="muted small" style="margin:10px 0">還沒有設定休假日。</div>'}
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><div><label class="f">從</label><input type="date" id="hoF"></div><div><label class="f">到（只有一天可以不填）</label><input type="date" id="hoT"></div></div>
     <div class="oadd" style="margin-top:6px"><input type="text" id="hoN" placeholder="名稱（例：春節連假、颱風假）" onkeydown="if(event.key==='Enter')holAdd()"><button class="primary" onclick="holAdd()">新增</button></div>
@@ -4945,12 +4981,13 @@ function optCard(k){
   const L = OPTS[k];
   return `<div class="card"><h2>${OPT_KINDS[k]}</h2><div class="muted small">用在：${OPT_USE[k]}</div>
     ${L.length ? `<ul class="optl">${L.map((x,i)=>`<li><span>${esc(x)}</span>
+${optsRO() ? '' : `
       <button onclick="optMove('${k}',${i},-1)" ${i?'':'disabled'} aria-label="上移">↑</button>
       <button onclick="optMove('${k}',${i},1)" ${i<L.length-1?'':'disabled'} aria-label="下移">↓</button>
       <button onclick="optEdit('${k}',${i})">編輯</button>
-      <button class="danger" onclick="optDel('${k}',${i})">刪除</button></li>`).join('')}</ul>` : '<div class="muted small" style="margin:10px 0">還沒有常用選項。</div>'}
+      <button class="danger" onclick="optDel('${k}',${i})">刪除</button>`}</li>`).join('')}</ul>` : '<div class="muted small" style="margin:10px 0">還沒有常用選項。</div>'}
     ${k==='dept'?'<div class="muted small" style="margin-bottom:8px">下拉選單最後一定會有「其它（自己打字）」，不在清單上的單位可以直接打字。</div>':''}
-    <div class="oadd"><input type="text" id="oi_${k}" placeholder="${OPT_PH[k]}" onkeydown="if(event.key==='Enter')optAdd('${k}')"><button class="primary" onclick="optAdd('${k}')">新增</button></div></div>`;
+    ${optsCanAdd() ? `<div class="oadd"><input type="text" id="oi_${k}" placeholder="${OPT_PH[k]}" onkeydown="if(event.key==='Enter')optAdd('${k}')"><button class="primary" onclick="optAdd('${k}')">新增</button></div>` : ''}</div>`;
 }
 /* 輸入框對話視窗（claude.ai 不能用 prompt） */
 function askText(title, value){
@@ -5009,6 +5046,7 @@ function optAdd(k){
   if(!v) return;
   if(v==='其它'){ say('「其它」不能加入常用。'); return; }
   if(optFind(k, v)){ say('「'+optFind(k, v)+'」已經在清單裡了。'); return; }
+  if(optsRO()){ if(!optsCanAdd()) return; optsAddShared(k, v).then(ok => { if(ok){ renderOpts(); flash('已加入：'+v); $('#oi_'+k)?.focus(); } }); return; }
   OPTS[k].push(v); if(!saveOpts()){ OPTS[k].pop(); return; }
   renderOpts(); $('#oi_'+k).focus();
 }
@@ -5778,6 +5816,7 @@ async function shBoot(){
   SH.role = SH.uid ? (SH.roles[SH.uid] || null) : null;
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
   if(!SH.owner && SH.role && SH.role.r==='rd') return 'rd';   /* 品研組長不載入缺失、稽核、地圖 */
+  await shOptsLoad();
   try{ shNav(); }catch(e){}   /* 身分一確定就先換左側選單（日常巡檢不用等缺失、稽核載完） */
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
   const got = await shMapLoad();
