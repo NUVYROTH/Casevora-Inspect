@@ -1178,7 +1178,7 @@ const GUIDES = {
     gStep(2,'填寫', gC(gR(`${gIn('室溫 *')}${gIn('18.5 ℃',1)}`)+gR(`${gIn('溫度')}<span class="gx-b rd">12 ℃（超出）</span>`)+gR(`${gB('可')}${gB('否',{rd:1})}`)),
       `<p>打 <b>*</b> 的是必填（冷凍、冷藏、室溫等）。項目下面寫著<b>標準範圍</b>，填的溫度超出範圍、或判定「否」，格子會變紅，下面要寫<b>異常處理</b>，才能送出。標「整數」的不能有小數點。</p><p>有些溫度會依你選的<b>品名</b>自動判讀，標準不會顯示在畫面上；不符合時格子變紅。</p><p>有<b>常用選項</b>的欄位用下拉選；清單沒有的選「其它（自己打字）」，按「＋加入常用」下次就能直接選。名稱＋編號的欄位兩個都要選（必填）。有的欄位可以放<b>好幾項</b>：按「＋ 再加一項」，每一項選名稱，再用「＋桶號」加一個或好幾個（例：品名A-第4.5.6桶、品名B-第1桶），按 ✕ 拿掉。有些日期填好後，相關的日期會自動帶一樣的，可以再改；標示是「日/月/年」（DD/MM/YYYY）的，勾旁邊的「日/月/年」。依品名判讀的溫度，要<b>先選品名</b>才能判讀，沒選會提醒。</p><p>溫度旁邊有 <b>NA</b> 勾選的（例：清洗中沒溫度），勾 NA 就不用填數字，但要在<b>📝 備註</b>寫原因。標「（這欄可不填）」的那一欄可以空著。有些溫度用<b>下拉選</b>；不在選單裡的選「其它溫度（自己填）」。選好的名稱要加字（例：括號註明），選「✏️ 改字」就能改，改好按「＋加入常用」一次就加進清單。依品名判讀時，找不到一字不差的品名，會用<b>括號前面的名字</b>判讀（例：品名A(甲) 用 品名A 的標準）。名稱有選、桶號沒選，會出現紅字提醒。</p><p>這個時段某條線沒有生產，按「本時段未生產」那一格，那一欄就不用填。下面有<b>📝 備註</b>可以補充說明。</p>`),
     gStep(3,'暫存、送出', gC(gR(`${gB('💾 暫存')}${gB('✅ 送出（送出後鎖定）',{dk:1,hl:1,n:1})}`)),
-      `<p>還沒填完可以先「💾 暫存」。填完按「✅ 送出」${gN(1)}：<b>送出後原始數據就鎖定</b>，不能直接改。</p>`),
+      `<p>還沒填完可以先「💾 暫存」。填完按「✅ 送出」${gN(1)}：<b>送出後原始數據就鎖定</b>，不能直接改。</p><p>時段有寫送出期限的（例：上午 12:00 前），超過期限才送出要寫<b>逾時原因</b>，會記在備註和匯出的表上。期限由管理者在「⚙️ 表單設定」⑤ 修改。</p>`),
     gStep(4,'填錯了：更正', gC(gR(`${gB('✏️ 更正',{dk:1,hl:1,n:1})}`)+gR(gIn('更正原因：抄寫錯誤…',1))),
       `<p>按「✏️ 更正」${gN(1)}，選要改的項目、填更正後的值和<b>更正原因</b>。改前、改後、原因、更正人、時間都會留在「📜 更正紀錄」，原始數據不會被蓋掉，可以追溯。</p>`),
     gStep(5,'覆核簽核（選填）', gC(`<div class="gx-dash">✍ 在框內簽名</div>`+gR(`${gB('✍️ 確認簽核',{dk:1,hl:1,n:1})}`)),
@@ -6175,6 +6175,10 @@ async function dfSample(){ if(!(await ask('套用範例表單？\n這是通用�
 function dfSampleDl(){ download(JSON.stringify(DF_SAMPLE, null, 2), '巡檢表單_範例.json', 'application/json'); }
 const canDfSign = () => !SH.on || SH.owner || isAuth() || isRd();
 const dfKey = (sid, k, ci) => sid + '|' + k + '|' + ci;
+/* 巡檢時段的名稱（例：上午／下午）和送出期限（例：12:00），管理者在表單設定改 */
+const dfRnd = n => ((DF.tpl && DF.tpl.rnd) || [])[n-1] || {};
+const dfRndName = n => dfRnd(n).nm || `巡檢時段 ${n}`;
+function dfLate(n, at){ const due = dfRnd(n).due; if(!due || !/^\d{1,2}:\d{2}$/.test(due)) return false; const [h, m] = due.split(':').map(Number), d = new Date(DF.date + 'T00:00:00'); d.setHours(h, m, 0, 0); return (at || Date.now()) > d.getTime(); }
 /* 必填可以每一欄不同（reqc）；可填 NA 也可以每一欄不同（nac：'' 不可、'pre' 只有前段、'all' 都可以） */
 const dfReq = (row, ci) => Array.isArray(row.reqc) ? !!row.reqc[ci] : !!row.req;
 const dfReqAny = row => Array.isArray(row.reqc) ? row.reqc.some(Boolean) : !!row.req;
@@ -6304,11 +6308,11 @@ function dfRender(){
       <div class="ptools">${DF.docx?`<button class="lite" onclick="dfDocx()">📝 匯出 Word（原表格式）</button>`:''}<button class="lite" onclick="dfPdf()">📄 產出 PDF</button>${dfAdmin()?`<button class="lite" onclick="dfSettings()">⚙️ 表單設定</button>`:''}</div></div></div>
     ${SH.on ? '' : `<div class="notice small">本機儲存、僅在此裝置此瀏覽器有效：清除瀏覽資料或換電腦就看不到。請每天「📄 產出 PDF」歸檔，並定期到缺失清單按「下載備份」（備份裡含日常巡檢）。</div>`}
     ${guideBox('daily')}
-    <div class="dftabs">${Array.from({length:N}, (_,i) => i+1).map(n => `<button class="${n===DF.tab?'on':''}" onclick="dfTab(${n})">巡檢時段 ${n}<small>${dfStat(n)}</small></button>`).join('')}</div>
+    <div class="dftabs">${Array.from({length:N}, (_,i) => i+1).map(n => `<button class="${n===DF.tab?'on':''}" onclick="dfTab(${n})">${esc(dfRndName(n))}${dfRnd(n).due ? `<small>${esc(dfRnd(n).due)} 前送出</small>` : ''}<small>${dfStat(n)}</small></button>`).join('')}</div>
     <div class="card dfhead"><div class="grid">
       <div><label class="f req">巡檢時段</label>${dfTimeInp(w.time, lock)}</div>
       <div><label class="f req">巡檢人員</label><input type="text" value="${esc(w.by||'')}" ${lock?'disabled':''} onchange="dfWork().by=this.value.trim();DF.dirty=true"></div></div>
-      ${lock ? `<div class="notice ok small">✅ 已於 ${esc(dfTime(w.subAt))} 由 ${esc(w.subBy||w.by||'')} 送出，原始數據已鎖定。要修改請按下面的「✏️ 更正」。</div>` : `<div class="small muted">打 * 的是必填；超出範圍會變紅，要填「異常處理」；這個時段沒有生產的線，勾「未生產」就不用填。</div>`}
+      ${lock ? `<div class="notice ok small">✅ 已於 ${esc(dfTime(w.subAt))} 由 ${esc(w.subBy||w.by||'')} 送出${w.late ? `（<b style="color:#c0392b">逾時</b>，原因：${esc(w.late.why)}）` : ''}，原始數據已鎖定。要修改請按下面的「✏️ 更正」。</div>` : `<div class="small muted">打 * 的是必填；超出範圍會變紅，要填「異常處理」；這個時段沒有生產的線，勾「未生產」就不用填。</div>`}
     </div>
     ${(T.sections||[]).map(sec => dfSecHTML(sec, w, lock)).join('')}
     ${T.note ? `<div class="card"><h3 style="margin-top:0">📝 備註</h3><span class="dfcell" data-cell="_note"><textarea rows="3" class="dftx" ${lock?'disabled':''} data-k="_note" onchange="dfSet(this)" placeholder="這個時段要補充說明的事（可不填）">${esc((w.v||{})._note||'')}</textarea></span></div>` : ''}
@@ -6316,7 +6320,7 @@ function dfRender(){
       ? `<button class="primary" onclick="dfCorr(${DF.tab})">✏️ 更正</button><span class="small muted">更正要填原因，改前、改後都會保留在「更正紀錄」。</span>`
       : `<button onclick="dfSave(false)">💾 暫存</button><button class="primary" onclick="dfSave(true)">✅ 送出（送出後鎖定）</button>`}</div></div>
     <div class="card"><h2 style="margin-top:0">🖋 覆核（選填）</h2><p class="small muted" style="margin-top:-4px">可以在這裡簽，也可以<b>匯出 Word／PDF 後由主管在紙本上簽名</b>；不簽也能匯出，簽名欄會留白。</p>
-      <p class="small">${Array.from({length:N}, (_,i) => `巡檢時段 ${i+1}：${dfStat(i+1)}`).join('　')}</p>
+      <p class="small">${Array.from({length:N}, (_,i) => `${esc(dfRndName(i+1))}：${dfStat(i+1)}`).join('　')}</p>
       ${signed ? `<div class="dfsigned"><img src="${esc(S.img||'')}" alt="簽名"><div><b>覆核人：${esc(S.by||'')}</b><br><span class="small muted">簽核時間：${esc(dfTime(S.at))}</span>${S.note?`<br><span class="small">覆核意見：${esc(S.note)}</span>`:''}</div></div>${stale?'<div class="notice warn small">⚠ 簽核後又有更正，需要重新簽核。</div>':''}` : '<p class="muted small">還沒有覆核簽核。</p>'}
       ${canDfSign() && (!signed || stale) ? `<details class="dfsgd" ${stale || DF.sgOpen ? 'open' : ''} ontoggle="DF.sgOpen=this.open"><summary><b>✍️ 在工具內簽核（選填，點這裡展開）</b></summary><div class="dfpad">${SH.on ? '' : `<label class="f req">覆核人</label><input type="text" id="dfMe" value="${esc(dfMe())}" placeholder="名字（例：王小明）" style="max-width:240px">`}<div class="small">請在框內簽名：</div><canvas id="dfCv" width="720" height="240"></canvas><div class="row"><button class="lite" onclick="dfPadClear()">清除重簽</button></div>
         <label class="f">覆核意見（可不填）</label><input type="text" id="dfNote" placeholder="例：溫度紀錄完整，無異常">
@@ -6443,7 +6447,8 @@ async function dfSave(submit){
   if(submit){
     const c = dfCheck(w);
     if(c.miss.length || c.ab.length || c.fmt.length){ say([c.miss.length ? '還沒填（必填）：\n- ' + c.miss.join('\n- ') : '', c.fmt.length ? '請填整數（不要有小數點）：\n- ' + c.fmt.join('\n- ') : '', c.ab.length ? '超出範圍或判定「否」，請填異常處理：\n- ' + c.ab.join('\n- ') : ''].filter(Boolean).join('\n\n')); return; }
-    if(!(await ask(`送出巡檢時段 ${n}？\n送出後原始數據會鎖定，之後要改只能用「更正」，並填寫修改原因。`))) return;
+    if(dfLate(n)){ const why = await askText(`已經超過「${dfRndName(n)}」的送出期限（${dfRnd(n).due} 前）。\n請寫逾時原因（會記在備註和匯出的表上）：`, ''); if(why===null) return; if(!why){ say('請寫逾時原因。'); return; } w.late = {at:Date.now(), why}; }
+    else if(!(await ask(`送出「${dfRndName(n)}」？\n送出後原始數據會鎖定，之後要改只能用「更正」，並填寫修改原因。`))) return;
   }
   const doc = Object.assign({}, w, {date:DF.date, n, at:Date.now(), byId:SH.uid});
   if(submit){ doc.st = 'sub'; doc.subAt = Date.now(); doc.subBy = dfMe(); doc.subById = SH.uid; }
@@ -6513,6 +6518,7 @@ async function dfSign(){
 function dfAbLines(r, sh){ const out = []; Object.entries(r.ab||{}).forEach(([k, t]) => { const f = dfFind(k); if(f && f.sec.id!=='_' && String(t).trim() && dfBadAt(r, f.sec, f.row, f.ci)) out.push(`${sh ? f.row.label + (f.c ? '（'+f.c+'）' : '') : dfName(f.sec, f.row, f.c)}：${dfFmt(f.row, r.v[k])} → ${t}`); }); return out; }
 function dfCorrLines(r, sh){ return (r.corr||[]).map(c => { const f = dfFind(c.key); return `${dfTime(c.at)} ${f ? (sh && f.sec.id!=='_' ? f.row.label + (f.c ? '（'+f.c+'）' : '') : dfName(f.sec, f.row, f.c)) : c.key}：${f ? dfFmt(f.row, c.old) : c.old} → ${f ? dfFmt(f.row, c.nw) : c.nw}（原因：${c.why}；更正人：${c.by}）`; }); }
 function dfNoteText(n, sh){ const r = dfRound(n), a = dfAbLines(r, sh), c = dfCorrLines(r, sh), out = [];
+  if(r.late) out.push(`逾時送出（${dfTime(r.subAt || r.late.at)}）：${r.late.why}`);
   if(String((r.v||{})._note||'').trim()) out.push(String(r.v._note).trim());
   if(a.length) out.push('異常處理：' + a.join('；'));
   if(c.length) out.push('更正：' + c.join('；'));
@@ -6548,11 +6554,11 @@ function dfSheetHTML(){
   });
   const nl = s => esc(s).replace(/\n/g, '<br>');
   return `<div class="dfsheet"><div class="c">${esc(DF.date.replace(/-/g,' / '))}</div><div class="t">${esc(T.title||'巡檢表單')}</div>
-    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}">${i+1}．${esc(r.time||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt)):'未送出'}</td>`).join('')}</tr>
+    <table style="table-layout:fixed"><colgroup><col style="width:11%"><col style="width:11%">${Array.from({length:U*N}, () => `<col style="width:${(78/(U*N)).toFixed(3)}%">`).join('')}</colgroup><tr><th colspan="2">巡檢時段</th>${R.map((r, i) => `<td colspan="${U}">${esc(r.time||'—')}　${r.st==='sub'?'已送出 '+esc(dfTime(r.subAt))+(r.late?'<span class="bad">（逾時）</span>':''):'未送出'}</td>`).join('')}</tr>
     <tr><th colspan="2">巡檢人員</th>${R.map(r => `<td colspan="${U}">${esc(r.by||'—')}</td>`).join('')}</tr>${body}
     <tr><th colspan="2">備註</th>${R.map((r, i) => `<td colspan="${U}" style="text-align:left;vertical-align:top">${nl(dfNoteText(i+1)) || ''}</td>`).join('')}</tr></table>
     <div class="blk sig"><b>覆核人</b>${S && S.at ? `<div><img src="${esc(S.img||'')}"></div><div>${esc(S.by||'')}　簽核時間 ${esc(dfTime(S.at))}${S.note?'　覆核意見：'+esc(S.note):''}</div>` : '<div style="height:64px"></div>'}</div>
-    <div class="ft" style="margin-top:28px">本文件由 Casevoras 品質衛生管理助手產生；電子簽核紀錄含簽核帳號與時間。產生時間 ${esc(dfTime(Date.now()))}</div></div>`;
+    </div>`;
 }
 async function dfPdf(){
   if(DF.dirty && !(await ask('這個時段還有沒儲存的內容，PDF 只會放已儲存的資料。要繼續嗎？'))) return;
@@ -6681,6 +6687,8 @@ function dfSettings(){
       ${lks.map(t => `<label class="f">${esc(t)}</label><textarea rows="3" class="dftx" data-lk="${esc(t)}">${esc(Object.entries((T.lk||{})[t]||{}).map(([k, v]) => Array.isArray(v[0]) ? `${k},${v.flat().map(x => dfHas(x)?x:'').join(',')}` : `${k},${dfHas(v[0])?v[0]:''},${dfHas(v[1])?v[1]:''}`).join('\n'))}</textarea>`).join('')}` : ''}
     <p class="small" style="margin:12px 0 4px">④ Word 範本（匯出 Word 用，格式跟紙本一樣）：${DF.docx ? `已匯入${DF.docx.name?'「'+esc(DF.docx.name)+'」':''}（${esc(dfTime(DF.docx.at))}）` : '還沒匯入'}</p>
     <div class="row"><button onclick="$('#dfDx').click()">📥 匯入 Word 範本（.docx）</button><input type="file" id="dfDx" accept=".docx" hidden onchange="dfDocxImport(this)"></div>
+    <p class="small" style="margin:12px 0 4px">⑤ 巡檢時段：名稱和送出期限（例：上午 12:00、下午 17:00；超過期限送出要寫逾時原因。期限空著就不檢查）</p>
+    ${Array.from({length:T.rounds||1}, (_, i) => `<div class="row" style="gap:6px;margin-bottom:4px"><span class="small">時段 ${i+1}</span><input type="text" data-rn="${i}" value="${esc(((T.rnd||[])[i]||{}).nm||'')}" placeholder="名稱（例：上午）" style="width:140px"><input type="text" data-rd="${i}" value="${esc(((T.rnd||[])[i]||{}).due||'')}" placeholder="期限 例：12:00" style="width:120px"></div>`).join('')}
     </div>
     <div class="row" style="margin-top:10px;flex-wrap:wrap"><button onclick="$('#dfImp2').click()">📥 匯入表單檔</button><input type="file" id="dfImp2" accept=".json" hidden onchange="dfImport(this)"><button onclick="dfExport()">📤 匯出表單檔</button><span class="spacer"></span><button class="dfsn">取消</button><button class="primary dfso">存檔</button></div></div>`;
   document.body.appendChild(m);
@@ -6704,6 +6712,8 @@ function dfSettings(){
       const e = a.length > 3 ? [[ns[0], ns[1]], [ns[2] ?? null, ns[3] ?? null]] : [ns[0] ?? null, ns[1] ?? null];
       a[0].split(/[\/／]/).map(x => x.trim()).filter(Boolean).forEach(nm => { tb[nm] = e; }); }); lk[el.dataset.lk] = tb; });
     if(Object.keys(lk).length) t.lk = lk;
+    t.rnd = Array.from({length:t.rounds||1}, (_, i) => { const nm = ((m.querySelector(`[data-rn="${i}"]`)||{}).value||'').trim(), due = ((m.querySelector(`[data-rd="${i}"]`)||{}).value||'').trim().replace('：', ':'); if(due && !/^\d{1,2}:\d{2}$/.test(due)) bad = `時段 ${i+1} 的期限（請寫成 12:00）`; const o = {}; if(nm) o.nm = nm; if(due) o.due = due.padStart(5, '0'); return o; });
+    if(!t.rnd.some(o => o.nm || o.due)) delete t.rnd;
     if(bad){ say('範圍不對：' + bad); return; }
     const op = {}; m.querySelectorAll('[data-list]').forEach(el => { op[el.dataset.list] = el.value.split(/[\n\/／]/).map(x => x.trim()).filter((x, i, a) => x && a.indexOf(x)===i); });
     t.opts = op;
