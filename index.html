@@ -888,7 +888,11 @@ function optList(a){ if(!Array.isArray(a)) return []; const seen = new Set(), ou
   a.map(nclean).forEach(x=>{ const k = nkey(x); if(x && x!=='其它' && !seen.has(k)){ seen.add(k); out.push(x); } }); return out; }
 function optFind(kind, v){ const k = nkey(v); return k ? OPTS[kind].find(x=>nkey(x)===k) : undefined; }
 function loadOpts(){ let o = {}; try{ o = JSON.parse(localStorage.getItem(KEY_O)||'{}') || {}; }catch(e){}
-  return { area:optList(o.area), people:optList(o.people), dept: Array.isArray(o.dept) ? optList(o.dept) : ['生產課','儲運'], holidays:holList(o.holidays) }; }
+  return { area:optList(o.area), people:optList(o.people), dept: Array.isArray(o.dept) ? optList(o.dept) : ['生產課','儲運'], holidays:holList(o.holidays), hygNm: nclean(o.hygNm).slice(0,40) }; }
+/* 已通知對象預設：常用選項設的管衛人員；沒設時，共用模式帶人員設定裡的管衛人員 */
+function hygNames(){ const own = nclean(OPTS.hygNm||''); if(own) return own;
+  try{ if(SH.on) return Object.values(SH.roles||{}).filter(x=>x && x.r==='hyg' && String(x.nm||'').trim()).map(x=>nclean(x.nm)).join('、'); }catch(e){} return ''; }
+function notifyDefault(){ const n = hygNames(); return n ? '管衛人員：'+n : ''; }
 /* 公司休假日：[{d:'2026-01-01', n:'元旦'}]，算改善天數時不算 */
 function holList(a){ if(!Array.isArray(a)) return []; const m = new Map(); a.forEach(x => { if(x && /^\d{4}-\d{2}-\d{2}$/.test(x.d||'')) m.set(x.d, {d:x.d, n:String(x.n||'').slice(0,30)}); }); return [...m.values()].sort((x,y)=>x.d.localeCompare(y.d)); }
 const holSet = () => new Set((OPTS.holidays||[]).map(x=>x.d));
@@ -902,8 +906,11 @@ function combo(kind, v, attr, ph, dis){
 }
 /* 人員下拉：共用模式時，登入者自己的名字一定在清單最上面（預設帶自己的名字，可以改） */
 function comboSelf(kind){ try{ if(kind!=='people' || !SH.on) return ''; const n = String(myName()||'').trim(); return n && !optFind(kind, n) ? n : ''; }catch(e){ return ''; } }
-function comboSel(kind, v){ const me = comboSelf(kind); if(v && me && nkey(v)===nkey(me)) return me; return v ? (optFind(kind, v) || '__o') : (OPTS[kind].length || me ? '' : '__o'); }
-function comboOpts(kind, sel){ const me = comboSelf(kind); return `<option value="">— 請選擇 —</option>${me ? `<option value="${esc(me)}" ${me===sel?'selected':''}>${esc(me)}（我）</option>` : ''}${OPTS[kind].map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}<option value="__o" ${sel==='__o'?'selected':''}>其它（自己打字）</option>`; }
+/* 人員下拉多出來的選項：自己的名字（我）、預設已通知對象（管衛人員：XXX） */
+function comboExtra(kind){ if(kind!=='people') return []; const out = [], me = comboSelf(kind); if(me) out.push({v:me, t:me+'（我）'});
+  const nd = notifyDefault(); if(nd && !optFind(kind, nd) && !out.some(x=>nkey(x.v)===nkey(nd))) out.push({v:nd, t:nd+'（預設通知）'}); return out; }
+function comboSel(kind, v){ const ex = comboExtra(kind), hit = v && ex.find(x=>nkey(x.v)===nkey(v)); if(hit) return hit.v; return v ? (optFind(kind, v) || '__o') : (OPTS[kind].length || ex.length ? '' : '__o'); }
+function comboOpts(kind, sel){ return `<option value="">— 請選擇 —</option>${comboExtra(kind).map(x=>`<option value="${esc(x.v)}" ${x.v===sel?'selected':''}>${esc(x.t)}</option>`).join('')}${OPTS[kind].map(x=>`<option value="${esc(x)}" ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}<option value="__o" ${sel==='__o'?'selected':''}>其它（自己打字）</option>`; }
 function comboPick(sel){
   const row = sel.closest('.combo').querySelector('.cmrow'), inp = row.querySelector('input'), other = sel.value==='__o';
   row.hidden = !other;
@@ -1302,7 +1309,9 @@ const GUIDES = {
     gStep(5,'📅 公司休假日', gC(gR(`${gIn('從 2027/02/05',1)}${gIn('到 2027/02/13',1)}`)+gR(`${gIn('春節連假')}${gB('新增',{dk:1,hl:1,n:1})}`),'📅 公司休假日'),
       `<p>統計分析的「改善天數」不算六日；國定假日、連假、颱風假、公司停工也不想算的話，在「📅 公司休假日」選<b>從～到</b>、打名稱，按「新增」${gN(1)}（只有一天時「到」可以不填；六日會自動略過）。</p><p>加好後統計頁的天數會自動重算。休假日跟常用選項一起存在「下載備份」裡；從備份還原時會合併。</p>`),
     gStep(6,'清單不見了：從已存案件找回', gC(gR(gB('🔎 從已存案件找回',{dk:1,hl:1,n:1}))+gR(`<span class="gx-s">☑ 包裝區（5 件）</span>${gN(2)}`)+gR(gB('加入勾選的',{dk:1,hl:1,n:3}))),
-      `<p>換電腦、換瀏覽器、清除瀏覽紀錄，常用選項會變空的（案件不會不見）。按「🔎 從已存案件找回」${gN(1)}，工具會把<b>案件與稽核紀錄裡用過、清單上還沒有的</b>區域、人員、單位列出來，後面寫用過幾次。</p><p>把要的打勾${gN(2)}（預設全勾，打錯字或不常用的取消勾），按「加入勾選的」${gN(3)}。只會加入清單，不會改到任何案件。</p>`)
+      `<p>換電腦、換瀏覽器、清除瀏覽紀錄，常用選項會變空的（案件不會不見）。按「🔎 從已存案件找回」${gN(1)}，工具會把<b>案件與稽核紀錄裡用過、清單上還沒有的</b>區域、人員、單位列出來，後面寫用過幾次。</p><p>把要的打勾${gN(2)}（預設全勾，打錯字或不常用的取消勾），按「加入勾選的」${gN(3)}。只會加入清單，不會改到任何案件。</p>`),
+    gStep(7,'🔔 已通知對象預設管衛人員', gC(gR(`${gIn('王小明',1)}${gB('儲存',{dk:1,hl:1,n:1})}`),'🔔 已通知對象（預設管衛人員）'),
+      `<p>新增缺失時，「已通知對象」會自動帶「<b>管衛人員：名字</b>」，填表時可以改。在「🔔 已通知對象」打管衛人員的名字，按「儲存」${gN(1)}（好幾位用「、」隔開）。</p><p class="muted small">${SH.on ? '沒設時，自動帶「人員設定」裡有設名字的管衛人員；兩邊都沒有就空白。' : '沒設時，已通知對象空白。'}只影響新增的缺失，已存的案件不會改。這個設定存在這台裝置的這個瀏覽器，「下載備份」會一起備份。</p>`)
   ]}
 };
 const GUIDE_KEY = 'qaHygieneTracker_v1_guide_';
@@ -1539,6 +1548,7 @@ function openRecord(id, preset){
   cur = JSON.parse(JSON.stringify(r));
   cur = Object.assign(blankRecord(), migrate(cur), preset||{});
   if(!id && SH.on && !cur.finder) cur.finder = myName();
+  if(!id && !cur.notifyTarget) cur.notifyTarget = notifyDefault();   /* 已通知對象預設帶管衛人員，可改 */
   /* 新增時：沒指定負責單位就依缺失區域帶入；改善執行單位／執行人沒填就先帶負責單位／負責人（都可以自己改） */
   if(!cur.closed){ if(!cur.ownerDept && cur.area){ const d = areaDeptDefault(cur.area); if(d) cur.ownerDept = d; }
     if(!cur.improveDept && cur.ownerDept) cur.improveDept = cur.ownerDept; if(!cur.improveNote && cur.ownerNote) cur.improveNote = cur.ownerNote; }
@@ -2598,7 +2608,7 @@ function restore(input){
       (Array.isArray(data.tombs)?data.tombs:[]).forEach(t=>{ if(t && t.id && !have.has(t.id)) tombs.push(t); });
       if(!persistAll()){ records = old; tombs = oldT; return; }
       /* 常用選項：跟目前的合併，不會刪掉現有的 */
-      if(data.opts){ Object.keys(OPT_KINDS).forEach(k=>{ OPTS[k] = optList([...OPTS[k], ...optList(data.opts[k])]); }); OPTS.holidays = holList([...(OPTS.holidays||[]), ...holList(data.opts.holidays)]); saveOpts(); }
+      if(data.opts){ Object.keys(OPT_KINDS).forEach(k=>{ OPTS[k] = optList([...OPTS[k], ...optList(data.opts[k])]); }); OPTS.holidays = holList([...(OPTS.holidays||[]), ...holList(data.opts.holidays)]); if(!OPTS.hygNm && data.opts.hygNm) OPTS.hygNm = nclean(data.opts.hygNm).slice(0,40); saveOpts(); }
       /* 備份裡有廠區地圖時，一起還原（取代目前的地圖） */
       if(data.map && Array.isArray(data.map.maps) && data.map.maps.length){ if(SH.on) busy('還原中，請不要關閉或切換頁面\n正在放上廠區地圖'); await mapApply(data.map, data.mapImages); }
       if(Array.isArray(data.audits)){ if(SH.on && data.audits.length) busy('還原中，請不要關閉或切換頁面\n正在放上稽核紀錄'); await auditsRestore(data.audits); }
@@ -4881,9 +4891,19 @@ function renderOpts(){
     <div class="notice info small">把常用的區域、人員、單位加進來，填缺失單時就能用下拉選單直接選；不常用的請在下拉選「其它（自己打字）」。<br>
       常用選項只存在此裝置此瀏覽器，「下載備份」會一起備份。刪除選項不會改到已經存好的案件。人員名稱不會送給 AI。</div>
     <div class="row" style="margin:0 0 12px;gap:10px;align-items:center;flex-wrap:wrap"><button onclick="optRecover()">🔎 從已存案件找回</button><span class="muted small">換電腦、換瀏覽器或清除瀏覽紀錄後清單變空時用：把案件裡用過、清單上還沒有的名稱找出來，勾選後加入。</span></div>
-    <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${holCard()}</div>
+    <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${hygCard()}${holCard()}</div>
     ${guideBox('opts')}`;
 }
+function hygCard(){
+  const own = nclean(OPTS.hygNm||''), auto = (()=>{ try{ return SH.on ? Object.values(SH.roles||{}).filter(x=>x && x.r==='hyg' && String(x.nm||'').trim()).map(x=>nclean(x.nm)).join('、') : ''; }catch(e){ return ''; } })();
+  const nd = notifyDefault();
+  return `<div class="card"><h2>🔔 已通知對象（預設管衛人員）</h2><div class="muted small">用在：新增缺失時，「已通知對象」自動帶「管衛人員：名字」，填表時可以改。</div>
+    <div style="margin:10px 0">目前預設：${nd ? `<b>${esc(nd)}</b>` : '<span class="muted">（沒有，已通知對象空白）</span>'}</div>
+    <label class="f">管衛人員名字（好幾位用「、」隔開）</label>
+    <div class="oadd"><input type="text" id="hygNm" maxlength="40" value="${esc(own)}" placeholder="例：王小明" onkeydown="if(event.key==='Enter')hygSave()"><button class="primary" onclick="hygSave()">儲存</button></div>
+    <div class="muted small" style="margin-top:4px">${SH.on ? `留空時，自動帶「人員設定」裡管衛人員的名字${auto ? `（目前：${esc(auto)}）` : '（目前人員設定沒有設名字的管衛人員）'}。` : '留空時，已通知對象不預設。'}只影響新增的缺失，已存的案件不會改。</div></div>`;
+}
+function hygSave(){ const v = nclean($('#hygNm').value).replace(/^管衛人員[：:]\s*/,'').slice(0,40), old = OPTS.hygNm; OPTS.hygNm = v; if(!saveOpts()){ OPTS.hygNm = old; return; } renderOpts(); flash(v ? '已設定預設管衛人員' : '已清除，改用預設'); }
 function holCard(){
   const H = OPTS.holidays||[], ys = [...new Set(H.map(x=>x.d.slice(0,4)))].sort().reverse();
   return `<div class="card"><h2>📅 公司休假日</h2><div class="muted small">用在：統計分析的「改善天數」，這些日子跟六日一樣不算（例：國定假日、連假、颱風假、公司停工）。</div>
