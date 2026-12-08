@@ -71,6 +71,8 @@ body.wide main{max-width:none}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;position:relative;overflow:hidden;min-width:0}
 .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
 .kpi.warn:before{background:var(--bad)}
+.ainfo{margin:6px 0 10px;line-height:1.6}
+.kclick{cursor:pointer;transition:box-shadow .15s,transform .15s}.kclick:hover{box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-1px)}.kclick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.kclick .l::after{content:" ›";opacity:.5}.klink{color:inherit;text-decoration:underline;font-weight:700}
 .kpi .l{font-size:13px;color:var(--muted);font-weight:600}
 .kpi .n{font-size:30px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
 .kpi .n small{font-size:14px;font-weight:600;color:var(--muted);margin-left:2px}
@@ -1142,7 +1144,7 @@ async function showList(){
         <div class="ptitle big"><h1>品質衛生管理工作台</h1><div class="eyebrow eb2">QUALITY &amp; HYGIENE MANAGEMENT</div><span class="muted">從日常巡檢、衛生稽核到缺失改善與複查結案，讓每一筆紀錄都有進度、有結果。</span></div>
         <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
-      <div class="alert alert1" role="note" ${isRd()?'hidden':''}><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      ${SH.on ? (isRd() ? '' : `<div class="small muted ainfo" role="note">☁️ ${((isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份')).replace(/^共用資料 · /,'')}</div>`) : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>缺失清單</b></div>
         <div class="ptools">
@@ -1276,7 +1278,7 @@ const GUIDES = {
     gStep(5,'結案確認', gC(gR(gIn('結案確認人員 品管人員'))+gR(`<span class="gx-ck">✓</span><span class="gx-s">已確認改善完成、符合結案條件</span>`)+gR(gB('確認結案',{ok:1,hl:1,n:1})),'5 結案確認（品管）'),
       `<p>結案條件都符合後，由品管人員填姓名、勾選確認，按「確認結案」${gN(1)}。結案後資料鎖定，需要修改可以「撤銷結案」。</p><p>結案後還是可以補兩欄，選好就自動存：<b>細部位置（廠區地圖）</b>、<b>負責單位</b>（例：改成生產課／打漿組）。</p>`),
     gStep(6,'查找案件', gC(gR(`${gN(1)}${gTag('未結案','dk')}${gTag('逾期')}${gTag('已結案')}${gTag('全部')}`)+gR(`${gN(2)}${gIn('🔍 10/26／包裝區／作業員 A／編號',1)}`)+gR(`${gIn('全部類別 ▾')}${gIn('2026 年 ▾')}${gIn('10 月 ▾')}`)),
-      `<p class="muted small">清單上方五張卡（本月新增、未結案、今年結案率、<b>本月結案率</b>（含到複查通過的平均天數）、最多的缺失類別），卡片下面的 <b>▲▼</b> 是跟上一次比：本月新增比<b>上月同期</b>、未結案比<b>上月同一天當時</b>、本月結案率比上月同期、今年結案率比<b>去年同期</b>（紅＝變差、綠＝變好）和右邊「處理狀態／缺失類別前 3 名／需要注意」可以快速看全貌；要看<b>比上期幾 %</b>，到「📊 統計分析」。</p><p>用分頁${gN(1)}看未結案、逾期、待結案確認、已結案。</p><p>搜尋欄${gN(2)}可以打<b>日期（例：10/26）、缺失區域、負責人員、編號</b>；也能依類別、年份、月份、<b>負責單位</b>篩選。</p><p>「全部負責單位」下拉選單會列出常用選項和案件裡出現過的單位；一件寫兩個單位（打漿組、蒸煮組）選哪一個都找得到，「生產課／打漿組」選「生產課」或「打漿組」都找得到。</p>`),
+      `<p class="muted small">清單上方五張卡（<b>點卡片可以直接篩選下面的清單</b>：本月新增、本月結案率→本月發現的案件；未結案→未結案（點「逾期 N 件」→只看逾期）；今年結案率→今年的案件；最多的缺失類別→今年這個類別）（本月新增、未結案、今年結案率、<b>本月結案率</b>（含到複查通過的平均天數）、最多的缺失類別），卡片下面的 <b>▲▼</b> 是跟上一次比：本月新增比<b>上月同期</b>、未結案比<b>上月同一天當時</b>、本月結案率比上月同期、今年結案率比<b>去年同期</b>（紅＝變差、綠＝變好）和右邊「處理狀態／缺失類別前 3 名／需要注意」可以快速看全貌；要看<b>比上期幾 %</b>，到「📊 統計分析」。</p><p>用分頁${gN(1)}看未結案、逾期、待結案確認、已結案。</p><p>搜尋欄${gN(2)}可以打<b>日期（例：10/26）、缺失區域、負責人員、編號</b>；也能依類別、年份、月份、<b>負責單位</b>篩選。</p><p>「全部負責單位」下拉選單會列出常用選項和案件裡出現過的單位；一件寫兩個單位（打漿組、蒸煮組）選哪一個都找得到，「生產課／打漿組」選「生產課」或「打漿組」都找得到。</p>`),
     gStep(7,'報表與匯出', gC(gR(`${gB('匯出報表（Excel）',{hl:1,n:1})}`)+gR(`${gB('📸 改善前後報告',{n:2})}`)+gR(`${gB('📗 改善通知單 Excel',{hl:1,n:3})}`)),
       `<p>「匯出報表」${gN(1)}：選年月、狀態，公司表單或完整資料。</p><p>「改善前後報告」${gN(2)}會下載一個網頁檔，用瀏覽器打開後列印或存成 PDF；「改善通知單 Excel」${gN(3)}照公司通知單格式含照片。有勾選案件時只做勾選的；沒勾選時，依<b>目前的分頁和篩選</b>（例：只選「打漿組」，就是打漿組的報告，可以直接交給該單位）。</p>`),
     gStep(8,'備份（每兩週到一個月）', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}${gB('從備份還原',{n:2})}`)) + `<div class="gx-warn">⚠ 清除瀏覽資料、無痕視窗 → 資料會不見</div>`,
@@ -1400,11 +1402,11 @@ function kpiHTML(){
   const yRate = Y.length ? Math.round(yClosed/Y.length*100) : null;
   const cmpLine = (h, lab) => h ? `<br>${lab} ${h}` : '';
   return `<div class="kpis">
-    <div class="kpi"><span class="kic" aria-hidden="true">${KIC.doc}</span><div class="l">本月新增</div><div class="n">${nM}<small>件</small></div><div class="d">上月全月 ${nLM} 件${cmpLine(chgHTML(nM, nLMs), `比上月同期（${nLMs} 件）`)}</div></div>
-    <div class="kpi warn"><span class="kic kw" aria-hidden="true">${KIC.clock}</span><div class="l">未結案</div><div class="n">${open.length}<small>件</small></div><div class="d">${open.length?'其中逾期 '+over.length+' 件':'目前沒有未結案'}${cmpLine(chgHTML(open.length, openPrev), `比上月同一天（${openPrev} 件）`)}</div></div>
-    <div class="kpi ok"><span class="kic kok" aria-hidden="true">${KIC.okc}</span><div class="l">今年結案率</div><div class="n">${Y.length?Math.round(yClosed/Y.length*100)+'<small>%</small>':'—'}</div><div class="d">${Y.length?'今年 '+Y.length+' 件中結案 '+yClosed+' 件':'今年還沒有案件'}${yRate!=null && pyRate!=null ? cmpLine(ptHTML(yRate, pyRate), `比去年同期（${pyRate}%）`) : ''}</div></div>
-    <div class="kpi ok"><span class="kic kok" aria-hidden="true">${KIC.okc}</span><div class="l">本月結案率</div><div class="n">${mNow.p==null?'—':mNow.p+'<small>%</small>'}</div><div class="d">${mNow.n?`本月 ${mNow.n} 件中結案 ${mNow.c} 件${mDays!=null?`・平均 ${mDays} 天`:''}`:'本月還沒有案件'}${mNow.p!=null && mPrev.p!=null?`<br>比上月同期 ${ptHTML(mNow.p, mPrev.p)}`:''}</div></div>
-    <div class="kpi info"><span class="kic kin" aria-hidden="true">${KIC.tag}</span><div class="l">最多的缺失類別</div><div class="n nt">${top?esc(typeName(top[0])):'—'}</div><div class="d">${top?'今年 '+top[1]+' 件':'今年還沒有案件'}</div></div>
+    <div class="kpi kclick" ${kpiA('month','','本月發現的案件')}><span class="kic" aria-hidden="true">${KIC.doc}</span><div class="l">本月新增</div><div class="n">${nM}<small>件</small></div><div class="d">上月全月 ${nLM} 件${cmpLine(chgHTML(nM, nLMs), `比上月同期（${nLMs} 件）`)}</div></div>
+    <div class="kpi warn kclick" ${kpiA('open','','未結案')}><span class="kic kw" aria-hidden="true">${KIC.clock}</span><div class="l">未結案</div><div class="n">${open.length}<small>件</small></div><div class="d">${open.length?(over.length?`其中<a href="javascript:void 0" class="klink" onclick="event.stopPropagation();kpiGo('over')">逾期 ${over.length} 件</a>`:'其中逾期 0 件'):'目前沒有未結案'}${cmpLine(chgHTML(open.length, openPrev), `比上月同一天（${openPrev} 件）`)}</div></div>
+    <div class="kpi ok kclick" ${kpiA('year','','今年發現的案件')}><span class="kic kok" aria-hidden="true">${KIC.okc}</span><div class="l">今年結案率</div><div class="n">${Y.length?Math.round(yClosed/Y.length*100)+'<small>%</small>':'—'}</div><div class="d">${Y.length?'今年 '+Y.length+' 件中結案 '+yClosed+' 件':'今年還沒有案件'}${yRate!=null && pyRate!=null ? cmpLine(ptHTML(yRate, pyRate), `比去年同期（${pyRate}%）`) : ''}</div></div>
+    <div class="kpi ok kclick" ${kpiA('month','','本月發現的案件')}><span class="kic kok" aria-hidden="true">${KIC.okc}</span><div class="l">本月結案率</div><div class="n">${mNow.p==null?'—':mNow.p+'<small>%</small>'}</div><div class="d">${mNow.n?`本月 ${mNow.n} 件中結案 ${mNow.c} 件${mDays!=null?`・平均 ${mDays} 天`:''}`:'本月還沒有案件'}${mNow.p!=null && mPrev.p!=null?`<br>比上月同期 ${ptHTML(mNow.p, mPrev.p)}`:''}</div></div>
+    <div class="kpi info ${top?'kclick':''}" ${top?kpiA('type',top[0],'今年這個類別'):''}><span class="kic kin" aria-hidden="true">${KIC.tag}</span><div class="l">最多的缺失類別</div><div class="n nt">${top?esc(typeName(top[0])):'—'}</div><div class="d">${top?'今年 '+top[1]+' 件':'今年還沒有案件'}</div></div>
   </div>`;
 }
 function panelsHTML(){
@@ -1475,6 +1477,17 @@ function flowHTML(){
     <div class="fsteps">${S.map(([t,d],i)=>`<div class="fstep"><div class="fno">STEP ${String(i+1).padStart(2,'0')}</div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>`;
 }
 function setSide(v){ SH.side = v; document.querySelectorAll('#side button[data-v]').forEach(b=>b.classList.toggle('on', b.dataset.v===v)); document.body.classList.toggle('wide', v==='map'); }
+/* 上方數字卡：點了套用篩選並捲到清單（其他篩選、搜尋清掉） */
+function kpiGo(kind, v){
+  const t = today(); listSearch = ''; listType = ''; listDept = ''; listYear = ''; listMonth = ''; listPage = 1;
+  if(kind==='month'){ listFilter = 'all'; listYear = t.slice(0,4); listMonth = t.slice(5,7); }
+  else if(kind==='open'){ listFilter = 'open'; }
+  else if(kind==='over'){ listFilter = 'over'; }
+  else if(kind==='year'){ listFilter = 'all'; listYear = t.slice(0,4); }
+  else if(kind==='type'){ listFilter = 'all'; listYear = t.slice(0,4); listType = v||''; }
+  showList().then(() => { const l = $('#lq'); if(l){ const c = l.closest('.card'); (c||l).scrollIntoView({behavior:'smooth', block:'start'}); } flash('已篩選清單'); });
+}
+const kpiA = (kind, v, label) => `role="button" tabindex="0" title="點一下：清單只看${label}" onclick="kpiGo('${kind}','${v||''}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();kpiGo('${kind}','${v||''}')}"`;
 function tab(k, t, n){ return `<button class="${listFilter===k?'on':''}" onclick="listFilter='${k}';listPage=1;showList()">${t}（${n}）</button>`; }
 
 /* 負責單位篩選：選項＝常用選項的單位＋案件裡出現過的單位（「、」拆開）；「生產課／打漿組」選生產課或打漿組都找得到 */
@@ -2726,7 +2739,7 @@ function renderMap(){
   $('#app').innerHTML = `
     <div class="hcard">
       <div class="hc-top"><div class="ptitle big"><h1>廠區地圖</h1><span class="muted">平面圖上點區域、位置，查看歷史缺失並直接新增缺失</span></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
-      <div class="alert alert1" role="note" ${isRd()?'hidden':''}><span class="atag">重要</span><div class="a1">${SH.on?'共用資料 · 地圖、平面圖、稽核紀錄、照片存在 claude.ai，分享名單上的人看得到 · 不會送給 AI':'本機儲存 · 僅在此裝置此瀏覽器有效 · 平面圖屬公司內部資料，不會上傳也不會送給 AI'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      ${SH.on ? (isRd() ? '' : `<div class="small muted ainfo" role="note">☁️ ${('共用資料 · 地圖、平面圖、稽核紀錄、照片存在 claude.ai，分享名單上的人看得到 · 不會送給 AI').replace(/^共用資料 · /,'')}</div>`) : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 平面圖屬公司內部資料，不會上傳也不會送給 AI'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>廠區地圖</b></div>
         <div class="ptools">
@@ -5656,7 +5669,7 @@ function renderStats(){
         <div class="ptitle big"><h1>統計分析</h1><span class="muted">衛生缺失依月／季／年統計</span></div>
         <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
-      <div class="alert alert1" role="note" ${isRd()?'hidden':''}><span class="atag">重要</span><div class="a1">${SH.on?(isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份'):'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>
+      ${SH.on ? (isRd() ? '' : `<div class="small muted ainfo" role="note">☁️ ${((isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份')).replace(/^共用資料 · /,'')}</div>`) : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>統計分析</b></div>
         <div class="ptools"><button class="lite" id="wordBtn" onclick="dlStatsWord()">下載 Word 報表</button>${inClaude()?'':'<button class="lite" onclick="printStats()">列印／存成 PDF</button>'}</div>
