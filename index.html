@@ -1144,7 +1144,7 @@ async function showList(){
         <div class="ptitle big"><h1>品質衛生管理工作台</h1><div class="eyebrow eb2">QUALITY &amp; HYGIENE MANAGEMENT</div><span class="muted">從日常巡檢、衛生稽核到缺失改善與複查結案，讓每一筆紀錄都有進度、有結果。</span></div>
         <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
-      ${SH.on ? (isRd() ? '' : `<div class="small muted ainfo" role="note">☁️ ${((isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份')).replace(/^共用資料 · /,'')}</div>`) : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
+      ${SH.on ? '' : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>缺失清單</b></div>
         <div class="ptools">
@@ -2739,7 +2739,7 @@ function renderMap(){
   $('#app').innerHTML = `
     <div class="hcard">
       <div class="hc-top"><div class="ptitle big"><h1>廠區地圖</h1><span class="muted">平面圖上點區域、位置，查看歷史缺失並直接新增缺失</span></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
-      ${SH.on ? (isRd() ? '' : `<div class="small muted ainfo" role="note">☁️ ${('共用資料 · 地圖、平面圖、稽核紀錄、照片存在 claude.ai，分享名單上的人看得到 · 不會送給 AI').replace(/^共用資料 · /,'')}</div>`) : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 平面圖屬公司內部資料，不會上傳也不會送給 AI'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
+      ${SH.on ? '' : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 平面圖屬公司內部資料，不會上傳也不會送給 AI'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>廠區地圖</b></div>
         <div class="ptools">
@@ -5669,7 +5669,7 @@ function renderStats(){
         <div class="ptitle big"><h1>統計分析</h1><span class="muted">衛生缺失依月／季／年統計</span></div>
         <span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span>
       </div>
-      ${SH.on ? (isRd() ? '' : `<div class="small muted ainfo" role="note">☁️ ${((isLead()?'共用資料 · 這裡只列出負責單位是你單位的缺失 · 你只能填「③ 實際改善情形」':isHyg()?'共用資料 · 你看得到各區域的缺失 · 只能填「③ 實際改善情形」、只能匯出':'共用資料 · 缺失案件、稽核紀錄、廠區地圖、照片存在 claude.ai，分享名單上的人看得到（組長只看到自己單位）· 不會送給 AI · 管理者請定期下載備份')).replace(/^共用資料 · /,'')}</div>`) : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
+      ${SH.on ? '' : `<div class="alert alert1" role="note"><span class="atag">重要</span><div class="a1">${'本機儲存 · 僅在此裝置此瀏覽器有效 · 請勿用無痕視窗 · 定期下載備份'}</div><button class="alink" onclick="openGuide()">查看使用說明</button></div>`}
       <div class="hc-bot">
         <div class="hcrumb">Casevoras / <b>統計分析</b></div>
         <div class="ptools"><button class="lite" id="wordBtn" onclick="dlStatsWord()">下載 Word 報表</button>${inClaude()?'':'<button class="lite" onclick="printStats()">列印／存成 PDF</button>'}</div>
@@ -6464,7 +6464,7 @@ function dfRender(){
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>🌡️ 日常巡檢｜${esc(T.title||'巡檢表單')}</h1><span class="muted">${esc(T.code||'')}</span></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
       <div class="hc-bot"><div class="row dfdate"><button class="lite" onclick="dfShift(-1)">◀ 前一天</button><input type="date" value="${esc(DF.date)}" max="${today()}" onchange="dfGo(this.value)"><button class="lite" onclick="dfShift(1)" ${DF.date>=today()?'disabled':''}>後一天 ▶</button>${DF.date!==today()?`<button class="lite" onclick="dfGo(today())">回今天</button>`:''}</div>
       <div class="ptools">${DF.docx?`<button class="lite" onclick="dfDocx()">📝 匯出 Word（原表格式）</button>`:''}<button class="lite" onclick="dfPdf()">📄 產出 PDF</button>${dfAdmin()?`<button class="lite" onclick="dfSettings()">⚙️ 表單設定</button>`:''}</div></div></div>
-    ${SH.on ? `<div class="small muted" style="margin:-4px 0 10px">☁️ 日常巡檢的紀錄與照片存在 claude.ai（Anthropic 的伺服器）共用資料，分享名單上的人看得到、不送給 AI。</div>` : `<div class="notice small">本機儲存、僅在此裝置此瀏覽器有效：清除瀏覽資料或換電腦就看不到。請每天「📄 產出 PDF」歸檔，並定期到缺失清單按「下載備份」（備份裡含日常巡檢）。</div>`}
+    ${SH.on ? '' : `<div class="notice small">本機儲存、僅在此裝置此瀏覽器有效：清除瀏覽資料或換電腦就看不到。請每天「📄 產出 PDF」歸檔，並定期到缺失清單按「下載備份」（備份裡含日常巡檢）。</div>`}
     ${guideBox('daily')}
     <div class="dftabs">${Array.from({length:N}, (_,i) => i+1).map(n => `<button class="${n===DF.tab?'on':''}" onclick="dfTab(${n})">${esc(dfRndName(n))}${dfRnd(n).due ? `<small>${esc(dfRnd(n).due)} 前送出</small>` : ''}<small>${dfStat(n)}</small></button>`).join('')}</div>
     <div class="card dfhead"><div class="grid">
