@@ -678,6 +678,7 @@ main:has(.split){max-width:1320px}
 .dfdate{gap:6px;align-items:center;flex-wrap:wrap}.dftabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.dftabs button{display:flex;flex-direction:column;align-items:flex-start;min-width:140px}.dftabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}.dftabs small{font-size:12px;opacity:.85}
 .dfnos select,.dfno select{background:#e8f0fe;border:1.5px solid #4c7fe0;color:#1d4ed8;font-weight:700}.dfchip{background:#e8f0fe!important;border-color:#4c7fe0!important;color:#1d4ed8!important;font-weight:700}.dfno{color:#1d4ed8;font-weight:700}
 .dfhint{color:#9a6700;background:#fff8e1;border-radius:6px;padding:2px 6px;margin-bottom:4px;display:inline-block}
+.dfmiss{outline:3px solid #d92d20;outline-offset:2px;border-radius:6px;background:#fff1f0}textarea.dfmiss{outline-offset:0}
 .dfabk{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:2px 8px;border:1px solid #e6a49c;border-radius:6px;color:#b42318;font-size:13px;cursor:pointer;white-space:nowrap}.dfabk.on{background:#fde8e6}.dfabk input{margin:0}
 .dfdel{color:#b42318!important;border-color:#e6a49c!important;background:#fff3f1!important;font-weight:700}
 @media (max-width:699px){div.dfoff{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}.dfoff .dfofft{grid-column:1/-1}div.dfoff label{padding:8px 10px;min-width:0;word-break:break-all}}
@@ -1247,7 +1248,7 @@ const GUIDES = {
     gStep(2,'填寫', gC(gR(`${gIn('室溫 *')}${gIn('18.5 ℃',1)}`)+gR(`${gIn('溫度')}<span class="gx-b rd">12 ℃（超出）</span>`)+gR(`${gB('可')}${gB('否',{rd:1})}`)),
       `<p>打 <b>*</b> 的是必填（冷凍、冷藏、室溫等）。項目下面寫著<b>標準範圍</b>，填的溫度超出範圍、或判定「否」，格子會變紅，下面要寫<b>異常處理</b>，才能送出。標「整數」的不能有小數點。</p><p>有些溫度會依你選的<b>品名</b>自動判讀，標準不會顯示在畫面上；不符合時格子變紅。</p><p>有<b>常用選項</b>的欄位用下拉選；清單沒有的選「其它（自己打字）」，按「＋加入常用」下次就能直接選。名稱＋編號的欄位兩個都要選（必填）。有些項目（例：凍庫溫度）旁邊有紅色「異常」可以勾：溫度正常但現場有問題時勾起來，下面會出現異常處理，寫問題與處理方式才能送出。有的欄位可以放<b>好幾項</b>：按「＋ 再加一項」，每一項選名稱，再用「＋桶號」加一個或好幾個（例：品名A-第4.5.6桶、品名B-第1桶），按 ✕ 拿掉。<b>桶號（編號）用藍色</b>跟品名分開，手機上比較不會點錯；多的一項按紅色「✕ 刪除這項」整項拿掉。有效日期這類欄位，管理者可以設定先帶好預設日期（例：一年後當天），不對再改。有些日期填好後，相關的日期會自動帶一樣的，可以再改；標示是「日/月/年」（DD/MM/YYYY）的，勾旁邊的「日/月/年」。依品名判讀的溫度，要<b>先選品名</b>才能判讀，沒選會提醒。</p><p>溫度旁邊有 <b>NA</b> 勾選的（例：清洗中沒溫度），勾 NA 就不用填數字，但要在<b>📝 備註</b>寫原因。標「（這欄可不填）」的那一欄可以空著。有些溫度用<b>下拉選</b>；不在選單裡的選「其它溫度（自己填）」。選好的名稱要加字（例：括號註明），選「✏️ 改字」就能改，改好按「＋加入常用」一次就加進清單。依品名判讀時，找不到一字不差的品名，會用<b>括號前面的名字</b>判讀（例：品名A(甲) 用 品名A 的標準）。名稱有選、桶號沒選，會出現紅字提醒。</p><p>這個時段某條線沒有生產，按「本時段未生產」那一格，那一欄就不用填。下面有<b>📝 備註</b>可以補充說明。</p>`),
     gStep(3,'暫存、送出', gC(gR(`${gB('💾 暫存')}${gB('✅ 送出（送出後鎖定）',{dk:1,hl:1,n:1})}`)),
-      `<p>還沒填完可以先「💾 暫存」。填完按「✅ 送出」${gN(1)}：<b>送出後原始數據就鎖定</b>，不能直接改。</p><p>時段有寫送出期限的（例：上午 12:00 前），超過期限才送出要寫<b>逾時原因</b>，會記在備註和匯出的表上。期限由管理者在「⚙️ 表單設定」⑤ 修改。</p>`),
+      `<p>還沒填完可以先「💾 暫存」。填完按「✅ 送出」${gN(1)}：<b>送出後原始數據就鎖定</b>，不能直接改。</p><p>按送出時如果還有必填沒填、要寫異常處理、或格式不對，會先列出清單；按「知道了」後畫面會<b>自動捲到第一個要補的地方</b>，沒填的格子都會標<b style="color:#d92d20">紅框</b>。</p><p>時段有寫送出期限的（例：上午 12:00 前），超過期限才送出要寫<b>逾時原因</b>，會記在備註和匯出的表上。期限由管理者在「⚙️ 表單設定」⑤ 修改。</p>`),
     gStep(4,'填錯了：更正', gC(gR(`${gB('✏️ 更正',{dk:1,hl:1,n:1})}`)+gR(gIn('更正原因：抄寫錯誤…',1))),
       `<p>按「✏️ 更正」${gN(1)}，選要改的項目、填更正後的值和<b>更正原因</b>。改前、改後、原因、更正人、時間都會留在「📜 更正紀錄」，原始數據不會被蓋掉，可以追溯。</p>`),
     gStep(5,'覆核簽核（選填）', gC(`<div class="gx-dash">✍ 在框內簽名</div>`+gR(`${gB('✍️ 確認簽核',{dk:1,hl:1,n:1})}`)),
@@ -6413,16 +6414,16 @@ function dfWork(){
   return DF.work[n];
 }
 function dfCheck(r){
-  const miss = [], ab = [], fmt = [];
+  const miss = [], ab = [], fmt = [], go = [], cs = k => `.dfcell[data-cell="${k}"]`;
   dfCells((sec, row, ci, c) => { if(dfIsOff(r, sec, row, ci)) return; const k = dfKey(sec.id, row.k, ci), v = (r.v||{})[k], g = dfRng(sec, row, ci, r);
-    if(dfReq(row, ci) && dfEmpty(row, v)) miss.push(dfName(sec, row, c) + (row.type==='pick' ? '（名稱和' + (row.noLabel||'編號') + '都要選）' : ''));
-    if(row.lk && !dfEmpty(row, v) && !dfItemName((r.v||{})[dfKey(sec.id, row.lk.by||'item', ci)])) miss.push(dfName(sec, row, c) + '（要先選品名才能判讀）');
-    if(dfDecBad(row, v, g)) fmt.push(dfName(sec, row, c));
-    if(dfBad(row, v, g) && !String((r.ab||{})[k]||'').trim()) ab.push(dfName(sec, row, c)); });
-  if(!String(r.time||'').trim()) miss.unshift('巡檢時段'); if(!String(r.by||'').trim()) miss.unshift('巡檢人員');
+    if(dfReq(row, ci) && dfEmpty(row, v)){ go.push(cs(k)); miss.push(dfName(sec, row, c) + (row.type==='pick' ? '（名稱和' + (row.noLabel||'編號') + '都要選）' : '')); }
+    if(row.lk && !dfEmpty(row, v) && !dfItemName((r.v||{})[dfKey(sec.id, row.lk.by||'item', ci)])){ go.push(cs(dfKey(sec.id, row.lk.by||'item', ci))); miss.push(dfName(sec, row, c) + '（要先選品名才能判讀）'); }
+    if(dfDecBad(row, v, g)){ go.push(cs(k)); fmt.push(dfName(sec, row, c)); }
+    if(dfBad(row, v, g) && !String((r.ab||{})[k]||'').trim()){ go.push(`textarea[data-abk="${k}"]`); ab.push(dfName(sec, row, c)); } });
+  if(!String(r.time||'').trim()){ miss.unshift('巡檢時段'); go.unshift('[data-go="time"]'); } if(!String(r.by||'').trim()){ miss.unshift('巡檢人員'); go.unshift('[data-go="by"]'); }
   let na = false; dfCells((sec, row, ci) => { if(dfIsOff(r, sec, row, ci)) return; const v = (r.v||{})[dfKey(sec.id, row.k, ci)]; if(v==='NA' || (Array.isArray(v) && v.includes('NA'))) na = true; });
-  if(na && !String((r.v||{})._note||'').trim()) miss.push('📝 備註（有填 NA，請寫原因，例：清洗中）');
-  return {miss, ab, fmt};
+  if(na && !String((r.v||{})._note||'').trim()){ miss.push('📝 備註（有填 NA，請寫原因，例：清洗中）'); go.push(cs('_note')); }
+  return {miss, ab, fmt, go};
 }
 /* 常用選項：表單檔內建的（tpl.opts）＋大家按「加入常用」的（dly/_opts；品管、品研組長也能寫） */
 function dfList(name){ const a = ((DF.tpl && DF.tpl.opts) || {})[name] || [], b = DF.opts[name] || [], out = []; [...a, ...b].forEach(x => { x = String(x||'').trim(); if(x && !out.includes(x)) out.push(x); }); return out; }
@@ -6479,8 +6480,8 @@ function dfRender(){
     ${guideBox('daily')}
     <div class="dftabs">${Array.from({length:N}, (_,i) => i+1).map(n => `<button class="${n===DF.tab?'on':''}" onclick="dfTab(${n})">${esc(dfRndName(n))}${dfRnd(n).due ? `<small>${esc(dfRnd(n).due)} 前送出</small>` : ''}<small>${dfStat(n)}</small></button>`).join('')}</div>
     <div class="card dfhead"><div class="grid">
-      <div><label class="f req">巡檢時段</label>${dfTimeInp(w.time, lock)}</div>
-      <div><label class="f req">巡檢人員</label>${!lock && myNameLock() ? `<input type="text" value="${esc(dfMe())}" disabled>${NM_LOCK_TIP}` : `<input type="text" value="${esc(w.by||'')}" ${lock?'disabled':''} onchange="dfWork().by=this.value.trim();DF.dirty=true">`}</div></div>
+      <div data-go="time"><label class="f req">巡檢時段</label>${dfTimeInp(w.time, lock)}</div>
+      <div data-go="by"><label class="f req">巡檢人員</label>${!lock && myNameLock() ? `<input type="text" value="${esc(dfMe())}" disabled>${NM_LOCK_TIP}` : `<input type="text" value="${esc(w.by||'')}" ${lock?'disabled':''} onchange="dfWork().by=this.value.trim();DF.dirty=true">`}</div></div>
       ${lock ? `<div class="notice ok small">✅ 已於 ${esc(dfTime(w.subAt))} 由 ${esc(w.subBy||w.by||'')} 送出${w.late ? `（<b style="color:#c0392b">逾時</b>，原因：${esc(w.late.why)}）` : ''}，原始數據已鎖定。要修改請按下面的「✏️ 更正」。</div>` : `<div class="small muted">打 * 的是必填；超出範圍會變紅，要填「異常處理」；這個時段沒有生產的線，勾「未生產」就不用填。</div>`}
     </div>
     ${(T.sections||[]).map(sec => dfSecHTML(sec, w, lock)).join('')}
@@ -6528,7 +6529,7 @@ function dfSecHTML(sec, w, lock){
   }).join('');
   return `<div class="card dfsec"><h3>${esc(sec.name)}</h3>${offRow}
     <div class="tblwrap"><table class="dft" style="--n:${cols.length}">${cols.length && cols[0]!=='' ? `<tr class="dfh"><th></th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>` : ''}${rows}</table></div>
-    ${abs.length ? `<div class="dfab"><b>⚠ 異常處理（超出範圍、判定「否」或勾了「異常」，請寫問題與處理方式）</b>${abs.map(a => `<label class="f">${esc(a.name)}：${esc(a.val)}</label><textarea rows="2" ${lock?'disabled':''} oninput="dfWork().ab['${esc(a.k)}']=this.value;DF.dirty=true" placeholder="例：已通知操作人員調整，10 分鐘後複測 4℃">${esc((w.ab||{})[a.k]||'')}</textarea>`).join('')}</div>` : ''}
+    ${abs.length ? `<div class="dfab"><b>⚠ 異常處理（超出範圍、判定「否」或勾了「異常」，請寫問題與處理方式）</b>${abs.map(a => `<label class="f">${esc(a.name)}：${esc(a.val)}</label><textarea rows="2" data-abk="${esc(a.k)}" ${lock?'disabled':''} oninput="dfWork().ab['${esc(a.k)}']=this.value;DF.dirty=true" placeholder="例：已通知操作人員調整，10 分鐘後複測 4℃">${esc((w.ab||{})[a.k]||'')}</textarea>`).join('')}</div>` : ''}
   </div>`;
 }
 /* 有常用選項的欄位：下拉選；清單沒有的選「其它」自己打，可以「＋加入常用」 */
@@ -6612,16 +6613,20 @@ function dfSet(el){
 let dfSoftT = 0;
 function dfSoft(){ clearTimeout(dfSoftT); dfSoftT = setTimeout(() => {
   const a = document.activeElement, k = a && a.dataset ? a.dataset.k : '', i = a && a.dataset ? (a.dataset.i||a.dataset.p||'') : '';
-  dfRender();
+  dfRender(); if(DF.showMiss===DF.tab && dfWork().st!=='sub') dfGoMark(dfCheck(dfWork()).go);
   if(k){ const e = [...document.querySelectorAll('#dfPage [data-k]')].find(x => x.dataset.k===k && (x.dataset.i||x.dataset.p||'')===i); if(e && e.type!=='radio' && e.offsetParent) e.focus(); }
 }, 0); }
 function dfAbm(k, on){ const w = dfWork(); w.abm = w.abm || {}; if(on) w.abm[k] = true; else { delete w.abm[k]; } DF.dirty = true; dfSoft(); }
 function dfOffSet(sid, ci, on){ const w = dfWork(); w.off = w.off || {}; if(on) w.off[sid+'|'+ci] = true; else delete w.off[sid+'|'+ci]; DF.dirty = true; dfSoft(); }
+/* 送出檢查沒過：沒填的格子標紅框，按「知道了」後捲到第一個 */
+function dfGoMark(go){ document.querySelectorAll('#dfPage .dfmiss').forEach(e => e.classList.remove('dfmiss')); (go||[]).forEach(q => document.querySelectorAll('#dfPage ' + q).forEach(e => e.classList.add('dfmiss'))); }
+function dfGo(go){ const e = (go||[]).flatMap(q => [...document.querySelectorAll('#dfPage ' + q)]).find(x => x.offsetParent); if(!e) return;
+  e.scrollIntoView({behavior:'smooth', block:'center'}); const f = e.matches('input,select,textarea') ? e : e.querySelector('input:not([type=checkbox]):not([type=radio]):not([disabled]),select:not([disabled]),textarea:not([disabled])'); if(f) setTimeout(() => { try{ f.focus({preventScroll:true}); }catch(x){} }, 400); }
 async function dfSave(submit){
   const w = dfWork(), n = DF.tab; if(w.st==='sub') return;
   if(submit){
     const c = dfCheck(w);
-    if(c.miss.length || c.ab.length || c.fmt.length){ say([c.miss.length ? '還沒填（必填）：\n- ' + c.miss.join('\n- ') : '', c.fmt.length ? '請填整數（不要有小數點）：\n- ' + c.fmt.join('\n- ') : '', c.ab.length ? '超出範圍、勾了異常或判定「否」，請填異常處理：\n- ' + c.ab.join('\n- ') : ''].filter(Boolean).join('\n\n')); return; }
+    if(c.miss.length || c.ab.length || c.fmt.length){ DF.showMiss = n; dfGoMark(c.go); await dialog([c.miss.length ? '還沒填（必填）：\n- ' + c.miss.join('\n- ') : '', c.fmt.length ? '請填整數（不要有小數點）：\n- ' + c.fmt.join('\n- ') : '', c.ab.length ? '超出範圍、勾了異常或判定「否」，請填異常處理：\n- ' + c.ab.join('\n- ') : ''].filter(Boolean).join('\n\n') + '\n\n按「知道了」會帶你到第一個要補的地方（標紅框）。', '知道了'); dfGo(c.go); return; }
     if(dfLate(n)){ const why = await askText(`已經超過「${dfRndName(n)}」的送出期限（${dfRnd(n).due} 前）。\n請寫逾時原因（會記在備註和匯出的表上）：`, ''); if(why===null) return; if(!why){ say('請寫逾時原因。'); return; } w.late = {at:Date.now(), why}; }
     else if(!(await ask(`送出「${dfRndName(n)}」？\n送出後原始數據會鎖定，之後要改只能用「更正」，並填寫修改原因。`))) return;
   }
