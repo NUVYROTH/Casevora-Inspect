@@ -927,8 +927,26 @@ async function optsShare(){
   SH.optsOn = true; if(!(await optsPush())){ SH.optsOn = false; return; }
   renderOpts(); flash('常用選項已改成共用');
 }
+/* 共用之後：這台瀏覽器原本存的清單，還沒在共用清單裡的部分 */
+function optsLocalDiff(){
+  const L = loadOpts(), d = {area:[], people:[], dept:[], holidays:[], areaOwner:{}, hygNm:''}; let n = 0;
+  Object.keys(OPT_KINDS).forEach(k => L[k].forEach(x => { if(!optFind(k, x) && !(k==='dept' && ['生產課','儲運'].includes(x) && !localStorage.getItem(KEY_O))){ d[k].push(x); n++; } }));
+  const hs = holSet(); (L.holidays||[]).forEach(h => { if(!hs.has(h.d)){ d.holidays.push(h); n++; } });
+  Object.entries(L.areaOwner||{}).forEach(([a,v]) => { if(!areaOwnerDefault(a)){ d.areaOwner[a] = v; n++; } });
+  if(L.hygNm && !OPTS.hygNm){ d.hygNm = L.hygNm; n++; }
+  d.n = n; return d;
+}
+async function optsMergeLocal(){
+  if(!isMgr() || !SH.optsOn) return; const d = optsLocalDiff(); if(!d.n){ say('這台瀏覽器原本的清單都已經在共用清單裡了。'); return; }
+  const line = [d.area.length?`缺失區域 ${d.area.length} 個`:'', d.people.length?`人員 ${d.people.length} 個`:'', d.dept.length?`單位 ${d.dept.length} 個`:'', d.holidays.length?`休假日 ${d.holidays.length} 天`:'', Object.keys(d.areaOwner).length?`區域負責人 ${Object.keys(d.areaOwner).length} 個`:'', d.hygNm?'預設管衛人員':''].filter(Boolean).join('、');
+  if(!(await ask(`把這台瀏覽器原本的常用選項合併進共用清單？\n要加入：${line}\n\n只會加進去，共用清單原本的不會刪掉。`))) return;
+  try{ const g = await SH.db.doc('cfg/opts').get(); if(g.exists) optsApply(g.data()); }catch(e){}
+  Object.keys(OPT_KINDS).forEach(k => { OPTS[k] = optList([...OPTS[k], ...d[k]]); });
+  OPTS.holidays = holList([...(OPTS.holidays||[]), ...d.holidays]); OPTS.areaOwner = Object.assign({}, d.areaOwner, OPTS.areaOwner||{}); if(!OPTS.hygNm && d.hygNm) OPTS.hygNm = d.hygNm;
+  if(await optsPush()){ renderOpts(); flash('已合併進共用清單'); }
+}
 function saveOpts(){
-  if(SH.on && SH.optsOn){ if(!isMgr()) return true; try{ localStorage.setItem(KEY_O, JSON.stringify(OPTS)); }catch(e){} optsPush(); return true; }
+  if(SH.on && SH.optsOn){ if(!isMgr()) return true; optsPush(); return true; }   /* 共用後不動這台瀏覽器原本的清單（之後還能「合併進共用」） */
   try{ localStorage.setItem(KEY_O, JSON.stringify(OPTS)); return true; }catch(e){ say('常用選項存不進去，瀏覽器的儲存空間可能已滿。'); return false; } }
 /* 下拉選常用；選「其它（自己打字）」才出現輸入框。值仍存在原本的欄位（data-f 或 id） */
 function combo(kind, v, attr, ph, dis){
@@ -1339,7 +1357,7 @@ const GUIDES = {
     gStep(3,'填表時怎麼用', gC(gR(`${gN(1)}${gIn('其它（自己打字） ▾',1)}`)+gR(`${gIn('支援組')}${gB('＋加入常用',{hl:1,n:2})}`),'負責單位'),
       `<p>填缺失單時直接從下拉選；不在清單上的，選「其它（自己打字）」${gN(1)}輸入。</p><p>打完按「＋加入常用」${gN(2)}，下次就能直接選。</p>`),
     SH.on ? gStep(4,'☁️ 大家用同一份（共用）', gC(gR(gB('☁️ 改成共用（大家同一份）',{dk:1,hl:1,n:1}))),
-      `<p>${SH.optsOn ? '常用選項<b>已經是共用的</b>：' : '管理者（或被授權者）按一次「☁️ 改成共用」'+gN(1)+'，把自己瀏覽器裡的常用選項放到共用資料；之後'}大家所有裝置看到同一份清單，換電腦、清瀏覽紀錄都不會不見。</p><p><b>誰能改</b>：管理者、被授權者能新增、修改、刪除、排序，也能設休假日、各區域預設負責人、預設管衛人員；<b>品管人員只能新增</b>區域、人員、單位（填表時的「＋加入常用」也可以）；其他身分只能選用。</p><p class="muted small">共用的常用選項存在 claude.ai（Anthropic 的伺服器），分享名單上的人看得到，不送給 AI。</p>`) :
+      `<p>${SH.optsOn ? '常用選項<b>已經是共用的</b>：' : '管理者（或被授權者）按一次「☁️ 改成共用」'+gN(1)+'，把自己瀏覽器裡的常用選項放到共用資料；之後'}大家所有裝置看到同一份清單，換電腦、清瀏覽紀錄都不會不見。</p><p>改成共用時，用的是<b>按按鈕那台裝置</b>的清單。其他電腦原本存的清單不會不見：管理者、被授權者用那台電腦打開「常用選項」，上面會出現「⬆ 合併進共用清單」，按一下就加進去（只加不刪）。也可以按「🔎 從已存案件找回」，把案件裡用過的名稱加回來。</p><p><b>誰能改</b>：管理者、被授權者能新增、修改、刪除、排序，也能設休假日、各區域預設負責人、預設管衛人員；<b>品管人員只能新增</b>區域、人員、單位（填表時的「＋加入常用」也可以）；其他身分只能選用。</p><p class="muted small">共用的常用選項存在 claude.ai（Anthropic 的伺服器），分享名單上的人看得到，不送給 AI。</p>`) :
     gStep(4,'給同事用同一份清單', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}`)+gR(`${gB('從備份還原',{hl:1,n:2})}`)),
       `<p>常用選項只存在這台電腦的這個瀏覽器。「下載備份」${gN(1)}會一起存；同事「從備份還原」${gN(2)}時會<b>合併</b>進他的清單。</p><p class="muted small">⚠ 還原會取代對方的案件資料，只適合新電腦。</p>`),
     gStep(5,'📅 公司休假日', gC(gR(`${gIn('從 2027/02/05',1)}${gIn('到 2027/02/13',1)}`)+gR(`${gIn('春節連假')}${gB('新增',{dk:1,hl:1,n:1})}`),'📅 公司休假日'),
@@ -4933,6 +4951,7 @@ function renderOpts(){
       ${SH.on && SH.optsOn ? `☁️ <b>常用選項是共用的</b>：存在 claude.ai（Anthropic 的伺服器）的共用資料，分享名單上的人看得到、不送給 AI，大家所有裝置看到同一份。<b>管理者、被授權者</b>能新增、修改、刪除；<b>品管人員</b>只能新增區域、人員、單位。${SH.optsBy?`（最後修改：${esc(SH.optsBy)}）`:''}<br>`
         : '常用選項只存在此裝置此瀏覽器，「下載備份」會一起備份。'}刪除選項不會改到已經存好的案件。人員名稱不會送給 AI。</div>
     ${SH.on && !SH.optsOn && isMgr() ? `<div class="notice small" style="margin-bottom:12px">☁️ 目前每台裝置各存各的。按「改成共用」，把<b>這台瀏覽器的常用選項</b>（含休假日、各區域預設負責人、預設管衛人員）放到共用資料，之後大家所有裝置都用同一份。<div style="margin-top:8px"><button class="primary" onclick="optsShare()">☁️ 改成共用（大家同一份）</button></div></div>` : ''}
+ ${(() => { if(!(SH.on && SH.optsOn && isMgr())) return ''; const d = optsLocalDiff(); return d.n ? `<div class="notice small" style="margin-bottom:12px">⬆ 這台瀏覽器原本存的常用選項，有 <b>${d.n}</b> 個還不在共用清單裡（改成共用時，用的是當時按按鈕那台裝置的清單）。<div style="margin-top:8px"><button class="primary" onclick="optsMergeLocal()">⬆ 合併進共用清單</button></div></div>` : ''; })()}
     ${optsRO() ? '' : `<div class="row" style="margin:0 0 12px;gap:10px;align-items:center;flex-wrap:wrap"><button onclick="optRecover()">🔎 從已存案件找回</button><span class="muted small">換電腦、換瀏覽器或清除瀏覽紀錄後清單變空時用：把案件裡用過、清單上還沒有的名稱找出來，勾選後加入。</span></div>`}
     <div class="ogrid">${Object.keys(OPT_KINDS).map(optCard).join('')}${aoCard()}${hygCard()}${holCard()}</div>
     ${guideBox('opts')}`;
