@@ -418,7 +418,7 @@ details summary{cursor:pointer;font-weight:700}
 .empty{text-align:center;padding:40px;color:var(--muted)}
 .modal{position:fixed;inset:0;background:rgba(22,33,58,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
 .modal .box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;max-width:440px;width:100%;padding:18px 20px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.modal .msg{white-space:pre-wrap;margin-bottom:14px}
+.modal .msg{white-space:pre-wrap;margin-bottom:14px;max-height:65vh;overflow:auto}
 .modal .row{justify-content:flex-end}
 .ainote{font-size:13px;background:var(--warn-soft);color:#6b4f1d;border:1px solid #ecd9b4;border-radius:8px;padding:9px 12px;margin:10px 0 0}
 .aires h4{margin:12px 0 4px;font-size:14px;border-left:3px solid var(--gold);padding-left:6px}
@@ -6626,7 +6626,8 @@ async function dfSave(submit){
   const w = dfWork(), n = DF.tab; if(w.st==='sub') return;
   if(submit){
     const c = dfCheck(w);
-    if(c.miss.length || c.ab.length || c.fmt.length){ DF.showMiss = n; dfGoMark(c.go); await dialog([c.miss.length ? '還沒填（必填）：\n- ' + c.miss.join('\n- ') : '', c.fmt.length ? '請填整數（不要有小數點）：\n- ' + c.fmt.join('\n- ') : '', c.ab.length ? '超出範圍、勾了異常或判定「否」，請填異常處理：\n- ' + c.ab.join('\n- ') : ''].filter(Boolean).join('\n\n') + '\n\n按「知道了」會帶你到第一個要補的地方（標紅框）。', '知道了'); dfGo(c.go); return; }
+    if(c.miss.length || c.ab.length || c.fmt.length){ DF.showMiss = n; dfGoMark(c.go); const top = L => (L.length > 5 ? L.slice(0, 5).concat([`…還有 ${L.length - 5} 項`]) : L).join('\n- ');
+      await dialog([c.miss.length ? `還沒填（必填，共 ${c.miss.length} 項）：\n- ` + top(c.miss) : '', c.fmt.length ? `請填整數（不要有小數點，共 ${c.fmt.length} 項）：\n- ` + top(c.fmt) : '', c.ab.length ? `超出範圍、勾了異常或判定「否」，請填異常處理（共 ${c.ab.length} 項）：\n- ` + top(c.ab) : ''].filter(Boolean).join('\n\n') + '\n\n按「知道了」會帶你到第一個要補的地方；要補的格子都標了紅框。', '知道了'); dfGo(c.go); return; }
     if(dfLate(n)){ const why = await askText(`已經超過「${dfRndName(n)}」的送出期限（${dfRnd(n).due} 前）。\n請寫逾時原因（會記在備註和匯出的表上）：`, ''); if(why===null) return; if(!why){ say('請寫逾時原因。'); return; } w.late = {at:Date.now(), why}; }
     else if(!(await ask(`送出「${dfRndName(n)}」？\n送出後原始數據會鎖定，之後要改只能用「更正」，並填寫修改原因。`))) return;
   }
