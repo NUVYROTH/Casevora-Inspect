@@ -1085,6 +1085,8 @@ function genId(){
 
 /* ---------- 規則判斷（依使用者提供之管理程序） ---------- */
 function lastReview(r){ return r.reviews.length ? r.reviews[r.reviews.length-1] : null; }
+/* 待追蹤：已填改善（如何改善、預防再發措施或改善後照片），但還沒複查通過、還沒結案 */
+function isTrack(r){ return !r.closed && !(lastReview(r) && lastReview(r).result==='pass') && !!(String(r.improveContent||'').trim() || String(r.prevention||'').trim() || (r.improvePhotos||[]).length); }
 function isOverdue(r){ return !r.closed && r.deadline && r.deadline < today() && !(lastReview(r) && lastReview(r).result==='pass'); }
 
 function statusOf(r){
@@ -1140,6 +1142,7 @@ async function showList(){
     all: base.length,
     open: base.filter(r=>!r.closed).length,
     over: base.filter(isOverdue).length,
+    track: base.filter(isTrack).length,
     ready: base.filter(r=>!r.closed && lastReview(r)?.result==='pass').length,
     closed: base.filter(r=>r.closed).length
   };
@@ -1171,6 +1174,7 @@ async function showList(){
       <div class="row tabs" style="margin-bottom:12px">
         ${tab('open','未結案',counts.open)}
         ${tab('over','逾期',counts.over)}
+        ${tab('track','待追蹤',counts.track)}
         ${tab('ready','待結案確認',counts.ready)}
         ${tab('closed','已結案',counts.closed)}
         ${tab('all','全部',counts.all)}
@@ -1283,8 +1287,8 @@ const GUIDES = {
       `<p>改善完成後填「如何改善」、改善後照片，按「儲存」。改善執行單位、執行人已經先帶好負責單位、負責人，不一樣再改就好。</p><p>「如何改善」上方有 <b>✨ AI 改善建議</b>：claude.ai 版按「產生改善建議」，網址版按「複製 AI 提示詞」貼到你慣用的 AI；建議出來可以先改，<b>按「套用」才會填入</b>。</p><p>到現場確認後按「＋ 新增複查紀錄」${gN(1)}。複查未通過或再次發生會變「持續追蹤」，不能結案。</p>`),
     gStep(5,'結案確認', gC(gR(gIn('結案確認人員 品管人員'))+gR(`<span class="gx-ck">✓</span><span class="gx-s">已確認改善完成、符合結案條件</span>`)+gR(gB('確認結案',{ok:1,hl:1,n:1})),'5 結案確認（品管）'),
       `<p>結案條件都符合後，由品管人員填姓名、勾選確認，按「確認結案」${gN(1)}。結案後資料鎖定，需要修改可以「撤銷結案」。</p><p>結案後還是可以補兩欄，選好就自動存：<b>細部位置（廠區地圖）</b>、<b>負責單位</b>（例：改成生產課／打漿組）。</p>`),
-    gStep(6,'查找案件', gC(gR(`${gN(1)}${gTag('未結案','dk')}${gTag('逾期')}${gTag('已結案')}${gTag('全部')}`)+gR(`${gN(2)}${gIn('🔍 10/26／包裝區／作業員 A／編號',1)}`)+gR(`${gIn('全部類別 ▾')}${gIn('2026 年 ▾')}${gIn('10 月 ▾')}`)),
-      `<p class="muted small">清單上方五張卡（<b>點卡片可以直接篩選下面的清單</b>：本月新增、本月結案率→本月發現的案件；未結案→未結案（點「逾期 N 件」→只看逾期）；今年結案率→今年的案件；最多的缺失類別→今年這個類別）（本月新增、未結案、今年結案率、<b>本月結案率</b>（含到複查通過的平均天數）、最多的缺失類別），卡片下面的 <b>▲▼</b> 是跟上一次比：本月新增比<b>上月同期</b>、未結案比<b>上月同一天當時</b>、本月結案率比上月同期、今年結案率比<b>去年同期</b>（紅＝變差、綠＝變好）和右邊「處理狀態／缺失類別前 3 名／需要注意」可以快速看全貌；要看<b>比上期幾 %</b>，到「📊 統計分析」。</p><p>用分頁${gN(1)}看未結案、逾期、待結案確認、已結案。</p><p>搜尋欄${gN(2)}可以打<b>日期（例：10/26）、缺失區域、負責人員、編號</b>；也能依類別、年份、月份、<b>負責單位</b>篩選。</p><p>「全部負責單位」下拉選單會列出常用選項和案件裡出現過的單位；一件寫兩個單位（打漿組、蒸煮組）選哪一個都找得到，「生產課／打漿組」選「生產課」或「打漿組」都找得到。</p>`),
+    gStep(6,'查找案件', gC(gR(`${gN(1)}${gTag('未結案','dk')}${gTag('逾期')}${gTag('待追蹤')}${gTag('已結案')}${gTag('全部')}`)+gR(`${gN(2)}${gIn('🔍 10/26／包裝區／作業員 A／編號',1)}`)+gR(`${gIn('全部類別 ▾')}${gIn('2026 年 ▾')}${gIn('10 月 ▾')}`)),
+      `<p>分頁${gN(1)}：<b>待追蹤</b>＝已經有人填了「如何改善」「預防再發措施」或改善後照片，但還沒複查通過、還沒結案的案件，方便品管去複查；複查通過後移到「待結案確認」。</p><p class="muted small">清單上方五張卡（<b>點卡片可以直接篩選下面的清單</b>：本月新增、本月結案率→本月發現的案件；未結案→未結案（點「逾期 N 件」→只看逾期）；今年結案率→今年的案件；最多的缺失類別→今年這個類別）（本月新增、未結案、今年結案率、<b>本月結案率</b>（含到複查通過的平均天數）、最多的缺失類別），卡片下面的 <b>▲▼</b> 是跟上一次比：本月新增比<b>上月同期</b>、未結案比<b>上月同一天當時</b>、本月結案率比上月同期、今年結案率比<b>去年同期</b>（紅＝變差、綠＝變好）和右邊「處理狀態／缺失類別前 3 名／需要注意」可以快速看全貌；要看<b>比上期幾 %</b>，到「📊 統計分析」。</p><p>用分頁${gN(1)}看未結案、逾期、待結案確認、已結案。</p><p>搜尋欄${gN(2)}可以打<b>日期（例：10/26）、缺失區域、負責人員、編號</b>；也能依類別、年份、月份、<b>負責單位</b>篩選。</p><p>「全部負責單位」下拉選單會列出常用選項和案件裡出現過的單位；一件寫兩個單位（打漿組、蒸煮組）選哪一個都找得到，「生產課／打漿組」選「生產課」或「打漿組」都找得到。</p>`),
     gStep(7,'報表與匯出', gC(gR(`${gB('匯出報表（Excel）',{hl:1,n:1})}`)+gR(`${gB('📸 改善前後報告',{n:2})}`)+gR(`${gB('📗 改善通知單 Excel',{hl:1,n:3})}`)),
       `<p>「匯出報表」${gN(1)}：選年月、狀態，公司表單或完整資料。</p><p>「改善前後報告」${gN(2)}會下載一個網頁檔，用瀏覽器打開後列印或存成 PDF；「改善通知單 Excel」${gN(3)}照公司通知單格式含照片。有勾選案件時只做勾選的；沒勾選時，依<b>目前的分頁和篩選</b>（例：只選「打漿組」，就是打漿組的報告，可以直接交給該單位）。</p>`),
     gStep(8,'備份（每兩週到一個月）', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}${gB('從備份還原',{n:2})}`)) + `<div class="gx-warn">⚠ 清除瀏覽資料、無痕視窗 → 資料會不見</div>`,
@@ -1523,6 +1527,7 @@ function filteredRecords(){
   let rs = inPeriod(live());
   if(listFilter==='open') rs = rs.filter(r=>!r.closed);
   if(listFilter==='over') rs = rs.filter(isOverdue);
+  if(listFilter==='track') rs = rs.filter(isTrack);
   if(listFilter==='ready') rs = rs.filter(r=>!r.closed && lastReview(r)?.result==='pass');
   if(listFilter==='closed') rs = rs.filter(r=>r.closed);
   const q = listSearch.trim().toLowerCase();
@@ -2397,7 +2402,7 @@ async function reopen(){
 
 /* ---------- 改善前後報告（下載 HTML，打開後可列印／存 PDF） ---------- */
 function rangeLabel(){
-  const tabName = {open:'未結案',over:'逾期',ready:'待結案確認',closed:'已結案',all:'全部'}[listFilter];
+  const tabName = {open:'未結案',over:'逾期',track:'待追蹤',ready:'待結案確認',closed:'已結案',all:'全部'}[listFilter];
   const ym = (listYear?listYear+' 年':'全部年份') + (listMonth?' '+parseInt(listMonth,10)+' 月':'');
   return ym + '｜' + tabName + (listType?'｜'+typeName(listType):'') + (listDept?'｜'+listDept:'') + (listSearch.trim()?'｜搜尋「'+listSearch.trim()+'」':'');
 }
