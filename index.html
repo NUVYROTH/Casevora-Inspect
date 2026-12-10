@@ -1268,7 +1268,7 @@ const GUIDES = {
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
       `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長／品研組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>✏️ 「✅ 已設定」的<b>名字</b>可以直接改成公司裡的稱呼（例：王小明）；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。名字欄位（巡檢人員、稽核人員、複查人員、結案確認人員、日常巡檢的巡檢人員）會先帶自己的名字，可以從清單換人或自己打字；<b>品研組長</b>的日常巡檢巡檢人員固定是自己的名字🔒，不能改。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
-      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p class="muted small">📊 統計分析：只有管理者、被授權者看得到。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。看不到統計分析。</p><p><b>管衛人員</b>：看得到各區域的缺失（看不到統計分析）；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF），缺失、稽核、地圖、統計都看不到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「🧾 自主稽核」和「📋 我的單位缺失」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
+      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p class="muted small">📊 統計分析：只有管理者、被授權者看得到。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。看不到統計分析。</p><p><b>管衛人員</b>：看得到各區域的缺失（看不到統計分析）；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF），缺失、稽核、地圖、統計都看不到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「📋 我的單位缺失」（打開工具的第一頁）和「🧾 自主稽核」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
@@ -6008,7 +6008,7 @@ function shNav(){
   if(isLead() && !side.querySelector('button[data-v="self"]')){
     side.querySelectorAll('button[data-v]').forEach(b => { if(b.dataset.v!=='help' && b.dataset.v!=='list') b.remove(); });
     const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.innerHTML = '<span class="ic">📋</span>我的單位缺失';
-    side.querySelector('button[data-v="list"]').insertAdjacentHTML('beforebegin', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
+    side.querySelector('button[data-v="list"]').insertAdjacentHTML('afterend', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
   }
   if(isHyg()){
     side.querySelectorAll('button[data-v]').forEach(b => { if(!['help','list'].includes(b.dataset.v)) b.remove(); });
@@ -7113,7 +7113,7 @@ async function dfExport(){
   if($('#dfPage')) return;   /* 載入時已經先點進日常巡檢，就留在那裡 */
   const hm = /^#self-([A-Za-z0-9]+)$/.exec(location.hash||'');
   if(hm && SH.on && !isHyg() && areaById(hm[1]) && itemsOf(hm[1]).length){ if(!isLead() || leadAreas().mine.some(a=>a.id===hm[1])){ selfStart(hm[1]); return; } showLead(); say('這個 QR 是其他單位的區域，請掃你負責區域的 QR。'); return; }
-  if(isLead()){ showLead(); return; }
+  if(isLead()){ showList(); return; }   /* 2026-12-10：組長先看「我的單位缺失」，自主稽核放第二 */
   showList();
 })();
 /* 組長打開缺失單：只有③實際改善情形可以填，其他區塊只能看 */
