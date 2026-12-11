@@ -1236,9 +1236,9 @@ const gC = (inner, title) => `<div class="gx-c">${title?`<div class="gx-t">${tit
 const gR = inner => `<div class="gx-row">${inner}</div>`;
 const gStep = (n, t, mock, body) => `<div class="mg-step"><div class="gx">${mock}</div><div class="mg-txt"><div class="mg-h"><span class="no">${n}</span>${t}</div>${body}</div></div>`;
 const GUIDES = {
-  self: { t:'自主稽核怎麼用（組長）', steps:() => [
+  self: { t:'自主稽核怎麼用（組長、管衛人員）', steps:() => [
     gStep(1,'掃 QR 或選區域', gC(gR(`${gB('🧾 開始自主稽核（8 項）',{dk:1,hl:1,n:1})}`),'打漿區'),
-      `<p>用手機掃貼在區域的 <b>QR</b>，會直接打開那一區的自主稽核；或在這一頁找到區域，按「🧾 開始自主稽核」${gN(1)}。</p><p class="muted small">只會列出負責單位是你單位的區域；其他單位的區域不能做。</p>`),
+      `<p>用手機掃貼在區域的 <b>QR</b>，會直接打開那一區的自主稽核；或在這一頁找到區域，按「🧾 開始自主稽核」${gN(1)}。</p><p class="muted small">組長：只會列出負責單位是你單位的區域；其他單位的區域不能做。<br>管衛人員：只會列出<b>還沒有組長負責</b>的區域（管理者在人員設定加了那一區的組長後，就改由組長做）。</p>`),
     gStep(2,'逐項判定', gC(gR(`${gB('✅ 合格',{ok:1})}${gB('❌ 不合格',{rd:1,hl:1,n:1})}${gB('👁 觀察事項')}${gB('⊘ 不適用')}`)),
       `<p>對照每一項的「標準」和參考照片，按 ✅ 合格、❌ 不合格${gN(1)}、👁 觀察事項或 ⊘ 不適用；標「必查」的一定要填。項目名稱旁的標籤是<b>重要程度</b>：紅色「必查」、橘色「重點」、灰色「一般」；點開上方「ⓘ 重要程度說明」可以看每一種的判定原則和稽核要求。</p>`),
     gStep(3,'寫說明、拍照', gC(gR(`${gIn('現場稽核發現：排水溝末端有殘渣（假）',1)}`)+gR(`${gB('📸 開相機拍照',{hl:1,n:1})}${gB('🖼 從相簿選')}`)),
@@ -1268,7 +1268,7 @@ const GUIDES = {
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
       `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長／品研組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>✏️ 「✅ 已設定」的<b>名字</b>可以直接改成公司裡的稱呼（例：王小明）；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。名字欄位（巡檢人員、稽核人員、複查人員、結案確認人員、日常巡檢的巡檢人員）會先帶自己的名字，可以從清單換人或自己打字；<b>品研組長</b>的日常巡檢巡檢人員固定是自己的名字🔒，不能改。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
-      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p class="muted small">📊 統計分析：只有管理者、被授權者看得到。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。看不到統計分析。</p><p><b>管衛人員</b>：看得到各區域的缺失（看不到統計分析）；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF），缺失、稽核、地圖、統計都看不到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「📋 我的單位缺失」（打開工具的第一頁）和「🧾 自主稽核」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
+      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p class="muted small">📊 統計分析：只有管理者、被授權者看得到。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。看不到統計分析。</p><p><b>管衛人員</b>：看得到各區域的缺失（看不到統計分析）；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。另外有「🧾 自主稽核」：做<b>還沒有組長負責</b>的區域（區域的負責單位沒有對到任何一位組長的單位）；設好該區組長後，那一區就改由組長做。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF），缺失、稽核、地圖、統計都看不到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「📋 我的單位缺失」（打開工具的第一頁）和「🧾 自主稽核」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
@@ -3509,11 +3509,11 @@ function auditView(id){ const au = AUDITS.find(x=>x.id===id); if(!au) return; if
 function renderAudit(done){
   const a = areaById(AUD.areaId), name = a ? a.name : '（區域已刪除）';
   const SELF = AUD.kind==='self', KN = SELF ? '自主稽核' : '現場稽核';
-  setSide(isLead() ? 'self' : 'map');
+  setSide(isSelfAud() ? 'self' : 'map');
   $('#app').innerHTML = `
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>${SELF?'🧾 ':''}${done?KN+'紀錄':KN}｜${esc(name)}</h1><span class="muted">${isLead()?'依每一項的查核標準判定，不合格的寫說明、拍照':done?'點不合格項目的「建立缺失」可以接到缺失追蹤':'依每一項的查核標準判定，不合格可以一鍵建立缺失'}</span></div><span class="lbadge">● ${SH.on?'共用資料模式':'本機資料模式'}</span></div>
-      <div class="hc-bot" style="margin-top:0"><div class="hcrumb">Casevoras / ${isLead()?'自主稽核':'廠區地圖'} / <b>${done?KN+'紀錄':KN}</b></div>
-        <div class="ptools"><button class="lite" onclick="auditBack()">← ${isLead()?'回自主稽核':'回廠區地圖'}</button>${done&&!isLead()?`<button class="lite danger" onclick="auditDelete('${AUD.id}')">刪除這筆稽核紀錄</button>`:''}</div></div></div>
+      <div class="hc-bot" style="margin-top:0"><div class="hcrumb">Casevoras / ${isSelfAud()?'自主稽核':'廠區地圖'} / <b>${done?KN+'紀錄':KN}</b></div>
+        <div class="ptools"><button class="lite" onclick="auditBack()">← ${isSelfAud()?'回自主稽核':'回廠區地圖'}</button>${done&&!isSelfAud()?`<button class="lite danger" onclick="auditDelete('${AUD.id}')">刪除這筆稽核紀錄</button>`:''}</div></div></div>
     <div class="card">
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
         <div><label class="f req">稽核日期</label><input type="date" id="auDate" value="${esc(AUD.date)}" max="${today()}" ${done?'disabled':''}></div>
@@ -3523,7 +3523,7 @@ function renderAudit(done){
         <li>確認<b>稽核日期</b>、選<b>稽核人員</b>。</li>
         <li>每一項對照「標準」和下方<b>參考照片</b>（正常時的樣子），按 ✅ 合格、❌ 不合格、👁 觀察事項或 ⊘ 不適用；標「必查」的一定要填。</li>
         <li>不合格、觀察事項：寫說明（以「現場稽核發現」開頭），按 <b>📸 開相機拍照</b> 現場拍，或 🖼 從相簿選。</li>
-        <li>按 <b>💾 儲存稽核紀錄</b>；${isLead()?'品管會在共用資料看到你的紀錄。':'有不合格的，在紀錄裡按「＋ 建立缺失」接到缺失追蹤。'}</li></ol></details>`}
+        <li>按 <b>💾 儲存稽核紀錄</b>；${isSelfAud()?'品管會在共用資料看到你的紀錄。':'有不合格的，在紀錄裡按「＋ 建立缺失」接到缺失追蹤。'}</li></ol></details>`}
       <div class="notice info small" style="white-space:pre-line;margin-top:10px">${AR_RULE}</div>${impHelpHTML(false)}
       ${(()=>{ const ps = (a && a.photos) || []; return ps.length ? `<details class="aref" open><summary>📷 ${esc(name)} 參考照片（正常狀態，${ps.length} 張）</summary><div class="photos" style="margin-top:6px">${ps.map((p,j)=>`<div class="ph"><img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="參考照片${j+1}" style="cursor:zoom-in" onclick="lightbox(areaById('${a.id}').photos,${j},'${esc(name)} 參考照片')"></div>`).join('')}</div></details>` : ''; })()}
       ${(()=>{ const ls = [...new Set(AUD.results.map(r=>r.locId||''))]; if(ls.length<2) return ''; const cnt = k => AUD.results.filter(r=>(r.locId||'')===k).length, left = k => AUD.results.filter(r=>(r.locId||'')===k && !r.result).length;
@@ -3550,7 +3550,7 @@ function auditRowHTML(r, i, done){
     ${(!done && (r.result==='fail'||r.result==='obs')) ? `<textarea rows="2" placeholder="${r.result==='fail'?'現場稽核發現：（看到什麼、在哪裡、多少，例：排水溝末端有殘渣堆積、積水約 30 公分）勿寫人名':'現場稽核發現：（目前還符合，但有輕微異常或潛在風險，例：排水溝蓋板邊緣有少量殘渣，下次稽核再確認）'}" oninput="AUD.results[${i}].note=this.value;dirty=true">${esc(r.note)}</textarea>
       <div class="row" style="margin-top:4px"><button onclick="this.nextElementSibling.click()">📸 開相機拍照</button><input type="file" accept="image/*" capture="environment" hidden onchange="auditPhotos(${i},this)"><button onclick="this.nextElementSibling.click()">🖼 從相簿選</button><input type="file" accept="image/*" multiple hidden onchange="auditPhotos(${i},this)"><span class="small muted">${r.photos.length?r.photos.length+' 張':'（電腦上「開相機」會改成選檔案）'}</span></div>` : ''}
     ${r.photos.length ? `<div class="photos">${r.photos.map((p,j)=>`<div class="ph"><img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="稽核照片${j+1}" title="點一下看大圖" onclick="lightbox(AUD.results[${i}].photos,${j},'${i+1}. ${esc(r.name).replace(/'/g,'')}')">${done?'':`<button class="x" title="刪除這張" onclick="auditPhotoDel(${i},${j})">✕</button>`}</div>`).join('')}</div>` : ''}
-    ${done && r.result==='fail' && !isLead() ? (r.defectId && records.some(x=>x.id===r.defectId&&!x.deleted) ? `<div class="small" style="margin-top:4px">已建立缺失：<a href="#" onclick="openRecord('${esc(r.defectId)}');return false">${esc(r.defectId)}</a></div>` : `<button class="primary" style="margin-top:6px" onclick="auditDefect(${i})">＋ 建立缺失</button>`) : ''}
+    ${done && r.result==='fail' && !isSelfAud() ? (r.defectId && records.some(x=>x.id===r.defectId&&!x.deleted) ? `<div class="small" style="margin-top:4px">已建立缺失：<a href="#" onclick="openRecord('${esc(r.defectId)}');return false">${esc(r.defectId)}</a></div>` : `<button class="primary" style="margin-top:6px" onclick="auditDefect(${i})">＋ 建立缺失</button>`) : ''}
   </div>`;
 }
 function auditSet(i, k){ AUD.results[i].result = AUD.results[i].result===k ? '' : k; dirty = true; $('#ar'+i).outerHTML = auditRowHTML(AUD.results[i], i, false); hydrate($('#ar'+i)); auditCountUpd(); }
@@ -3579,9 +3579,9 @@ async function auditSave(){
   dirty = false; const c = auditCount(AUD);
   flash(SH.on ? '已儲存，共用資料裡大家都看得到' : '已儲存稽核紀錄');
   auditView(AUD.id);
-  if(c.fail && !isLead()) say(`這次有 ${c.fail} 項不合格。請按每一項下方的「＋ 建立缺失」，接到缺失追蹤。`);
+  if(c.fail && !isSelfAud()) say(`這次有 ${c.fail} 項不合格。請按每一項下方的「＋ 建立缺失」，接到缺失追蹤。`);
 }
-async function auditBack(){ if(dirty && !(await ask('稽核還沒儲存，確定要離開嗎？'))) return; dirty = false; if(isLead()){ AUD = null; renderLead(); window.scrollTo(0,0); return; } const aid = AUD && AUD.areaId; AUD = null; MV.sel = aid ? {t:'area', id:aid} : null; showMap(aid?{areaId:aid}:null); }
+async function auditBack(){ if(dirty && !(await ask('稽核還沒儲存，確定要離開嗎？'))) return; dirty = false; if(isSelfAud()){ AUD = null; renderLead(); window.scrollTo(0,0); return; } const aid = AUD && AUD.areaId; AUD = null; MV.sel = aid ? {t:'area', id:aid} : null; showMap(aid?{areaId:aid}:null); }
 async function auditDelete(id){
   if(!(await ask('確定刪除這筆稽核紀錄？（已建立的缺失不會被刪除）'))) return;
   const aid = AUD.areaId; AUDITS = AUDITS.filter(x=>x.id!==id); saveAudits(); AUD = null; showMap({areaId:aid});
@@ -5859,7 +5859,8 @@ const SH = { own:null, on:false, db:null, user:null, assets:null, uid:'', name:'
 const isLead = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='lead';
 const isHyg = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='hyg';
 const noStats = () => SH.on && !SH.owner && !isAuth() && !!SH.role && ['qa','hyg','lead','rd'].includes(SH.role.r);   /* 2026-12-09：統計分析只給管理者、被授權者 */
-const isLim = () => isLead() || isHyg();  /* 組長、管衛：缺失只能填③、只能匯出 */
+const isLim = () => isLead() || isHyg();
+const isSelfAud = () => isLead() || isHyg();  /* 2026-12-11：管衛人員先稽核「沒有組長負責」的區域 */  /* 組長、管衛：缺失只能填③、只能匯出 */
 const isAuth = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='auth';
 const isRd = () => SH.on && !SH.owner && !!SH.role && SH.role.r==='rd';   /* 品研組長：只能用日常巡檢表單 */
 const isMgr = () => SH.on && (SH.owner || isAuth());   /* 管理者（擁有者）＋被授權者：可以改地圖、人員設定、匯入 */
@@ -6026,7 +6027,8 @@ function shNav(){
     side.querySelector('button[data-v="list"]').insertAdjacentHTML('afterend', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
   }
   if(isHyg()){
-    side.querySelectorAll('button[data-v]').forEach(b => { if(!['help','list'].includes(b.dataset.v)) b.remove(); });
+    side.querySelectorAll('button[data-v]').forEach(b => { if(!['help','list','self'].includes(b.dataset.v)) b.remove(); });
+    if(!side.querySelector('button[data-v="self"]')) side.querySelector('button[data-v="list"]').insertAdjacentHTML('afterend', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
   }
   if(noStats()){ const sb = side.querySelector('button[data-v="stats"]'); if(sb) sb.remove(); }
   if(canDaily() && !isRd() && !side.querySelector('button[data-v="daily"]')){ const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
@@ -6053,9 +6055,11 @@ function shWaitPage(){
 }
 
 /* ---------- 組長：🧾 自主稽核 ---------- */
+function unitOn(a, u){ return !!u && nkey(a.unit||'').split(/[、,，\/]/).some(x => x && (x===u || x.includes(u) || u.includes(x))); }
+function leadUnits(){ return Object.values(SH.roles||{}).filter(x => x && x.r==='lead' && String(x.unit||'').trim()).map(x => nkey(x.unit)); }
 function leadAreas(){
-  const u = SH.role && SH.role.unit ? nkey(SH.role.unit) : '';
-  const mine = a => u && nkey(a.unit||'').split(/[、,，\/]/).some(x => x && (x===u || x.includes(u) || u.includes(x)));
+  const u = SH.role && SH.role.unit ? nkey(SH.role.unit) : '', us = isHyg() ? leadUnits() : [];
+  const mine = isHyg() ? (a => !us.some(x => unitOn(a, x))) : (a => unitOn(a, u));
   const all = (MAPD.areas||[]).filter(a => itemsOf(a.id).length);
   return { mine: all.filter(mine), other: all.filter(a => !mine(a)) };
 }
@@ -6066,16 +6070,16 @@ async function showLead(){
 }
 function renderLead(){
   setSide('self');
-  const {mine} = leadAreas(), mp = id => (MAPD.maps.find(m=>m.id===id)||{}).name || '';
+  const {mine} = leadAreas(), mp = id => (MAPD.maps.find(m=>m.id===id)||{}).name || '', HY = isHyg();
   const card = a => { const st = selfStat(a.id); return `<div class="card lcard">
     <div class="lc-h"><b>${esc(a.name)}</b><span class="muted small">${esc(mp(a.mapId))}${a.unit?'・負責：'+esc(a.unit):''}</span></div>
     <div class="lc-n"><span>今年自主稽核 <b>${st.n}</b> 次</span><span class="muted">最近一次：${st.last?fmtDate(st.last.date):'還沒做過'}</span></div>
     <div class="row"><button class="primary" onclick="selfStart('${a.id}')">🧾 開始自主稽核（${itemsOf(a.id).length} 項）</button></div>
     ${st.list.length?`<ul class="mini">${st.list.slice(0,5).map(x=>`<li class="click" onclick="auditView('${x.id}')">${auditSummary(x)}</li>`).join('')}</ul>`:''}</div>`; };
   $('#app').innerHTML = `<div id="leadHome">
-    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>🧾 自主稽核</h1><span class="muted">${esc(SH.role&&SH.role.unit||'')}組長｜稽核前先自己檢查一次；掃區域的 QR 也會直接打開</span></div><span class="lbadge">● 共用資料模式</span></div></div>
+    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>🧾 自主稽核</h1><span class="muted">${HY?'管衛人員｜還沒有組長負責的區域，先由管衛人員做自主稽核':esc(SH.role&&SH.role.unit||'')+'組長｜稽核前先自己檢查一次'}；掃區域的 QR 也會直接打開</span></div><span class="lbadge">● 共用資料模式</span></div></div>
     ${guideBox('self')}
-    ${mine.length ? `<div class="st-sec">我的單位（${esc(SH.role&&SH.role.unit||'')}）</div><div class="lgrid">${mine.map(card).join('')}</div>` : `<div class="notice info">還沒有「負責單位：${esc(SH.role&&SH.role.unit||'')}」而且設好稽核重點的區域，請通知管理者設定。</div>`}
+    ${mine.length ? `<div class="st-sec">${HY?'沒有組長負責的區域':'我的單位（'+esc(SH.role&&SH.role.unit||'')+'）'}</div><div class="lgrid">${mine.map(card).join('')}</div>` : `<div class="notice info">${HY?'目前每個設好稽核重點的區域都有組長負責，沒有要由管衛人員稽核的區域。':'還沒有「負責單位：'+esc(SH.role&&SH.role.unit||'')+'」而且設好稽核重點的區域，請通知管理者設定。'}</div>`}
   </div>`;
 }
 function selfStart(aid){ auditStart(aid); if(AUD){ AUD.kind = 'self'; renderAudit(false); } }
@@ -7127,7 +7131,7 @@ async function dfExport(){
   else { const lb = document.querySelector('#side button[data-v="list"]'); if(lb && !document.querySelector('#side button[data-v="daily"]')) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
   if($('#dfPage')) return;   /* 載入時已經先點進日常巡檢，就留在那裡 */
   const hm = /^#self-([A-Za-z0-9]+)$/.exec(location.hash||'');
-  if(hm && SH.on && !isHyg() && areaById(hm[1]) && itemsOf(hm[1]).length){ if(!isLead() || leadAreas().mine.some(a=>a.id===hm[1])){ selfStart(hm[1]); return; } showLead(); say('這個 QR 是其他單位的區域，請掃你負責區域的 QR。'); return; }
+  if(hm && SH.on && areaById(hm[1]) && itemsOf(hm[1]).length){ if(!isSelfAud() || leadAreas().mine.some(a=>a.id===hm[1])){ selfStart(hm[1]); return; } showLead(); say(isHyg() ? '這個區域有組長負責，由組長做自主稽核；你負責的是沒有組長的區域。' : '這個 QR 是其他單位的區域，請掃你負責區域的 QR。'); return; }
   if(isLead()){ showList(); return; }   /* 2026-12-10：組長先看「我的單位缺失」，自主稽核放第二 */
   showList();
 })();
