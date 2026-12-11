@@ -205,7 +205,8 @@ body.wide main{max-width:none}
 .ar-h{font-size:15px;margin-bottom:2px}.ar-btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
 .ar-btns button{padding:6px 12px}.ar-btns button.on.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.ar-btns button.on.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
 .ar-btns button.on.warn{background:var(--warn);color:#fff;border-color:var(--warn)}.ar-btns button.on.muted{background:#6b7280;color:#fff;border-color:#6b7280}
-.arow textarea{margin-top:4px}.ar-res{margin-top:6px}.ar-res .ok{color:var(--ok)}.ar-res .bad{color:var(--bad)}.ar-res .warn{color:var(--warn)}
+.arow textarea{margin-top:4px}
+.ar-sec{margin-top:6px;font-size:13.5px;line-height:1.6;color:#4a4f5c}.ar-lb{font-weight:700;color:#2b3040;font-size:12.5px}.apts .pt{display:grid;grid-template-columns:2em 1fr;column-gap:2px}.apts .pn{text-align:right;padding-right:2px;font-variant-numeric:tabular-nums}.ar-res{margin-top:6px}.ar-res .ok{color:var(--ok)}.ar-res .bad{color:var(--bad)}.ar-res .warn{color:var(--warn)}
 .mpin.warn3::after{content:'⚠';position:absolute;top:-11px;right:-11px;width:18px;height:18px;border-radius:50%;background:#fff4e0;color:#b45309;font-size:12px;line-height:18px;text-align:center;border:1px solid #f0c27b;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .mpin.warn3{animation:mwarn 1.6s ease-in-out infinite}@keyframes mwarn{0%,100%{box-shadow:0 0 0 0 rgba(180,35,24,.55)}50%{box-shadow:0 0 0 7px rgba(180,35,24,0)}}
 .mwarn{color:#b45309}
@@ -1241,7 +1242,7 @@ const GUIDES = {
     gStep(1,'掃 QR 或選區域', gC(gR(`${gB('🧾 開始自主稽核（8 項）',{dk:1,hl:1,n:1})}`),'打漿區'),
       `<p>用手機掃貼在區域的 <b>QR</b>，會直接打開那一區的自主稽核；或在這一頁找到區域，按「🧾 開始自主稽核」${gN(1)}。</p><p class="muted small">組長：只會列出負責單位是你單位的區域；其他單位的區域不能做。<br>管衛人員：只會列出<b>還沒有組長負責</b>的區域（管理者在人員設定加了那一區的組長後，就改由組長做）。</p>`),
     gStep(2,'逐項判定', gC(gR(`${gB('✅ 合格',{ok:1})}${gB('❌ 不合格',{rd:1,hl:1,n:1})}${gB('👁 觀察事項')}${gB('⊘ 不適用')}`)),
-      `<p>對照每一項的「標準」和參考照片，按 ✅ 合格、❌ 不合格${gN(1)}、👁 觀察事項或 ⊘ 不適用；標「必查」的一定要填。項目名稱旁的標籤是<b>重要程度</b>：紅色「必查」、橘色「重點」、灰色「一般」；點開上方「ⓘ 重要程度說明」可以看每一種的判定原則和稽核要求。</p>`),
+      `<p>每一項會列出<b>查核標準</b>和<b>查核方式</b>（寫成 1. 2. 3. 的會一點一行、編號對齊），對照標準和參考照片，按 ✅ 合格、❌ 不合格${gN(1)}、👁 觀察事項或 ⊘ 不適用；標「必查」的一定要填。項目名稱旁的標籤是<b>重要程度</b>：紅色「必查」、橘色「重點」、灰色「一般」；點開上方「ⓘ 重要程度說明」可以看每一種的判定原則和稽核要求。</p>`),
     gStep(3,'寫說明、拍照', gC(gR(`${gIn('現場稽核發現：排水溝末端有殘渣（假）',1)}`)+gR(`${gB('📸 開相機拍照',{hl:1,n:1})}${gB('🖼 從相簿選')}`)),
       `<p>不合格、觀察事項：寫看到什麼、在哪裡（<b>不寫人名</b>），按「📸 開相機拍照」${gN(1)}。照片會上傳到共用的照片空間。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
     gStep(4,'儲存', gC(gR(`${gB('💾 儲存稽核紀錄',{dk:1,hl:1,n:1})}`)),
@@ -1331,7 +1332,7 @@ const GUIDES = {
     gStep(7,'看缺失、新增缺失、匯出', gC(gR(`<span class="gx-k">3<small>累計</small></span><span class="gx-k b">2<small>未結案</small></span><span class="gx-k rd">1<small>逾期</small></span>`)+gR(gB('＋ 在「打漿區」新增缺失',{dk:1,hl:1,n:1}))+gR(gB('📗 匯出這個區域（Excel）',{hl:1,n:2})),'🏭 打漿區'),
       `<p>檢視模式點區域或位置，右邊會出現件數與歷史缺失。</p><p>「＋ 新增缺失」${gN(1)}自動帶入區域、位置、負責單位；「📗 匯出這個區域」${gN(2)}依類別由多到少，含改善前後照片。</p><p>從地圖（右邊歷史缺失、地圖統計跳出的清單）點進缺失單後，左上角會變成<b>「← 回廠區地圖」</b>，按下去回到剛剛那個區域和畫面位置；存檔、結案後也會自動回來。從統計分析點進去的則是「← 回統計分析」。</p>`),
     gStep(8,'現場稽核', gC(gR(`${gB('＋ 新增稽核重點',{n:1})}${gB('載入範例')}`)+gR(gB('📋 開始稽核',{ok:1,hl:1,n:2}))) + gC(gR(`<span class="gx-s" style="flex:1">排水溝清潔暢通</span>${gN(3)}${gB('✅ 合格',{ok:1})}${gB('❌ 不合格',{rd:1,hl:1})}`)),
-      `<p>點地圖上的區域，右邊「稽核重點」按「＋ 新增稽核重點」${gN(1)}寫清楚<b>查核標準</b>（或載入範例 8 項）；<b>檢視、編輯模式都可以</b>新增、編輯、刪除。查核標準、查核方式、查核頻率都是多行框，字多可以拉大。</p><p><b>🏭 全廠共通</b>：編輯時勾「全廠共通」，這一項只存一份、<b>每一區都會自動顯示</b>（排在該區自己的項目後面，右邊收在「🏭 全廠共通」裡）；改一次全部區域一起改，刪除也會從所有區域移除。</p><p><b>重要程度</b>分三種（選了下面會出現說明）：<b style="color:#b42318">必查項目</b>＝涉及食品安全、法規要求、重大危害控制或可能直接影響消費者安全，每次稽核均須查核、不得省略（選了自動勾「必查」，稽核時一定要填）；<b style="color:#b45309">重點項目</b>＝涉及製程品質、衛生管理、設備管理及重要作業管制，每次稽核應列入查核，可依風險安排抽查；<b>一般項目</b>＝行政管理、文件維護、一般作業規範，可依稽核計畫安排抽查。稽核畫面的「ⓘ 重要程度說明」有完整說明和建議分類，組長也看得到。</p><p>每一項稽核重點可以放照片給稽核人員對照：<b>✅ 應有的樣子</b>（正常、清潔時）和 <b>❌ 不合格範例</b>（髒污、不符合時），各最多 3 張，可以直接 📸 拍照；右邊清單會顯示小圖。「<b>🖨 列印稽核表（Word，含區域圖）</b>」：點地圖上的區域（例：打漿區）再按，會下載這一區的稽核表——上面是<b>只有這一區的放大圖</b>（位置旁的金色數字＝項次；<b>紅色數字＝本月發現幾件缺失</b>，區域名稱旁是整區、位置左上是該位置；地圖「🔢 數字」選「地圖統計期間」時改用那個期間），下面是稽核重點勾選表（□合格 □不合格 □觀察 □不適用、說明欄）、對照照片、簽名欄，橫式 A4，可以直接印出來帶到現場。「<b>📗 匯出稽核重點（含圖片）</b>」可以選只匯出這一區，或這張地圖全部區域，做成一份有照片的稽核標準表。</p><p><b>區域很大、稽核點很多時</b>：建議先在區域裡放好「細部位置」（例：P01 洗手台、P02 輸送帶），稽核重點選「對應位置」；開始稽核時上方會出現位置按鈕，可以<b>照位置一段一段稽核</b>，按鈕上會顯示還沒填幾項。</p><p>右邊的「細部位置」「稽核紀錄」「稽核重點」「參考照片」標題都可以<b>點一下收合</b>，開／關會記住。</p><p>到現場按「📋 開始稽核」${gN(2)}，每項選${gN(3)}：✅ 合格、❌ 不合格（可「＋ 建立缺失」）、👁 觀察事項、⊘ 不適用。稽核頁上方有<b>📖 怎麼用</b>（可收合）和這一區的<b>參考照片</b>；對應到位置的項目旁邊也有那個位置的參考照片，點一下看大圖。</p><p>不合格、觀察事項的說明以「<b>現場稽核發現</b>」開頭；按 <b>📸 開相機拍照</b>直接用手機相機拍，或 🖼 從相簿選；拍好的照片點一下看大圖、按 ✕ 刪掉。</p>`),
+      `<p>點地圖上的區域，右邊「稽核重點」按「＋ 新增稽核重點」${gN(1)}寫清楚<b>查核標準</b>（或載入範例 8 項）；<b>檢視、編輯模式都可以</b>新增、編輯、刪除。查核標準、查核方式、查核頻率都是多行框，字多可以拉大；編輯視窗在電腦上會放寬。寫成「1. 2. 3.」的列點（一點一行，或同一行用空白隔開），稽核畫面會<b>一點一行、編號對齊</b>，並同時顯示查核標準和查核方式。</p><p><b>🏭 全廠共通</b>：編輯時勾「全廠共通」，這一項只存一份、<b>每一區都會自動顯示</b>（排在該區自己的項目後面，右邊收在「🏭 全廠共通」裡）；改一次全部區域一起改，刪除也會從所有區域移除。</p><p><b>重要程度</b>分三種（選了下面會出現說明）：<b style="color:#b42318">必查項目</b>＝涉及食品安全、法規要求、重大危害控制或可能直接影響消費者安全，每次稽核均須查核、不得省略（選了自動勾「必查」，稽核時一定要填）；<b style="color:#b45309">重點項目</b>＝涉及製程品質、衛生管理、設備管理及重要作業管制，每次稽核應列入查核，可依風險安排抽查；<b>一般項目</b>＝行政管理、文件維護、一般作業規範，可依稽核計畫安排抽查。稽核畫面的「ⓘ 重要程度說明」有完整說明和建議分類，組長也看得到。</p><p>每一項稽核重點可以放照片給稽核人員對照：<b>✅ 應有的樣子</b>（正常、清潔時）和 <b>❌ 不合格範例</b>（髒污、不符合時），各最多 3 張，可以直接 📸 拍照；右邊清單會顯示小圖。「<b>🖨 列印稽核表（Word，含區域圖）</b>」：點地圖上的區域（例：打漿區）再按，會下載這一區的稽核表——上面是<b>只有這一區的放大圖</b>（位置旁的金色數字＝項次；<b>紅色數字＝本月發現幾件缺失</b>，區域名稱旁是整區、位置左上是該位置；地圖「🔢 數字」選「地圖統計期間」時改用那個期間），下面是稽核重點勾選表（□合格 □不合格 □觀察 □不適用、說明欄）、對照照片、簽名欄，橫式 A4，可以直接印出來帶到現場。「<b>📗 匯出稽核重點（含圖片）</b>」可以選只匯出這一區，或這張地圖全部區域，做成一份有照片的稽核標準表。</p><p><b>區域很大、稽核點很多時</b>：建議先在區域裡放好「細部位置」（例：P01 洗手台、P02 輸送帶），稽核重點選「對應位置」；開始稽核時上方會出現位置按鈕，可以<b>照位置一段一段稽核</b>，按鈕上會顯示還沒填幾項。</p><p>右邊的「細部位置」「稽核紀錄」「稽核重點」「參考照片」標題都可以<b>點一下收合</b>，開／關會記住。</p><p>到現場按「📋 開始稽核」${gN(2)}，每項選${gN(3)}：✅ 合格、❌ 不合格（可「＋ 建立缺失」）、👁 觀察事項、⊘ 不適用。稽核頁上方有<b>📖 怎麼用</b>（可收合）和這一區的<b>參考照片</b>；對應到位置的項目旁邊也有那個位置的參考照片，點一下看大圖。</p><p>不合格、觀察事項的說明以「<b>現場稽核發現</b>」開頭；按 <b>📸 開相機拍照</b>直接用手機相機拍，或 🖼 從相簿選；拍好的照片點一下看大圖、按 ✕ 刪掉。</p>`),
     gStep(9,'風險顏色、連續發生警示、地圖統計', gC(gR(`${gB('🎨 風險顏色（開）',{dk:1,hl:1,n:1})}`)+gR(`<span class="gx-sw" style="background:#b42318"></span><span class="gx-s">重大／逾期／重複</span><span class="gx-sw" style="background:#d97706"></span><span class="gx-s">未結案</span><span class="gx-sw" style="background:#167a3e"></span><span class="gx-s">都結案</span>`)) + gC(gR(`${gN(2)}${gTag('年度','dk')}${gTag('每季')}${gTag('每月')}${gTag('自訂')}`),'📊 地圖統計'),
       `<p><b>🔢 地圖上的數字</b>：檢視模式上方可以選數字代表什麼——<b>本月件數</b>（預設，這個月發現幾件）、<b>地圖統計期間</b>（跟下方地圖統計選的月／季／年一樣）或<b>未結案件數</b>。區域名稱旁、位置右上角的紅色數字就是件數；0 件不顯示。「🖼 匯出平面圖」也會照你選的數字畫。</p><p>檢視模式依缺失狀況自動上色${gN(1)}：紅＝重大、逾期或<b>重複發生</b>；黃＝有未結案；綠＝都結案；灰＝沒紀錄。</p><p><b>⚠ 連續發生警示</b>：同一位置同一類缺失<b>連續 3 個月</b>都發生，位置標記會閃動並加 ⚠，右邊面板會提醒檢討根本原因。</p><p>地圖下方「📊 地圖統計」${gN(2)}選期間（年度、每季、每月，按 ◀ ▶ 跳上一期／下一期；或全部期間、最近三個月、最近六個月、自訂）；<b>點某個區域時，統計會變成那一區各位置的分布</b>，按「看全部區域」回到全廠。</p><p class="muted small">地圖統計的數字卡和長條都可以點開看案件，見第 10 步。</p>`),
     gStep(10,'📊 地圖統計：點開看案件', gC(gR(`<span class="gx-k">8<small>缺失總數</small></span>${gN(1)}<span class="gx-k b" style="box-shadow:0 0 0 2px var(--gold)">2<small>未結案</small></span><span class="gx-k rd">2<small>逾期</small></span>`)+gR(`<span class="gx-s" style="width:52px">包裝區</span><span style="flex:1;height:8px;border-radius:4px;background:#16213a;max-width:120px"></span><span class="gx-s">7</span>${gN(2)}`),'📊 地圖統計') + gC(gR(`<span class="gx-s" style="flex:1"><b>QA-001</b>　包裝區　待改善（逾期）</span>${gN(3)}`)+gR(`<span class="gx-s" style="flex:1"><b>QA-002</b>　包裝區　待改善</span>`)+gR(`<span style="flex:1"></span>${gB('關閉',{dk:1})}`),'未結案　一樓・全部區域・全部期間 2 件'),
@@ -3298,6 +3299,11 @@ function impHelpHTML(open){ return `<details class="aimph" ${open?'open':''}><su
   <div class="small muted" style="margin-top:6px"><b>依實際作業分類（建議）：</b>${IMP_EX.map(([n, k]) => `${esc(n)}→${IMP_T[k].t}`).join('；')}</div></details>`; }
 /* 2026-12-11：全廠共通的稽核重點只存一份（areaId = '*'），每一區自動顯示在該區自己的項目後面 */
 const ALL_AREA = '*';
+/* 列點式文字（1. 2. 3.…）一點一行、編號對齊；同一行裡的「 2.」也會拆開 */
+function ptsHTML(txt){
+  const lines = String(txt||'').split(/\r?\n/).flatMap(l => l.split(/(?<=\S)\s+(?=\d{1,2}[.．、](?!\d))/)).map(l => l.trim()).filter(Boolean);
+  return `<div class="apts">${lines.map(l => { const m = /^(\d{1,2}[.．、])\s*(.*)$/.exec(l); return m ? `<div class="pt"><span class="pn">${esc(m[1])}</span><span>${esc(m[2])}</span></div>` : `<div>${esc(l)}</div>`; }).join('')}</div>`;
+}
 function itemsOf(aid){ if(!aid || aid===ALL_AREA) return []; const it = MAPD.items||[]; return it.filter(t=>t.areaId===aid).concat(it.filter(t=>t.areaId===ALL_AREA)); }
 function auditsOf(aid){ return AUDITS.filter(x=>x.areaId===aid).sort((a,b)=>(b.date+b.createdAt).localeCompare(a.date+a.createdAt)); }
 function auditCount(au){ const c = {pass:0, fail:0, obs:0, na:0}; au.results.forEach(r=>{ if(c[r.result]!==undefined) c[r.result]++; }); return c; }
@@ -3315,7 +3321,7 @@ const AUDIT_SAMPLE = [
 function auditItemsHTML(a, ed){
   const its = itemsOf(a.id), own = its.filter(t=>t.areaId!==ALL_AREA), com = its.filter(t=>t.areaId===ALL_AREA), locName = id => { const l = locById(id); return l ? (l.code+' '+l.name).trim() : ''; };
   const li = t=>`<li><div><b>${esc(t.name)}</b>${impBadge(t.imp, t.req)}${t.locId?`<span class="mr-loc">${esc(locById(t.locId)?.code||'')}</span>`:''}
-      <div class="small muted">標準：${esc(t.std||'—')}${t.freq?'｜'+esc(t.freq):''}${t.imp?'｜'+esc(impT(t.imp)):''}${t.locId?'｜'+esc(locName(t.locId)):''}</div>
+      <div class="small muted">${[t.freq, t.imp?impT(t.imp):'', t.locId?locName(t.locId):''].filter(Boolean).map(esc).join('｜')}</div><div class="small muted"><b>標準</b>${ptsHTML(t.std||'—')}</div>
       ${(t.okPhotos||[]).length || (t.ngPhotos||[]).length ? `<div class="aith">${(t.okPhotos||[]).slice(0,2).map((p,j)=>`<img class="ok" src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="應有的樣子" title="✅ 應有的樣子（點一下看大圖）" onclick="lightbox(aiGet('${t.id}').okPhotos,${j},'✅ 應有的樣子｜${esc(t.name).replace(/'/g,'')}')">`).join('')}${(t.ngPhotos||[]).slice(0,2).map((p,j)=>`<img class="ng" src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="不合格範例" title="❌ 不合格範例（點一下看大圖）" onclick="lightbox(aiGet('${t.id}').ngPhotos,${j},'❌ 不合格範例｜${esc(t.name).replace(/'/g,'')}')">`).join('')}<span class="small muted">✅${(t.okPhotos||[]).length} ❌${(t.ngPhotos||[]).length}</span></div>` : ''}</div>
       <span class="aibtn"><button onclick="auditItemEdit('${a.id}','${t.id}')">編輯</button><button class="danger" onclick="auditItemDel('${t.id}')">刪除</button></span></li>`;
   return msec('items', `稽核重點（${its.length}）`, `
@@ -3340,12 +3346,12 @@ function auditItemEdit(aid, id){
   const t = id ? (MAPD.items||[]).find(x=>x.id===id) : {name:'', std:'', method:'', freq:'每日', imp:'中', req:false, locId:''};
   const ls = mapAreaLocs(aid);
   const m = document.createElement('div'); m.className = 'modal';
-  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:560px;max-height:92vh;overflow:auto"><div class="msg"><b>${id?'編輯':'新增'}稽核重點</b></div>
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" style="max-width:min(920px,96vw);width:100%;max-height:94vh;overflow:auto"><div class="msg"><b>${id?'編輯':'新增'}稽核重點</b></div>
     <div class="grid1">
       <label class="f req">稽核項目</label><input type="text" id="aiN" placeholder="例：排水溝清潔暢通">
-      <label class="f">查核標準（怎樣算合格）</label><textarea id="aiS" rows="2" placeholder="例：排水溝無殘渣堆積、無積水、無異味"></textarea>
-      <label class="f">查核方式</label><textarea id="aiM" rows="2" placeholder="例：目視、嗅覺；首件及末件各檢測一次"></textarea>
-      <label class="f">查核頻率</label><textarea id="aiF" rows="2" placeholder="例：每日；首件、末件及每小時一次"></textarea>
+      <label class="f">查核標準（怎樣算合格）</label><textarea id="aiS" rows="6" placeholder="例：排水溝無殘渣堆積、無積水、無異味"></textarea>
+      <label class="f">查核方式</label><textarea id="aiM" rows="8" placeholder="例：目視、嗅覺；首件及末件各檢測一次"></textarea>
+      <label class="f">查核頻率</label><textarea id="aiF" rows="3" placeholder="例：每日；首件、末件及每小時一次"></textarea>
       <label class="f">重要程度</label><select id="aiI" onchange="aiImpUpd()">${['高','中','低'].map(k => `<option value="${k}">${IMP_T[k].t}</option>`).join('')}</select>
       <div class="small muted" id="aiImpD" style="margin:-2px 0 4px"></div>
       <label class="f">對應位置</label><select id="aiL"><option value="">整個區域</option>${ls.map(l=>`<option value="${l.id}">${esc((l.code+' '+l.name).trim())}</option>`).join('')}</select>
@@ -3509,7 +3515,7 @@ function auditFilter(k){ AUD_F = k; renderAudit(!!(AUD && AUD.id)); }
 function auditStart(aid){
   const a = areaById(aid); if(!a) return;
   const its = itemsOf(aid).slice().sort((x,y)=>(locById(x.locId)?.code||'').localeCompare(locById(y.locId)?.code||'',undefined,{numeric:true}));
-  AUD = {id:'', areaId:aid, date:today(), auditor:SH.on ? myName() : '', createdAt:'', results:its.map(t=>({itemId:t.id, name:t.name, std:t.std, locId:t.locId||'', req:!!(t.req || t.imp==='高'), result:'', note:'', photos:[], defectId:''}))};
+  AUD = {id:'', areaId:aid, date:today(), auditor:SH.on ? myName() : '', createdAt:'', results:its.map(t=>({itemId:t.id, name:t.name, std:t.std, method:t.method||'', locId:t.locId||'', req:!!(t.req || t.imp==='高'), result:'', note:'', photos:[], defectId:''}))};
   AUD_F = null; cur = null; dirty = false; renderAudit(false);
 }
 function auditView(id){ const au = AUDITS.find(x=>x.id===id); if(!au) return; if(!AUD || AUD.id!==id) AUD_F = null; AUD = JSON.parse(JSON.stringify(au)); cur = null; dirty = false; renderAudit(true); }
@@ -3549,7 +3555,7 @@ function auditRowHTML(r, i, done){
   const l = locById(r.locId);
   return `<div class="arow ${r.result?'r-'+r.result:''} ${AUD_F!=null && (r.locId||'')!==AUD_F ? 'hide' : ''}" id="ar${i}" data-loc="${esc(r.locId||'')}">
     <div class="ar-h"><b>${i+1}. ${esc(r.name)}</b>${impBadge((aiGet(r.itemId)||{}).imp, r.req)}${l?`<span class="mr-loc">${esc(l.code||l.name)}</span>`:''}</div>
-    <div class="small muted">標準：${esc(r.std||'—')}</div>
+    ${(()=>{ const m = r.method!==undefined ? r.method : (aiGet(r.itemId).method||''); return `<div class="ar-sec"><div class="ar-lb">查核標準</div>${ptsHTML(r.std||'—')}</div>${m?`<div class="ar-sec"><div class="ar-lb">查核方式</div>${ptsHTML(m)}</div>`:''}`; })()}
     ${(()=>{ const t = aiGet(r.itemId), ok = t.okPhotos||[], ng = t.ngPhotos||[]; return ok.length||ng.length ? `<div class="refs">${ok.length?`<span class="small" style="color:var(--ok)"><b>✅ 應有的樣子：</b></span>${ok.map((p,j)=>`<img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="應有的樣子" title="點一下看大圖" onclick="lightbox(aiGet('${t.id}').okPhotos,${j},'✅ 應有的樣子｜${esc(r.name).replace(/'/g,'')}')">`).join('')}`:''}${ng.length?`<span class="small" style="color:var(--bad);margin-left:6px"><b>❌ 不合格範例：</b></span>${ng.map((p,j)=>`<img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="不合格範例" title="點一下看大圖" onclick="lightbox(aiGet('${t.id}').ngPhotos,${j},'❌ 不合格範例｜${esc(r.name).replace(/'/g,'')}')">`).join('')}`:''}</div>` : ''; })()}
     ${l && (l.photos||[]).length ? `<div class="refs"><span class="small muted">📷 ${esc(l.code||l.name)} 參考：</span>${l.photos.map((p,j)=>`<img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="參考照片${j+1}" title="點一下看大圖" onclick="lightbox(locById('${l.id}').photos,${j},'${esc((l.code+' '+l.name).trim())} 參考照片')">`).join('')}</div>` : ''}
     ${done ? `<div class="ar-res"><b class="${AR[r.result]?.c||'muted'}">${AR[r.result]?AR[r.result].i+' '+AR[r.result].t:'（未填）'}</b>${r.note?`　${esc(r.note)}`:''}</div>`
