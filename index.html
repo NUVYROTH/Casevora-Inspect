@@ -3326,7 +3326,7 @@ function auditItemEdit(aid, id){
     <div class="grid1">
       <label class="f req">稽核項目</label><input type="text" id="aiN" placeholder="例：排水溝清潔暢通">
       <label class="f">查核標準（怎樣算合格）</label><textarea id="aiS" rows="2" placeholder="例：排水溝無殘渣堆積、無積水、無異味"></textarea>
-      <label class="f">查核方式</label><input type="text" id="aiM" placeholder="例：目視、嗅覺">
+      <label class="f">查核方式</label><textarea id="aiM" rows="2" placeholder="例：目視、嗅覺；首件及末件各檢測一次"></textarea>
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><div><label class="f">查核頻率</label><input type="text" id="aiF" placeholder="例：每日"></div>
         <div><label class="f">重要程度</label><select id="aiI"><option>高</option><option>中</option><option>低</option></select></div></div>
       <label class="f">對應位置</label><select id="aiL"><option value="">整個區域</option>${ls.map(l=>`<option value="${l.id}">${esc((l.code+' '+l.name).trim())}</option>`).join('')}</select>
