@@ -396,7 +396,10 @@ tbody tr.click:hover{background:#f7f1e6}
 .zoom,.photos img.zoom{cursor:zoom-in}.case .cth.zoom{position:relative}.case .cth.zoom:hover{box-shadow:0 0 0 2px var(--gold)}
 .case .cthn{position:absolute;right:3px;bottom:3px;background:rgba(22,33,58,.8);color:#fff;font-size:10px;line-height:15px;padding:0 5px;border-radius:8px;pointer-events:none}
 .lbox{background:rgba(10,14,24,.88)!important;flex-direction:column;gap:10px;padding:12px}
-.lbox #lbImg{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff;user-select:none}
+.lbox #lbImg{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff;user-select:none;transform-origin:0 0;cursor:zoom-in;touch-action:none;-webkit-user-drag:none}
+.lbox #lbImg{position:relative;z-index:1}.lbox .lbbar{position:relative;z-index:3;background:rgba(10,14,24,.75);border-radius:12px;padding:4px 8px;flex-wrap:wrap}.lbox .lbn{z-index:3}
+.lbox.zm #lbImg{cursor:grab}.lbox.zm.drag #lbImg{cursor:grabbing}.lbox{overflow:hidden}
+.lbox .lbz{display:inline-flex;gap:6px;align-items:center}.lbox .lbz button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-width:40px;height:40px;font-size:18px;cursor:pointer;padding:0 10px}.lbox .lbz b{min-width:46px;text-align:center;font-size:13px}
 .lbox .lbbar{display:flex;align-items:center;gap:12px;color:#fff;font-size:14px;width:min(94vw,900px);justify-content:space-between}
 .lbox .lbx{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
 .lbox .lbn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font-size:34px;line-height:1;cursor:pointer}
@@ -1282,7 +1285,7 @@ const GUIDES = {
     gStep(1,'新增衛生缺失', gC(gR(`<b style="flex:1">缺失清單</b>${gB('＋ 新增衛生缺失',{dk:1,hl:1,n:1})}`)) + gC(gR(`${gIn('發現日期 2026/10/26')}${gIn('缺失區域 ▾',1)}`)+gR(gIn('缺失描述：包裝區地面積水…'))+gR(`${gIn('缺失類別 ▾')}${gN(2)}${gIn('缺失等級 ▾',1)}`)),
       `<p>首頁「<b>品質衛生管理工作台</b>」集中衛生缺失、稽核、廠區地圖和日常巡檢，左邊選單切換功能。</p><p>按右上角「＋ 新增衛生缺失」${gN(1)}，填發現日期、缺失區域、缺失描述、缺失類別。</p><p><b>缺失等級</b>${gN(2)}由品管／品保人員選；打 * 的都要填才能儲存。區域、人員可以用「常用選項」的下拉選。</p>`),
     gStep(2,'加照片、整理描述', gC(gR(`<span class="gx-ph"></span><span class="gx-ph b"></span>${gB('＋ 加入照片',{hl:1,n:1})}`)+`<div class="gx-dash">📋 點這裡，再按 Ctrl+V 貼上</div>`) + gC(gR(`${gB('📝 範本整理')}${gB('📋 提示詞')}${gB('✨ 產生分析',{dk:1,hl:1,n:2})}`)),
-      `<p>「＋ 加入照片」${gN(1)}選照片；電腦上也可以先點虛線框，再按 <b>Ctrl+V</b> 貼上截圖。</p><p><b>點照片可以看大圖</b>（缺失單裡、清單上的小圖都可以點）；有好幾張時按左右箭頭或手機左右滑動換張，按 Esc 或點旁邊關閉。</p><p>「文字整理」${gN(2)}有三種，選一種就好：<b>範本整理</b>（兩版都能用、不是 AI）、<b>複製 AI 提示詞</b>（貼到你慣用的 AI 工具）、<b>產生分析</b>（只有 claude.ai 版）。結果會先給你看，<b>確認無誤再按「套用」</b>，不會自動存。描述不要寫人名、電話。</p>`),
+      `<p>「＋ 加入照片」${gN(1)}選照片；電腦上也可以先點虛線框，再按 <b>Ctrl+V</b> 貼上截圖。</p><p><b>點照片可以看大圖</b>（缺失單裡、清單上的小圖都可以點）；有好幾張時按左右箭頭或手機左右滑動換張，按 Esc 或點旁邊關閉。</p><p><b>🔍 放大看細節</b>：大圖上直接<b>轉滑鼠滾輪</b>（不用按 Ctrl）、<b>雙擊</b>，或按上方「＋／－」；手機用<b>兩指撥開</b>。放大後可以拖曳移動，按「⟲」回到原本大小。稽核重點、巡檢、地圖的參考照片也一樣。</p><p>「文字整理」${gN(2)}有三種，選一種就好：<b>範本整理</b>（兩版都能用、不是 AI）、<b>複製 AI 提示詞</b>（貼到你慣用的 AI 工具）、<b>產生分析</b>（只有 claude.ai 版）。結果會先給你看，<b>確認無誤再按「套用」</b>，不會自動存。描述不要寫人名、電話。</p>`),
     gStep(3,'指派與儲存', gC(gR(`${gIn('負責單位 生產課 ▾')}${gIn('負責人 作業員 A ▾')}`)+gR(`${gIn('改善期限 2026/11/02',1)}`)+`<div class="gx-s">一般 7 天・限期改善 20 天</div>`) + gR(`${gB('儲存',{dk:1,hl:1,n:1})}${gB('返回清單')}`),
       `<p><b>自動帶入</b>：選了缺失區域，<b>負責單位</b>會自動帶（廠區地圖上這一區設定的負責單位；沒設定就用這一區最近一筆案件的），<b>負責人或說明</b>會帶「常用選項 → 👤 各區域預設負責人」設的人（換區域會跟著換）。新增時<b>巡檢人員</b>帶自己的名字，<b>已通知對象</b>帶「管衛人員：名字」（常用選項 → 🔔 已通知對象設定）。改善情形的<b>改善執行單位</b>、<b>執行人或說明</b>也會自動跟上面的負責單位、負責人一樣。都可以自己再改；下面改過的就不會再被上面蓋掉。</p><p>填負責單位、負責人與<b>改善期限</b>（一般缺失預設 7 天、限期改善缺失預設 20 天）。</p><p>按下方「儲存」${gN(1)}，之後從清單點這筆案件就能繼續填。</p><p class="muted small">左上角的返回按鈕會依你從哪裡點進來而不同：從清單是「← 返回清單」、從廠區地圖是「← 回廠區地圖」、從統計分析是「← 回統計分析」、從稽核紀錄是「← 回稽核紀錄」；存檔、結案後也會回到原本的畫面。</p>`),
     gStep(4,'改善與複查', gC(gR(gIn('如何改善：清除積水並修理排水口'))+gR(`<span class="gx-ph b"></span><span class="gx-s">改善後照片</span>`),'3 實際改善情形') + gC(gR(`${gTag('第 1 次 ✅ 通過','ok')}`)+gR(`${gB('＋ 新增複查紀錄',{dk:1,hl:1,n:1})}`),'4 複查紀錄'),
@@ -4118,20 +4121,41 @@ async function lightbox(list, i, title){
   const urls = await Promise.all(list.map(x => isRef(x) ? phGet(x) : x));
   const old = document.getElementById('lbox'); if(old) old.remove();
   const m = document.createElement('div'); m.className = 'modal lbox'; m.id = 'lbox'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
-  m.innerHTML = `<div class="lbbar"><span id="lbT"></span><button class="lbx" aria-label="關閉" title="關閉（Esc）">✕</button></div>
+  m.innerHTML = `<div class="lbbar"><span id="lbT"></span><span class="lbz"><button class="lbzo" aria-label="縮小" title="縮小（-）">－</button><b id="lbZ">100%</b><button class="lbzi" aria-label="放大" title="放大（+；也可以用滑鼠滾輪、雙擊、手機兩指）">＋</button><button class="lbz0" aria-label="原尺寸" title="回到原本大小（0）">⟲</button><button class="lbx" aria-label="關閉" title="關閉（Esc）">✕</button></span></div>
     <img id="lbImg" alt="">${urls.length>1?`<button class="lbn lbp" aria-label="上一張">‹</button><button class="lbn lbnx" aria-label="下一張">›</button>`:''}`;
   document.body.appendChild(m);
   let k = Math.max(0, Math.min(urls.length-1, i||0));
-  const show = () => { const im = m.querySelector('#lbImg'); im.src = urls[k] || ''; im.alt = `${title||'照片'} ${k+1}`; m.querySelector('#lbT').textContent = `${title||'照片'}　${k+1} / ${urls.length}`; };
+  /* 放大：滾輪（不用按 Ctrl）、雙擊、＋－ 按鈕、手機兩指；放大後可以拖曳移動 */
+  const im0 = m.querySelector('#lbImg'), Z = {z:1, x:0, y:0};
+  const zap = () => { im0.style.transform = Z.z===1 ? '' : `translate(${Z.x}px,${Z.y}px) scale(${Z.z})`; m.classList.toggle('zm', Z.z>1); m.querySelector('#lbZ').textContent = Math.round(Z.z*100)+'%'; };
+  const zoomAt = (z2, px, py) => { z2 = Math.max(1, Math.min(8, z2)); const r = im0.getBoundingClientRect(), bx = r.left - Z.x, by = r.top - Z.y;
+    if(px===undefined){ px = bx + r.width/Z.z/2; py = by + r.height/Z.z/2; }
+    const ux = (px - bx - Z.x)/Z.z, uy = (py - by - Z.y)/Z.z; Z.z = z2; if(z2===1){ Z.x = 0; Z.y = 0; } else { Z.x = px - bx - z2*ux; Z.y = py - by - z2*uy; } zap(); };
+  const zreset = () => { Z.z = 1; Z.x = 0; Z.y = 0; zap(); };
+  m.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Z.z * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX, e.clientY); }, {passive:false});
+  im0.addEventListener('dblclick', e => { e.preventDefault(); zoomAt(Z.z > 1 ? 1 : 2.5, e.clientX, e.clientY); });
+  m.querySelector('.lbzi').onclick = e => { e.stopPropagation(); zoomAt(Z.z*1.5); };
+  m.querySelector('.lbzo').onclick = e => { e.stopPropagation(); zoomAt(Z.z/1.5); };
+  m.querySelector('.lbz0').onclick = e => { e.stopPropagation(); zreset(); };
+  let dr = null, moved = false;
+  im0.addEventListener('mousedown', e => { if(Z.z<=1) return; e.preventDefault(); dr = {x:e.clientX - Z.x, y:e.clientY - Z.y}; moved = false; m.classList.add('drag'); });
+  const mm = e => { if(!dr) return; Z.x = e.clientX - dr.x; Z.y = e.clientY - dr.y; moved = true; zap(); };
+  const mu = () => { if(dr){ dr = null; m.classList.remove('drag'); setTimeout(() => { moved = false; }, 0); } };
+  document.addEventListener('mousemove', mm); document.addEventListener('mouseup', mu);
+  let pin = null;
+  im0.addEventListener('touchstart', e => { if(e.touches.length===2){ const [a,b] = e.touches; pin = {d:Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY), z:Z.z}; } else if(e.touches.length===1 && Z.z>1){ dr = {x:e.touches[0].clientX - Z.x, y:e.touches[0].clientY - Z.y}; } }, {passive:true});
+  im0.addEventListener('touchmove', e => { if(pin && e.touches.length===2){ e.preventDefault(); const [a,b] = e.touches; zoomAt(pin.z * Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY)/pin.d, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2); } else if(dr && e.touches.length===1){ e.preventDefault(); Z.x = e.touches[0].clientX - dr.x; Z.y = e.touches[0].clientY - dr.y; zap(); } }, {passive:false});
+  im0.addEventListener('touchend', e => { if(e.touches.length<2) pin = null; if(!e.touches.length) dr = null; }, {passive:true});
+  const show = () => { zreset(); const im = m.querySelector('#lbImg'); im.src = urls[k] || ''; im.alt = `${title||'照片'} ${k+1}`; m.querySelector('#lbT').textContent = `${title||'照片'}　${k+1} / ${urls.length}`; };
   const go = d => { k = (k + d + urls.length) % urls.length; show(); };
-  const close = () => { m.remove(); document.removeEventListener('keydown', key, true); };
-  const key = e => { if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key==='ArrowLeft' && urls.length>1){ e.preventDefault(); go(-1); } else if(e.key==='ArrowRight' && urls.length>1){ e.preventDefault(); go(1); } };
+  const close = () => { m.remove(); document.removeEventListener('keydown', key, true); document.removeEventListener('mousemove', mm); document.removeEventListener('mouseup', mu); };
+  const key = e => { if(e.key==='+' || e.key==='='){ e.preventDefault(); zoomAt(Z.z*1.5); } else if(e.key==='-'){ e.preventDefault(); zoomAt(Z.z/1.5); } else if(e.key==='0'){ e.preventDefault(); zreset(); } else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key==='ArrowLeft' && urls.length>1){ e.preventDefault(); go(-1); } else if(e.key==='ArrowRight' && urls.length>1){ e.preventDefault(); go(1); } };
   document.addEventListener('keydown', key, true);
-  m.onclick = e => { if(e.target===m || e.target.classList.contains('lbx') || e.target.id==='lbT') close(); };
+  m.onclick = e => { if(moved) return; if(e.target===m || e.target.classList.contains('lbx') || e.target.id==='lbT') close(); };
   const p = m.querySelector('.lbp'), n = m.querySelector('.lbnx'); if(p) p.onclick = e => { e.stopPropagation(); go(-1); }; if(n) n.onclick = e => { e.stopPropagation(); go(1); };
   /* 手機：左右滑動換張 */
   let sx = null; m.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive:true});
-  m.addEventListener('touchend', e => { if(sx==null || urls.length<2) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 50) go(dx<0 ? 1 : -1); sx = null; }, {passive:true});
+  m.addEventListener('touchend', e => { if(sx==null || urls.length<2 || Z.z>1 || e.touches.length) { if(!e.touches.length) sx = null; return; } const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 50) go(dx<0 ? 1 : -1); sx = null; }, {passive:true});
   show(); m.querySelector('.lbx').focus();
 }
 function lbRec(field, i){ if(cur) lightbox(cur[field], i, PH_LABEL[field]); }
