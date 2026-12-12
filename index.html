@@ -711,6 +711,7 @@ main:has(.split){max-width:1320px}
 .ttbl .tml{width:100%;min-width:120px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--card);border:1px solid var(--field);color:var(--ink);cursor:pointer}.mlbox a.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.mlvia{justify-content:flex-end}
 #side .nb{margin-left:auto;background:#c0392b;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;min-width:8px}#side .nb:empty{display:none}
 body.sh-wait #side button[data-v]{display:none}
+body.sh-wait.sh-rd #side button[data-v="quick"],body.sh-wait.sh-rd #side button[data-v="daily"]{display:flex}
 .ldlock{opacity:.85}.ldlock .pzone,.ldlock .phrases,.ldlock .x,.ldlock .combo-btn{display:none}.ldlock h2::after{content:'（只能看）';font-size:13px;font-weight:400;color:#8a7d6a;margin-left:6px}
 </style>
 </head>
@@ -1257,9 +1258,9 @@ const GUIDES = {
     gStep(2,'點地圖選位置', gC(gR(`${gB('一樓',{dk:1})}${gB('二樓')}`)+gR(`<span class="gx-s" style="flex:1">📍 包裝區 › 金檢機</span>${gN(1)}`)),
       `<p>上方切換樓層，<b>點平面圖上的區域</b>就選好區域（變紅色），地圖會<b>自動放大到那一區</b>、出現那一區的<b>位置標籤</b>（按「🔍 看整張」縮回），再點位置（例：金檢機）就連位置一起選${gN(1)}，不點就是整個區域。點不到也可以用下面的選單選。負責單位會自動帶入地圖上這一區設定的單位。</p>`),
     gStep(3,'寫一句、選等級', gC(gR(gIn('地面積水、排水不良（假）',1))+gR(`${gB('一般',{dk:1,hl:1})}${gB('限期改善')}${gB('重大')}`)),
-      `<p>描述寫看到什麼就好（<b>不寫人名</b>），自己選<b>缺失等級</b>；改善期限依等級自動帶（一般、重大 7 天，限期改善 20 天）。發現人預設是你自己。</p><p><b>缺失類別不用選</b>：送出時 AI 依描述判定（只送描述和區域名稱，照片不送給 AI），送出後畫面會顯示判定結果，不對就按「打開這筆」改；缺失單上也會標「🤖 AI 判定」。想自己指定也可以在選單選。網址版沒有 AI，要自己選。</p>`),
+      `<p>描述寫看到什麼就好（<b>不寫人名</b>），自己選<b>缺失等級</b>；改善期限依等級自動帶（一般、重大 7 天，限期改善 20 天）。發現人預設是你自己。</p><p><b>缺失類別不用選、描述口語寫就好</b>：送出時 AI 會判定類別，並把你寫的話改寫成正式的一句話缺失描述（例：「經現場查核，發現…，顯示…未落實，存在…風險。」），直接存進缺失單；你打的原文留在缺失描述下面「快速回報時的原文」。只送描述和區域名稱，照片不送給 AI。送出後畫面會顯示結果，不對就按「打開這筆」改。想自己指定類別也可以在選單選。網址版沒有 AI：要自己選類別，描述照你打的存。</p>`),
     gStep(4,'送出', gC(gR(gB('📤 送出成為缺失',{dk:1,hl:1,n:1}))),
-      `<p>按「📤 送出」${gN(1)}就直接成為正式缺失，缺失清單、地圖、組長通知馬上看得到；畫面會留在快速回報，可以接著回報下一筆。要補原因、風險控制等，按「打開這筆」到缺失單補。</p><p class="muted small">手機可以把工具加到主畫面；網址後面加 <b>#quick</b> 打開就直接是這一頁。</p>`)
+      `<p>按「📤 送出」${gN(1)}就直接成為正式缺失，缺失清單、地圖、組長通知馬上看得到；畫面會留在快速回報，可以接著回報下一筆。要補原因、風險控制等，按「打開這筆」到缺失單補（品研組長沒有「打開這筆」，不對請通知品管人員修改）。</p><p class="muted small">誰能用：管理者、被授權者、品研組長。</p><p class="muted small">手機可以把工具加到主畫面；網址後面加 <b>#quick</b> 打開就直接是這一頁。</p>`)
   ]},
   self: { t:'自主稽核怎麼用（組長、管衛人員）', steps:() => [
     gStep(1,'掃 QR 或選區域', gC(gR(`${gB('🧾 開始自主稽核（8 項）',{dk:1,hl:1,n:1})}`),'打漿區'),
@@ -1293,7 +1294,7 @@ const GUIDES = {
     gStep(2,'指定身分', gC(gR(`${gIn('kista（假）')}${gB('組長',{hl:1,n:1})}${gB('包裝',{hl:1,n:2})}${gB('確定',{dk:1,n:3})}`),'⏳ 等待設定'),
       `<p>同事打開工具一次後，會出現在「⏳ 等待設定」。選身分（被授權者／品管人員／管衛人員／組長／品研組長；被授權者只有管理者能指定）${gN(1)}；組長再選單位${gN(2)}，按「確定」${gN(3)}。請對方重新整理頁面。</p><p>選錯了：在「✅ 已設定」按「重新設定」，對方會回到等待設定，再選一次。</p><p class="muted small">沒被指定的人，打開只會看到「請等管理者設定身分」，什麼都不能按。</p><p>✏️ 「✅ 已設定」的<b>名字</b>可以直接改成公司裡的稱呼（例：王小明）；新增缺失的「巡檢人員」、稽核的「稽核人員」會自動帶這個名字。名字欄位（巡檢人員、稽核人員、複查人員、結案確認人員、日常巡檢的巡檢人員）會先帶自己的名字，可以從清單換人或自己打字；<b>品研組長</b>的日常巡檢巡檢人員固定是自己的名字🔒，不能改。</p><p>📧 在「✅ 已設定」的 <b>Email（通知用）</b>欄填同事的<b>公司信箱</b>（管理者自己的在第一列），填完點旁邊就自動存。沒填 Email 的人不會出現在寄信名單裡。</p>`),
     gStep(3,'各身分能做什麼', gC(gR(`${gB('被授權者')}${gB('品管人員')}${gB('管衛人員')}${gB('組長')}`)),
-      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p class="muted small">📊 統計分析：只有管理者、被授權者看得到。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。看不到統計分析。</p><p><b>管衛人員</b>：看得到各區域的缺失（看不到統計分析）；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。另外有「🧾 自主稽核」：做<b>還沒有組長負責</b>的區域（區域的負責單位沒有對到任何一位組長的單位）；設好該區組長後，那一區就改由組長做。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF），缺失、稽核、地圖、統計都看不到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「📋 我的單位缺失」（打開工具的第一頁）和「🧾 自主稽核」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
+      `<p><b>管理者</b>（你，工具的擁有者）：全部功能。</p><p class="muted small">📊 統計分析：只有管理者、被授權者看得到。</p><p><b>被授權者</b>：跟管理者一樣能匯出、匯入、還原、改地圖與稽核重點、設定人員（不能指定或更改被授權者）；不能改程式。</p><p><b>品管人員</b>：看地圖、做現場稽核、看所有稽核紀錄；不能改地圖、區域、稽核重點。看不到統計分析。</p><p><b>管衛人員</b>：看得到各區域的缺失（看不到統計分析）；缺失只能填「③ 實際改善情形」，不能新增、刪除、複查、結案、還原，只能匯出報表。另外有「🧾 自主稽核」：做<b>還沒有組長負責</b>的區域（區域的負責單位沒有對到任何一位組長的單位）；設好該區組長後，那一區就改由組長做。</p><p><b>品研組長</b>：只能用<b>🌡️ 日常巡檢</b>（填寫、更正、覆核簽核、產出 PDF）和<b>📷 快速回報</b>（拍照回報新缺失，送出後不能再打開修改），缺失清單、稽核、統計都看不到。</p><p class="muted small">📷 快速回報：只有管理者、被授權者、品研組長看得到。</p><p class="muted small">🌡️ 日常巡檢：管理者、被授權者、品管人員、品研組長看得到；組長、管衛人員看不到。</p><p><b>組長</b>：只看到「📋 我的單位缺失」（打開工具的第一頁）和「🧾 自主稽核」：只能做自己單位區域的自主稽核；缺失只看得到負責單位（或改善執行單位）是自己單位的，打開只能填「③ 實際改善情形」，不能新增、刪除、複查、結案。</p><p class="muted small">🔴 這些限制是「畫面上不給按」。Pro 方案的編輯者在權限上仍能改寫工具本身；地圖設定、人員設定開放給被授權者後，平台改成「編輯者都能寫」，一樣是畫面上擋住其他人。</p>`),
     gStep(4,'印 QR、搬舊資料', gC(gR(`${gB('📄 下載全部區域 QR',{dk:1,hl:1,n:1})}`)+gR(`${gB('搬到共用',{n:2})}`)),
       `<p>「📄 下載全部區域 QR」${gN(1)}下載 Word，印出來剪下貼在各區域。只有設好稽核重點的區域會有 QR。</p><p>這台電腦以前的缺失案件、稽核紀錄，各按「搬到共用」${gN(2)}放到共用資料（只要做一次）。</p>`)
   ]},
@@ -1713,6 +1714,7 @@ function renderDetail(){
         <div id="locBox" style="display:contents">${locSelHTML()}</div>
         ${!cur.id && myNameLock() && cur.finder===myName() ? `<div><label class="f">巡檢人員</label><div class="nmlock">${combo('people', cur.finder, 'data-f="finder"', '', true)}${NM_LOCK_TIP}</div></div>` : cfld('people','finder','巡檢人員',{ph:'例：品保 王小明'})}
         ${fld('rawDesc','缺失描述','textarea',{req:1,full:1,rows:4,ph:'例：包裝線輸送帶下方地面有一大片積水和丸子殘渣，當時正在包裝作業中，旁邊有還沒封口的成品。'})}
+        ${r.quickRaw ? `<div class="small muted" style="grid-column:1/-1;margin-top:-6px">📷 快速回報時的原文：${esc(r.quickRaw)}（上面的描述是 AI 改寫的，不對請直接改）</div>` : ''}
         <div class="full desc-guide">
           <div class="dg-t">描述寫到位，請包含這 5 點：</div>
           <div class="dg-list">
@@ -5942,7 +5944,11 @@ async function shBoot(){
   if(rolesOk && SH.owner && SH.uid && (!SH.own || SH.own.id !== SH.uid)){ SH.own = Object.assign({mail:''}, SH.own, {id:SH.uid}); try{ await db.doc('cfg/roles').set({m:SH.roles, own:SH.own, at:Date.now()}); }catch(e){} }
   SH.role = SH.uid ? (SH.roles[SH.uid] || null) : null;
   if(!SH.owner && !SH.role){ if(SH.uid){ try{ await db.doc('req/'+SH.uid).set({at:Date.now()}); }catch(e){} } return 'wait'; }
-  if(!SH.owner && SH.role && SH.role.r==='rd') return 'rd';   /* 品研組長不載入缺失、稽核、地圖 */
+  if(!SH.owner && SH.role && SH.role.r==='rd'){   /* 品研組長：不載入稽核；快速回報要用地圖、常用選項，缺失要載入才能編號（畫面上不顯示缺失） */
+    await shOptsLoad(); if(!(await shMapLoad())) MAPD = loadMap('{}');
+    await new Promise(ok => { let first = true; const t = setTimeout(() => { if(first){ first = false; ok(); } }, 10000);
+      db.collection('case').onSnapshot(s => { shCaseApply(s.docs); if(first){ first = false; clearTimeout(t); ok(); } }, () => { if(first){ first = false; clearTimeout(t); ok(); } }); });
+    return 'rd'; }
   await shOptsLoad();
   try{ shNav(); }catch(e){}   /* 身分一確定就先換左側選單（日常巡檢不用等缺失、稽核載完） */
   /* 地圖設定：擁有者用自己電腦的當正本並自動上傳；其他人讀共用的 */
@@ -6102,7 +6108,9 @@ function shNav(){
 /* 還沒被指定身分的人：什麼都不能用 */
 /* 品研組長：日常巡檢表單（表單上傳後再做），其它功能都不顯示 */
 function shRdPage(){
-  document.body.classList.add('sh-wait');
+  document.body.classList.add('sh-wait', 'sh-rd');
+  const sd = $('#side'), qb = sd && sd.querySelector('button[data-v="quick"]');   /* 品研組長：只有「日常巡檢」「快速回報」 */
+  if(sd && !sd.querySelector('button[data-v="daily"]')) (qb || sd.querySelector('.slab')).insertAdjacentHTML(qb ? 'beforebegin' : 'afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`);
   const side = $('#side'), foot = side && side.querySelector('.sfoot');
   if(foot) foot.innerHTML = `<b>CASEVORAS QUALITY & HYGIENE</b><br>品研組長・共用資料模式<br>v16`;
   $('#app').innerHTML = `<div class="card" style="max-width:560px;margin:40px auto;text-align:center">
@@ -6117,8 +6125,8 @@ function shWaitPage(){
     <p class="muted small">${SH.uid?'已通知管理者你打開過這一頁。':'⚠ 工具認不出你的帳號，請確認已用受邀的帳號登入 claude.ai。'}</p></div>`;
 }
 
-/* ---------- 📷 快速回報缺失：拍照 → 點地圖選位置 → 一句描述 → 送出就成為正式缺失（管理者、被授權者、品管人員） ---------- */
-const canQuick = () => !SH.on || SH.owner || isAuth() || !!(SH.role && SH.role.r==='qa');
+/* ---------- 📷 快速回報缺失：拍照 → 點地圖選位置 → 一句描述 → 送出就成為正式缺失（管理者、被授權者、品研組長；擁有者 2026-12-12 指定） ---------- */
+const canQuick = () => !SH.on || SH.owner || isAuth() || isRd();
 const QK = { photos:[], mapId:'', areaId:'', locId:'', desc:'', defType:'', category:'general', finder:'', last:'' };
 async function showQuick(){
   if(!canQuick()) return;
@@ -6151,7 +6159,7 @@ function renderQuick(){
   $('#app').innerHTML = `<div id="qkPage">
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>📷 快速回報缺失</h1><span class="muted">拍照、點地圖、寫一句，送出就成為正式缺失</span></div>${SH.on?'<span class="lbadge">● 共用資料模式</span>':''}</div></div>
     ${guideBox('quick')}
-    ${QK.last && records.some(r=>r.id===QK.last) ? `<div class="notice ok">✅ 已送出 <b>${esc(QK.last)}</b>　<button class="lite" onclick="openRecord('${esc(QK.last)}')">打開這筆</button>${QK.lastAI ? `<div class="small">🤖 AI 判定類別：<b>${esc(typeName(QK.lastAI.t))}</b>${QK.lastAI.why?'（'+esc(QK.lastAI.why)+'）':''}　不對的話按「打開這筆」改。</div>` : ''}</div>` : ''}
+    ${QK.last && records.some(r=>r.id===QK.last) ? `<div class="notice ok">✅ 已送出 <b>${esc(QK.last)}</b>　${isRd() ? '' : `<button class="lite" onclick="openRecord('${esc(QK.last)}')">打開這筆</button>`}${QK.lastAI && QK.lastAI.t ? `<div class="small">🤖 AI 判定類別：<b>${esc(typeName(QK.lastAI.t))}</b>${QK.lastAI.why?'（'+esc(QK.lastAI.why)+'）':''}</div>` : ''}${QK.lastAI && QK.lastAI.fact ? `<div class="small">🤖 缺失描述：${esc(QK.lastAI.fact)}</div>` : ''}${QK.lastAI && (QK.lastAI.t||QK.lastAI.fact) ? `<div class="small muted">${isRd() ? '不對的話請通知品管人員修改。' : '不對的話按「打開這筆」改。'}</div>` : ''}</div>` : ''}
     <div class="card qksec"><div class="qkh">① 照片 <span class="muted small">（${QK.photos.length}/10）</span></div>
       <div class="qkph">${QK.photos.map((p,i)=>`<div class="ph"><img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="照片${i+1}" onclick="lightbox(QK.photos,${i},'快速回報照片')"><button type="button" class="x" onclick="qkPhDel(${i})" title="刪除這張">✕</button></div>`).join('')}</div>
       <div class="row qkbtns"><button class="primary" onclick="$('#qkCam').click()">📸 拍照</button><input type="file" id="qkCam" accept="image/*" capture="environment" hidden onchange="qkPhAdd(this)"><button onclick="$('#qkPick').click()">🖼 從相簿選</button><input type="file" id="qkPick" accept="image/*" multiple hidden onchange="qkPhAdd(this)"></div>
@@ -6181,17 +6189,25 @@ async function qkPhAdd(inp){ const files = [...inp.files].filter(f=>/^image\//.t
 function qkPhDel(i){ QK.photos.splice(i,1); const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
 /* 快速回報：送出時由 AI 判定缺失類別（擁有者 2026-12-12 指定；只送描述與區域名稱，不送照片、不寫人名；等級由品管自己選） */
 let qkBusy = false;
-async function qkAIType(a, desc){
+async function qkAIType(a, desc, fixed){
   let sample = null;
   try{ sample = (typeof claude!=='undefined' && claude && claude.use) ? await claude.use('sample') : null; }catch(e){}
   if(!sample) return {err:'這個版本沒有 AI 判定（只有 claude.ai 版有）。'};
-  const q = `你是食品工廠衛生稽核助手。請判斷下面這筆衛生缺失的「缺失類別」。只根據提供的文字，不要推測。\n${AI_TYPE_RULES}\n缺失類別（後面是分類範圍）：\n${TYPES.map(t=>t[0]+' '+t[1]+'：'+t[2]).join('\n')}\n\n【缺失區域】${a.name}\n【缺失描述】${desc}\n\n只輸出 JSON，不要任何其他文字：{"type":"類別編號，例如 07","why":"15 字以內的理由"}`;
+  const q = `你是食品工廠衛生稽核助手。請替下面這筆衛生缺失${fixed?'':'判斷「缺失類別」，並'}把現場口語描述改寫成正式的「缺失描述」。只根據提供的文字，不可捏造或推測未提供的事實（原因、數量、日期、產品名稱），不寫人名。
+缺失描述規則：專業、客觀、精簡，像正式的稽核缺失單，只寫一句話，整段只有一個句號（放在最後）：以「經現場查核，發現……」開頭寫在哪個區域發現什麼狀況，接「顯示……未落實」點出管理面問題，最後「存在……風險。」結尾；不寫改善要求，不寫日期。
+範例：「經現場查核，發現丸子於製程作業期間大量掉落地面，顯示產品防護及製程作業衛生管理未落實，存在產品污染風險。」
+${fixed ? '【缺失類別（品管已選定）】'+typeName(fixed) : AI_TYPE_RULES+'\n缺失類別（後面是分類範圍）：\n'+TYPES.map(t=>t[0]+' '+t[1]+'：'+t[2]).join('\n')}
+
+【缺失區域】${a.name}
+【現場口語描述】${desc}
+
+只輸出 JSON，不要任何其他文字：{"type":"類別編號，例如 07","why":"15 字以內的類別理由","fact":"正式缺失描述（一句話）"}`;
   try{
     const res = await sample(q, {cache:false, modelTier:'quick'});
     const j = JSON.parse(res.text.replace(/```json|```/g,'').trim().replace(/^[^{]*/,'').replace(/[^}]*$/,''));
-    const t = String(j.type||'').replace(/\D/g,'').padStart(2,'0').slice(0,2);
+    const t = fixed || String(j.type||'').replace(/\D/g,'').padStart(2,'0').slice(0,2);
     if(!TYPES.some(x=>x[0]===t)) return {err:'AI 沒有給出正確的類別。'};
-    return {t, why:String(j.why||'').slice(0,40)};
+    return {t, why: fixed ? '' : String(j.why||'').slice(0,40), fact: aiOneSentence(j.fact||'').slice(0,300)};
   }catch(e){ return {err: e && e.code==='not_granted' ? '你沒有允許使用 AI，所以無法自動判定類別。' : 'AI 判定失敗（'+((e&&(e.message||e.code))||'格式錯誤')+'）。'}; }
 }
 async function qkSend(){
@@ -6201,13 +6217,14 @@ async function qkSend(){
   if(miss.length){ say('請先填：' + miss.join('、')); return; }
   if(PII_RE.test(QK.desc + ' ' + QK.finder)){ say('描述裡好像有電話或身分證字號，請先刪掉再送出。'); return; }
   if(!QK.photos.length && !(await ask('沒有照片，確定要送出嗎？'))) return;
-  let type = QK.defType, ai = null;
-  if(!type){ if(qkBusy) return; qkBusy = true; const go = $('#qkGo'); if(go){ go.disabled = true; go.textContent = '🤖 AI 判定類別中…'; }
-    ai = await qkAIType(a, QK.desc.trim()); qkBusy = false; if(go){ go.disabled = false; go.textContent = '📤 送出成為缺失'; }
-    if(!ai.t){ say(ai.err + '\n請在「缺失類別」自己選一個，再按送出。'); return; }
-    type = ai.t; }
-  const r = Object.assign(blankRecord(), { area:a.name, areaId:a.id, locId:QK.locId||'', rawDesc:QK.desc.trim(), defType:type, category:QK.category, photos:QK.photos.slice(), finder:QK.finder.trim() });
-  if(ai) r.aiType = ai.why || '1';   /* 類別是 AI 判定的，缺失單上會提醒確認 */
+  /* AI 判定類別（沒自己選時），並把口語描述改寫成正式的一句話（擁有者 2026-12-12 指定：直接取代，原文留在 quickRaw） */
+  if(qkBusy) return; qkBusy = true; const go = $('#qkGo'); if(go){ go.disabled = true; go.textContent = '🤖 AI 整理中…'; }
+  const ai = await qkAIType(a, QK.desc.trim(), QK.defType); qkBusy = false; if(go){ go.disabled = false; go.textContent = '📤 送出成為缺失'; }
+  if(!ai.t && !QK.defType){ say(ai.err + '\n請在「缺失類別」自己選一個，再按送出（描述會照你打的存）。'); return; }
+  const type = QK.defType || ai.t, raw = QK.desc.trim(), fact = ai.fact || '';
+  const r = Object.assign(blankRecord(), { area:a.name, areaId:a.id, locId:QK.locId||'', rawDesc:fact || raw, defType:type, category:QK.category, photos:QK.photos.slice(), finder:QK.finder.trim() });
+  if(!QK.defType) r.aiType = ai.why || '1';   /* 類別是 AI 判定的，缺失單上會提醒確認 */
+  if(fact) r.quickRaw = raw;
   r.deadline = addDays(r.foundDate, dlDays(r.category));
   r.notifyTarget = notifyDefault(); r.ownerNote = areaOwnerDefault(r.area); r.ownerDept = areaDeptDefault(r.area) || a.unit || '';
   r.improveDept = r.ownerDept; r.improveNote = r.ownerNote; r.quick = true;
@@ -6216,7 +6233,7 @@ async function qkSend(){
   const back = records.slice(); records.push(r);
   if(!persist()){ records = back; say('送出失敗，請再試一次。'); return; }
   try{ localStorage.setItem(KEY+'_qkFinder', QK.finder); }catch(e){}
-  QK.last = r.id; QK.lastAI = ai ? {t:type, why:ai.why} : null; QK.photos = []; QK.desc = ''; QK.locId = ''; QK.defType = '';   /* 區域、等級留著，連續回報同一區比較快；類別每筆重新判定 */
+  QK.last = r.id; QK.lastAI = {t:r.aiType ? type : '', why:ai.why||'', fact}; QK.photos = []; QK.desc = ''; QK.locId = ''; QK.defType = '';   /* 區域、等級留著，連續回報同一區比較快；類別每筆重新判定 */
   flash('已送出 ' + r.id); renderQuick(); window.scrollTo(0,0);
 }
 
@@ -7293,7 +7310,7 @@ async function dfExport(){
   }
   const sh = await shBoot();
   if(sh==='wait'){ shWaitPage(); return; }
-  if(sh==='rd'){ shRdPage(); showDaily(); return; }
+  if(sh==='rd'){ shRdPage(); if(location.hash==='#quick') showQuick(); else showDaily(); return; }
   if(SH.on){ shNav(); shRO(); }
   else { const lb = document.querySelector('#side button[data-v="list"]'); if(lb && !document.querySelector('#side button[data-v="daily"]')) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
   if($('#dfPage')) return;   /* 載入時已經先點進日常巡檢，就留在那裡 */
