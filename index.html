@@ -206,6 +206,14 @@ body.wide main{max-width:none}
 .ar-btns button{padding:6px 12px}.ar-btns button.on.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.ar-btns button.on.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
 .ar-btns button.on.warn{background:var(--warn);color:#fff;border-color:var(--warn)}.ar-btns button.on.muted{background:#6b7280;color:#fff;border-color:#6b7280}
 .arow textarea{margin-top:4px}
+.qksec{padding:12px}.qkh{font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.qksel{font-weight:400}.qkph{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.qkph .ph{position:relative}.qkph img{width:84px;height:84px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in}.qkph .x{position:absolute;top:2px;right:2px;padding:0 6px;font-size:12px;line-height:20px;min-height:0}
+.qkbtns button{font-size:16px;padding:10px 16px}.qktabs{margin-bottom:6px}.qktabs button.on{background:#16213a;color:#fff;border-color:#16213a}
+.qkmap{position:relative;width:100%;max-width:1100px;line-height:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.qkin{position:relative;transform-origin:0 0;transition:transform .25s}.qkmap img{width:100%;height:auto;display:block}.qkmap svg{position:absolute;inset:0;width:100%;height:100%}
+.qkmap polygon,.qkmap rect{fill:rgba(184,149,90,.08);stroke:rgba(22,33,58,.45);stroke-width:.25;vector-effect:non-scaling-stroke;cursor:pointer}.qkmap polygon.on,.qkmap rect.on{fill:rgba(214,64,52,.28);stroke:#c0392b;stroke-width:2}
+.qkal{position:absolute;transform:translate(2px,2px) scale(var(--is,1));transform-origin:0 0;font-size:10px;line-height:1.3;padding:1px 4px;border-radius:4px;background:rgba(255,255,255,.85);color:#333;cursor:pointer;white-space:nowrap}.qkal.on{background:#c0392b;color:#fff}
+.qkl{position:absolute;transform:translate(-50%,-50%) scale(var(--is,1));font-size:12px;line-height:1.4;padding:1px 6px;border-radius:10px;background:#16213a;color:#fff;cursor:pointer;white-space:nowrap;border:1px solid #fff}.qkl.on{background:#c0392b;box-shadow:0 0 0 2px #fff,0 0 0 4px #c0392b}
+.qkdd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.qkg{display:grid;gap:10px;margin-top:8px}.qkcat{display:flex;gap:6px;flex-wrap:wrap}.qkcat button{flex:1 1 auto}.qkcat button.on{background:#16213a;color:#fff;border-color:#16213a}.qkcat button.on.c-major{background:#c0392b;border-color:#c0392b}
+.qkgo{width:100%;font-size:18px;padding:14px;margin:8px 0 24px}#qkPage textarea{width:100%;box-sizing:border-box}
 .ar-sec{margin-top:6px;font-size:13.5px;line-height:1.6;color:#4a4f5c}.ar-lb{font-weight:700;color:#2b3040;font-size:12.5px}.apts .pt{display:grid;grid-template-columns:2em 1fr;column-gap:2px}.apts .pn{text-align:right;padding-right:2px;font-variant-numeric:tabular-nums}.ar-res{margin-top:6px}.ar-res .ok{color:var(--ok)}.ar-res .bad{color:var(--bad)}.ar-res .warn{color:var(--warn)}
 .mpin.warn3::after{content:'⚠';position:absolute;top:-11px;right:-11px;width:18px;height:18px;border-radius:50%;background:#fff4e0;color:#b45309;font-size:12px;line-height:18px;text-align:center;border:1px solid #f0c27b;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .mpin.warn3{animation:mwarn 1.6s ease-in-out infinite}@keyframes mwarn{0%,100%{box-shadow:0 0 0 0 rgba(180,35,24,.55)}50%{box-shadow:0 0 0 7px rgba(180,35,24,0)}}
@@ -715,6 +723,7 @@ body.sh-wait #side button[data-v]{display:none}
     <div class="sbrand"><img id="sbLogo" alt="Casevoras 標誌" width="44" height="44"><div><div class="sbn">Casevoras</div><div class="sbs">FOOD QUALITY TOOLS</div></div></div>
     <div class="slab">工作台 WORKSPACE</div>
     <button data-v="list" onclick="showList()"><span class="ic">📋</span>缺失清單</button>
+    <button data-v="quick" onclick="showQuick()"><span class="ic">📷</span>快速回報</button>
     <button data-v="stats" onclick="showStats()"><span class="ic">📊</span>統計分析</button>
     <button data-v="map" onclick="showMap()"><span class="ic">🗺️</span>廠區地圖</button>
     <button data-v="trash" onclick="showTrash()"><span class="ic">🗑️</span>最近刪除</button>
@@ -1241,6 +1250,16 @@ const gC = (inner, title) => `<div class="gx-c">${title?`<div class="gx-t">${tit
 const gR = inner => `<div class="gx-row">${inner}</div>`;
 const gStep = (n, t, mock, body) => `<div class="mg-step"><div class="gx">${mock}</div><div class="mg-txt"><div class="mg-h"><span class="no">${n}</span>${t}</div>${body}</div></div>`;
 const GUIDES = {
+  quick: { t:'快速回報缺失怎麼用', steps:() => [
+    gStep(1,'拍照', gC(gR(`${gB('📸 拍照',{dk:1,hl:1,n:1})}${gB('🖼 從相簿選')}`)),
+      `<p>手機按「📸 拍照」${gN(1)}直接開相機，可以連拍好幾張（最多 10 張）；也可以從相簿選。拍錯按照片右上角 ✕。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
+    gStep(2,'點地圖選位置', gC(gR(`${gB('一樓',{dk:1})}${gB('二樓')}`)+gR(`<span class="gx-s" style="flex:1">📍 包裝區 › 金檢機</span>${gN(1)}`)),
+      `<p>上方切換樓層，<b>點平面圖上的區域</b>就選好區域（變紅色），地圖會<b>自動放大到那一區</b>、出現那一區的<b>位置標籤</b>（按「🔍 看整張」縮回），再點位置（例：金檢機）就連位置一起選${gN(1)}，不點就是整個區域。點不到也可以用下面的選單選。負責單位會自動帶入地圖上這一區設定的單位。</p>`),
+    gStep(3,'寫一句、選類別和等級', gC(gR(gIn('地面積水、排水不良（假）',1))+gR(`${gB('一般',{dk:1,hl:1})}${gB('限期改善')}${gB('重大')}`)),
+      `<p>描述寫看到什麼就好（<b>不寫人名</b>），選<b>缺失類別</b>和<b>等級</b>；改善期限依等級自動帶（一般、重大 7 天，限期改善 20 天）。發現人預設是你自己。</p>`),
+    gStep(4,'送出', gC(gR(gB('📤 送出成為缺失',{dk:1,hl:1,n:1}))),
+      `<p>按「📤 送出」${gN(1)}就直接成為正式缺失，缺失清單、地圖、組長通知馬上看得到；畫面會留在快速回報，可以接著回報下一筆。要補原因、風險控制等，按「打開這筆」到缺失單補。</p><p class="muted small">手機可以把工具加到主畫面；網址後面加 <b>#quick</b> 打開就直接是這一頁。</p>`)
+  ]},
   self: { t:'自主稽核怎麼用（組長、管衛人員）', steps:() => [
     gStep(1,'掃 QR 或選區域', gC(gR(`${gB('🧾 開始自主稽核（8 項）',{dk:1,hl:1,n:1})}`),'打漿區'),
       `<p>用手機掃貼在區域的 <b>QR</b>，會直接打開那一區的自主稽核；或在這一頁找到區域，按「🧾 開始自主稽核」${gN(1)}。</p><p class="muted small">組長：只會列出負責單位是你單位的區域；其他單位的區域不能做。<br>管衛人員：只會列出<b>還沒有組長負責</b>的區域（管理者在人員設定加了那一區的組長後，就改由組長做）。</p>`),
@@ -6068,6 +6087,7 @@ function shNav(){
     if(!side.querySelector('button[data-v="self"]')) side.querySelector('button[data-v="list"]').insertAdjacentHTML('afterend', `<button data-v="self" onclick="showLead()"><span class="ic">🧾</span>自主稽核</button>`);
   }
   if(noStats()){ const sb = side.querySelector('button[data-v="stats"]'); if(sb) sb.remove(); }
+  if(!canQuick()){ const qb = side.querySelector('button[data-v="quick"]'); if(qb) qb.remove(); }
   if(canDaily() && !isRd() && !side.querySelector('button[data-v="daily"]')){ const lb = side.querySelector('button[data-v="list"]'); if(lb) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
   if(isMgr() && !$('#teamBtn')){ const o = side.querySelector('button[data-v="opts"]'); o.insertAdjacentHTML('afterend', `<button data-v="team" id="teamBtn" onclick="showTeam()"><span class="ic">👥</span>人員設定<b class="nb"></b></button>`); shBadge(); }
   document.body.classList.toggle('sh-ro', !canSet());
@@ -6089,6 +6109,86 @@ function shWaitPage(){
     <div style="font-size:44px">👋</div><h1 style="margin:6px 0">你好${SH.name?'，'+esc(SH.name):''}</h1>
     <p>這是公司內部的品質衛生管理工具。<br><b>請等管理者幫你設定身分（品管人員、管衛人員或組長）</b>，設定好之後重新整理這一頁就能使用。</p>
     <p class="muted small">${SH.uid?'已通知管理者你打開過這一頁。':'⚠ 工具認不出你的帳號，請確認已用受邀的帳號登入 claude.ai。'}</p></div>`;
+}
+
+/* ---------- 📷 快速回報缺失：拍照 → 點地圖選位置 → 一句描述 → 送出就成為正式缺失（管理者、被授權者、品管人員） ---------- */
+const canQuick = () => !SH.on || SH.owner || isAuth() || !!(SH.role && SH.role.r==='qa');
+const QK = { photos:[], mapId:'', areaId:'', locId:'', desc:'', defType:'', category:'general', finder:'', last:'' };
+async function showQuick(){
+  if(!canQuick()) return;
+  if(dirty && !(await ask('有尚未儲存的修改，確定要離開嗎？'))) return;
+  cur = null; dirty = false; AUD = null;
+  if(!QK.finder){ let f = ''; try{ f = localStorage.getItem(KEY+'_qkFinder')||''; }catch(e){} QK.finder = (SH.on && myName()) || f; }
+  if(!QK.mapId || !MAPD.maps.some(m=>m.id===QK.mapId)) QK.mapId = (MAPD.maps[0]||{}).id || '';
+  renderQuick(); window.scrollTo(0,0);
+}
+function qkArea(){ return areaById(QK.areaId); }
+function qkMapHTML(){
+  const m = MAPD.maps.find(x=>x.id===QK.mapId); if(!m) return `<div class="notice info small">還沒有廠區地圖，請用下面的選單選區域。</div>`;
+  const as = mapAreas(m.id).slice().sort((a,b)=>(b.w*b.h)-(a.w*a.h));   /* 大的先畫，小的疊在上面比較好點 */
+  const shape = a => { const on = a.id===QK.areaId ? 'on' : ''; return a.pts ? `<polygon class="${on}" data-qa="${a.id}" points="${ptsAttr(a.pts)}"/>` : `<rect class="${on}" data-qa="${a.id}" x="${a.x*100}" y="${a.y*100}" width="${a.w*100}" height="${a.h*100}"/>`; };
+  const locs = QK.areaId ? MAPD.locs.filter(l => l.areaId===QK.areaId) : [];   /* 先點區域，才出現那一區的位置，手機上比較不擠 */
+  /* 選了區域就放大到那一區（位置標籤才不會擠在一起）；按「看整張」縮回 */
+  const sa = areaById(QK.areaId), zm = QK.zoom && sa && sa.mapId===m.id;
+  let tf = '', inv = 1;
+  if(zm){ const pad = 0.04, bx = Math.max(0, sa.x-pad), by = Math.max(0, sa.y-pad), bw = Math.min(1-bx, sa.w+pad*2), bh = Math.min(1-by, sa.h+pad*2), k = Math.max(1, Math.min(5, 1/bw, 1/bh));
+    const tx = Math.min(Math.max(0, bx + bw/2 - 0.5/k), 1 - 1/k), ty = Math.min(Math.max(0, by + bh/2 - 0.5/k), 1 - 1/k);
+    tf = `transform:scale(${k}) translate(${-tx*100}%,${-ty*100}%)`; inv = 1/k; }
+  return `${zm ? `<div class="row" style="margin-bottom:6px"><button class="lite" onclick="QK.zoom=false;renderQuick()">🔍 看整張</button><span class="small muted">已放大到「${esc(sa.name)}」，點位置標籤選位置</span></div>` : ''}<div class="qkmap"><div class="qkin" style="${tf};--is:${inv}"><img id="qkImg" alt="${esc(m.name)}" draggable="false"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${as.map(shape).join('')}</svg>
+    ${as.map(a => { const p = a.pts ? a.pts[0] : [a.x, a.y]; return `<span class="qkal ${a.id===QK.areaId?'on':''}" data-qa="${a.id}" style="left:${p[0]*100}%;top:${p[1]*100}%">${esc(a.name)}</span>`; }).join('')}
+    ${locs.map(l => `<span class="qkl ${l.id===QK.locId?'on':''}" data-ql="${l.id}" style="left:${l.x*100}%;top:${l.y*100}%">${esc(l.code||l.name)}</span>`).join('')}</div></div>`;
+}
+function renderQuick(){
+  setSide('quick');
+  const a = qkArea(), l = locById(QK.locId), ls = a ? mapAreaLocs(a.id) : [];
+  const areaOpts = MAPD.maps.map(m => { const as = mapAreas(m.id); return as.length ? `<optgroup label="${esc(m.name)}">${as.map(x=>`<option value="${x.id}" ${x.id===QK.areaId?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  $('#app').innerHTML = `<div id="qkPage">
+    <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>📷 快速回報缺失</h1><span class="muted">拍照、點地圖、寫一句，送出就成為正式缺失</span></div>${SH.on?'<span class="lbadge">● 共用資料模式</span>':''}</div></div>
+    ${guideBox('quick')}
+    ${QK.last && records.some(r=>r.id===QK.last) ? `<div class="notice ok">✅ 已送出 <b>${esc(QK.last)}</b>　<button class="lite" onclick="openRecord('${esc(QK.last)}')">打開這筆</button></div>` : ''}
+    <div class="card qksec"><div class="qkh">① 照片 <span class="muted small">（${QK.photos.length}/10）</span></div>
+      <div class="qkph">${QK.photos.map((p,i)=>`<div class="ph"><img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="照片${i+1}" onclick="lightbox(QK.photos,${i},'快速回報照片')"><button type="button" class="x" onclick="qkPhDel(${i})" title="刪除這張">✕</button></div>`).join('')}</div>
+      <div class="row qkbtns"><button class="primary" onclick="$('#qkCam').click()">📸 拍照</button><input type="file" id="qkCam" accept="image/*" capture="environment" hidden onchange="qkPhAdd(this)"><button onclick="$('#qkPick').click()">🖼 從相簿選</button><input type="file" id="qkPick" accept="image/*" multiple hidden onchange="qkPhAdd(this)"></div></div>
+    <div class="card qksec"><div class="qkh">② 地點 <span class="qksel">${a ? `📍 <b>${esc(a.name)}</b>${l?' › '+esc((l.code+' '+(l.name||'')).trim()):''}` : '<span class="muted">點平面圖上的區域或位置</span>'}</span></div>
+      ${MAPD.maps.length>1 ? `<div class="row qktabs">${MAPD.maps.map(m=>`<button class="${m.id===QK.mapId?'on':''}" onclick="QK.mapId='${m.id}';renderQuick()">${esc(m.name)}</button>`).join('')}</div>` : ''}
+      ${qkMapHTML()}
+      <div class="qkdd"><select id="qkA" onchange="qkPickArea(this.value,'')"><option value="">（用選單選區域）</option>${areaOpts}</select>
+        <select id="qkL" onchange="qkPickArea(QK.areaId,this.value)" ${ls.length?'':'disabled'}><option value="">整個區域</option>${ls.map(x=>`<option value="${x.id}" ${x.id===QK.locId?'selected':''}>${esc((x.code+' '+(x.name||'')).trim())}</option>`).join('')}</select></div>
+      ${a && a.unit ? `<div class="small muted">負責單位：${esc(a.unit)}（自動帶入）</div>` : ''}</div>
+    <div class="card qksec"><div class="qkh">③ 描述</div>
+      <textarea id="qkD" rows="2" placeholder="看到什麼、在哪裡（不寫人名）。例：地面積水、排水不良" oninput="QK.desc=this.value">${esc(QK.desc)}</textarea>
+      <div class="qkg"><div><label class="f req">缺失類別</label><select id="qkT" onchange="QK.defType=this.value"><option value="">請選擇</option>${TYPES.map(([k,n])=>`<option value="${k}" ${k===QK.defType?'selected':''}>${k} ${esc(n)}</option>`).join('')}</select></div>
+        <div><label class="f req">缺失等級</label><div class="qkcat">${Object.entries(CAT).map(([k,t])=>`<button class="${k===QK.category?'on':''} c-${k}" onclick="QK.category='${k}';document.querySelectorAll('.qkcat button').forEach(b=>b.classList.toggle('on',b===this))">${esc(t.replace(/（.*$/,''))}</button>`).join('')}</div></div>
+        <div><label class="f">發現人</label><input type="text" id="qkF" value="${esc(QK.finder)}" oninput="QK.finder=this.value"></div></div></div>
+    <button class="primary qkgo" onclick="qkSend()">📤 送出成為缺失</button>
+  </div>`;
+  hydrate($('#qkPage'));
+  const m = MAPD.maps.find(x=>x.id===QK.mapId); if(m) phGet(m.img).then(u => { const im = $('#qkImg'); if(im) im.src = u || ''; });
+  const mp = document.querySelector('#qkPage .qkmap'); if(mp) mp.onclick = e => { const t = e.target.closest('[data-ql],[data-qa]'); if(!t) return;
+    if(t.dataset.ql){ const lo = locById(t.dataset.ql); if(lo) qkPickArea(lo.areaId, lo.id); } else qkPickArea(t.dataset.qa, ''); };
+}
+function qkPickArea(aid, lid){ if(aid && aid!==QK.areaId) QK.zoom = true; if(!aid) QK.zoom = false; QK.areaId = aid || ''; QK.locId = aid ? (lid||'') : ''; const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
+async function qkPhAdd(inp){ const files = [...inp.files].filter(f=>/^image\//.test(f.type)); inp.value = '';
+  for(const f of files){ if(QK.photos.length>=10){ say('最多 10 張。'); break; } const id = await auditImg(f); if(id) QK.photos.push(id); }
+  const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
+function qkPhDel(i){ QK.photos.splice(i,1); const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
+async function qkSend(){
+  const a = qkArea(), miss = [];
+  QK.desc = ($('#qkD')||{}).value || QK.desc; QK.finder = ($('#qkF')||{}).value || QK.finder;
+  if(!a) miss.push('地點（區域）'); if(!QK.desc.trim()) miss.push('描述'); if(!QK.defType) miss.push('缺失類別'); if(!QK.category) miss.push('缺失等級');
+  if(miss.length){ say('請先填：' + miss.join('、')); return; }
+  if(!QK.photos.length && !(await ask('沒有照片，確定要送出嗎？'))) return;
+  const r = Object.assign(blankRecord(), { area:a.name, areaId:a.id, locId:QK.locId||'', rawDesc:QK.desc.trim(), defType:QK.defType, category:QK.category, photos:QK.photos.slice(), finder:QK.finder.trim() });
+  r.deadline = addDays(r.foundDate, dlDays(r.category));
+  r.notifyTarget = notifyDefault(); r.ownerNote = areaOwnerDefault(r.area); r.ownerDept = areaDeptDefault(r.area) || a.unit || '';
+  r.improveDept = r.ownerDept; r.improveNote = r.ownerNote; r.quick = true;
+  if(SH.on){ r.crAt = Date.now(); r.crBy = SH.uid; }
+  r.id = genId(); r.createdAt = r.updatedAt = new Date().toLocaleString('zh-TW');
+  const back = records.slice(); records.push(r);
+  if(!persist()){ records = back; say('送出失敗，請再試一次。'); return; }
+  try{ localStorage.setItem(KEY+'_qkFinder', QK.finder); }catch(e){}
+  QK.last = r.id; QK.photos = []; QK.desc = ''; QK.locId = '';   /* 區域、類別、等級留著，連續回報同一區比較快 */
+  flash('已送出 ' + r.id); renderQuick(); window.scrollTo(0,0);
 }
 
 /* ---------- 組長：🧾 自主稽核 ---------- */
@@ -7167,6 +7267,7 @@ async function dfExport(){
   if(SH.on){ shNav(); shRO(); }
   else { const lb = document.querySelector('#side button[data-v="list"]'); if(lb && !document.querySelector('#side button[data-v="daily"]')) lb.insertAdjacentHTML('afterend', `<button data-v="daily" onclick="showDaily()"><span class="ic">🌡️</span>日常巡檢</button>`); }
   if($('#dfPage')) return;   /* 載入時已經先點進日常巡檢，就留在那裡 */
+  if(location.hash==='#quick' && canQuick()){ showQuick(); return; }
   const hm = /^#self-([A-Za-z0-9]+)$/.exec(location.hash||'');
   if(hm && SH.on && areaById(hm[1]) && itemsOf(hm[1]).length){ if(!isSelfAud() || leadAreas().mine.some(a=>a.id===hm[1])){ selfStart(hm[1]); return; } showLead(); say(isHyg() ? '這個區域有組長負責，由組長做自主稽核；你負責的是沒有組長的區域。' : '這個 QR 是其他單位的區域，請掃你負責區域的 QR。'); return; }
   if(isLead()){ showList(); return; }   /* 2026-12-10：組長先看「我的單位缺失」，自主稽核放第二 */
