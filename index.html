@@ -17,6 +17,7 @@
   --bad:#b42318; --bad-soft:#fdecea; --ok:#167a3e; --ok-soft:#e6f5ec; --info:#1d4f91; --info-soft:#e8f0fb;
 }
 *{box-sizing:border-box}
+html,body{overflow-anchor:none}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.65}
 header.topbar{background:var(--brand);color:#fffdf8;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:50;transition:box-shadow .2s}
 /* 往下捲動時，標題列縮小並固定在最上方 */
@@ -1252,11 +1253,11 @@ const gStep = (n, t, mock, body) => `<div class="mg-step"><div class="gx">${mock
 const GUIDES = {
   quick: { t:'快速回報缺失怎麼用', steps:() => [
     gStep(1,'拍照', gC(gR(`${gB('📸 拍照',{dk:1,hl:1,n:1})}${gB('🖼 從相簿選')}`)),
-      `<p>手機按「📸 拍照」${gN(1)}直接開相機，可以連拍好幾張（最多 10 張）；也可以從相簿選。拍錯按照片右上角 ✕。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
+      `<p>手機按「📸 拍照」${gN(1)}直接開相機，可以連拍好幾張（最多 10 張）；也可以從相簿選。拍錯按照片右上角 ✕。</p><p>在 <b>Claude App</b> 裡按「拍照」可能只會跳出相簿（App 的限制）：先用手機相機拍，再按「從相簿選」；或用手機瀏覽器打開 claude.ai 的這個工具，「拍照」就會直接開相機。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
     gStep(2,'點地圖選位置', gC(gR(`${gB('一樓',{dk:1})}${gB('二樓')}`)+gR(`<span class="gx-s" style="flex:1">📍 包裝區 › 金檢機</span>${gN(1)}`)),
       `<p>上方切換樓層，<b>點平面圖上的區域</b>就選好區域（變紅色），地圖會<b>自動放大到那一區</b>、出現那一區的<b>位置標籤</b>（按「🔍 看整張」縮回），再點位置（例：金檢機）就連位置一起選${gN(1)}，不點就是整個區域。點不到也可以用下面的選單選。負責單位會自動帶入地圖上這一區設定的單位。</p>`),
-    gStep(3,'寫一句、選類別和等級', gC(gR(gIn('地面積水、排水不良（假）',1))+gR(`${gB('一般',{dk:1,hl:1})}${gB('限期改善')}${gB('重大')}`)),
-      `<p>描述寫看到什麼就好（<b>不寫人名</b>），選<b>缺失類別</b>和<b>等級</b>；改善期限依等級自動帶（一般、重大 7 天，限期改善 20 天）。發現人預設是你自己。</p>`),
+    gStep(3,'寫一句、選等級', gC(gR(gIn('地面積水、排水不良（假）',1))+gR(`${gB('一般',{dk:1,hl:1})}${gB('限期改善')}${gB('重大')}`)),
+      `<p>描述寫看到什麼就好（<b>不寫人名</b>），自己選<b>缺失等級</b>；改善期限依等級自動帶（一般、重大 7 天，限期改善 20 天）。發現人預設是你自己。</p><p><b>缺失類別不用選</b>：送出時 AI 依描述判定（只送描述和區域名稱，照片不送給 AI），送出後畫面會顯示判定結果，不對就按「打開這筆」改；缺失單上也會標「🤖 AI 判定」。想自己指定也可以在選單選。網址版沒有 AI，要自己選。</p>`),
     gStep(4,'送出', gC(gR(gB('📤 送出成為缺失',{dk:1,hl:1,n:1}))),
       `<p>按「📤 送出」${gN(1)}就直接成為正式缺失，缺失清單、地圖、組長通知馬上看得到；畫面會留在快速回報，可以接著回報下一筆。要補原因、風險控制等，按「打開這筆」到缺失單補。</p><p class="muted small">手機可以把工具加到主畫面；網址後面加 <b>#quick</b> 打開就直接是這一頁。</p>`)
   ]},
@@ -1725,11 +1726,12 @@ function renderDetail(){
         </div>
         <div>
           <label class="f req">缺失類別</label>
-          <select data-f="defType">
+          <select data-f="defType" onchange="cur.aiType=''">
             <option value="">— 請選擇 —</option>
             ${TYPES.map(([k,n])=>`<option value="${k}" ${r.defType===k?'selected':''}>${k} ${n}</option>`).join('')}
           </select>
           <div class="dl-hint" id="typeHint">${esc(typeHint(r.defType))}</div>
+          ${r.aiType ? `<div class="small" style="color:var(--info)">🤖 這個類別是快速回報時由 AI 判定的${r.aiType!=='1'?'（'+esc(r.aiType)+'）':''}，不對請直接改。</div>` : ''}
         </div>
         <div>
           <label class="f req">缺失等級（由品管／品保人員判定）</label>
@@ -2099,17 +2101,7 @@ function makePrompt(){
   copyPrompt();
 }
 /* ---------- 產生分析（claude.ai 版才有；用各自的 Claude 帳號，不放任何金鑰） ---------- */
-const AI_SYS = `你是食品工廠衛生稽核及缺失改善追蹤助手。請像稽核老師開立缺失單一樣，依據現場缺失事實、食品安全風險及工廠管理要求，替下面這筆衛生缺失判斷「缺失類別」、撰寫「缺失描述」，並依「缺失等級判定規則」建議缺失等級。
-規則：
-1. 只根據提供的資料，不可捏造或推測未提供的事實（例如原因、數量、日期、人員、產品名稱）。
-2. 缺失等級只能建議三種之一（general＝一般缺失（可立即改善）、schedule＝限期改善缺失（需安排改善）、major＝重大缺失），必須說明具體判定依據；這只是建議，最終分級由品管人員依工廠核定標準確認。不判定是否結案。
-3. 不寫任何人名、電話等個人資料，人員一律寫職務（例：作業員、品管人員）。
-4. 缺失事實描述要專業、客觀，像正式的稽核缺失單，採「現場事實＋管理問題＋風險或改善要求」結構，寫成一段話（2～4 句，不用條列）：
-   (1) 現場事實：以「經現場查核，發現……」開頭，寫在什麼作業或區域發現什麼狀況（只寫提供的資料，不加【待補】，不寫日期）；
-   (2) 管理問題：用「顯示……未落實」點出管理面的問題，優先使用下方「稽核用語庫」的說法；
-   (3) 風險或改善要求：用「存在……風險」說明影響，再依缺失等級（品管已選等級時以品管選的為準，否則依你建議的等級）接一句改善要求——一般缺失用「要求立即改善」用語；限期改善缺失用「要求限期改善」用語；重大缺失用「立即採取必要管制措施、依不合格品管制程序辦理」；有勾選「已通知改善後再次發生」或「連續兩天發生」時，加上「重複缺失」用語；等級未判定時依內容選最適當的。
-   範例：「經現場查核，發現丸子於製程作業期間大量掉落地面，顯示產品防護及製程作業衛生管理未落實，存在產品污染風險。請立即管制掉落產品，依不合格品管制程序辦理，並檢討掉落原因及改善措施，以防止類似情形再次發生。」
-5. 缺失類別要依「這筆缺失反映出哪一個管理面沒做好」來判斷，不是只看在哪裡發生：
+const AI_TYPE_RULES = `缺失類別要依「這筆缺失反映出哪一個管理面沒做好」來判斷，不是只看在哪裡發生：
    - 產品、半成品在作業中掉落、接觸污染源、生熟未區隔、異物風險 → 07 製程與交叉污染防治
    - 原物料、成品存放時未覆蓋、受污染或保護不足 → 06 原物料與產品衛生
    - 地面、牆面、天花板、門窗本身髒污或破損（不是作業造成）→ 02 環境與廠房衛生
@@ -2118,7 +2110,19 @@ const AI_SYS = `你是食品工廠衛生稽核及缺失改善追蹤助手。請�
    - 人員穿戴、手部清潔、健康 → 01；冷藏冷凍、溫度、堆放 → 08；紀錄、程序、教育訓練 → 13
    - 原物料或產品標示不清、過期、效期管理、未先進先出 → 14 原物料標示及效期管理；都不適合時才選 15 其他衛生／管理缺失
    選一個最主要的類別，並用一句話說明為什麼是這一類、而不是其他相近的類別。
-6. 立即管制措施、改善要求、複查及結案條件要具體（做什麼、在哪個作業點、頻率或判定標準、由哪個職務負責、用什麼紀錄或佐證確認），不可只寫「加強宣導」「加強管理」。
+`;
+const AI_SYS = `你是食品工廠衛生稽核及缺失改善追蹤助手。請像稽核老師開立缺失單一樣，依據現場缺失事實、食品安全風險及工廠管理要求，替下面這筆衛生缺失判斷「缺失類別」、撰寫「缺失描述」，並依「缺失等級判定規則」建議缺失等級。
+規則：
+1. 只根據提供的資料，不可捏造或推測未提供的事實（例如原因、數量、日期、人員、產品名稱）。
+2. 缺失等級只能建議三種之一（general＝一般缺失（可立即改善）、schedule＝限期改善缺失（需安排改善）、major＝重大缺失），必須說明具體判定依據；這只是建議，最終分級由品管人員依工廠核定標準確認。不判定是否結案。
+3. 不寫任何人名、電話等個人資料，人員一律寫職務（例：作業員、品管人員）。
+4. 缺失事實描述要專業、客觀、精簡，像正式的稽核缺失單，**只寫一句話，整段只有一個句號（放在最後）**，採「現場事實＋管理問題＋風險」結構：
+   (1) 現場事實：以「經現場查核，發現……」開頭，寫在什麼作業或區域發現什麼狀況（只寫提供的資料，不加【待補】，不寫日期）；
+   (2) 管理問題：用「顯示……未落實」點出管理面的問題，優先使用下方「稽核用語庫」的說法；有勾選「已通知改善後再次發生」或「連續兩天發生」時，改用「相同缺失再次發生，顯示……」；
+   (3) 風險：用「存在……風險」結尾，然後句號。
+   改善要求、管制措施不要寫進缺失描述（另外寫在「立即管制措施」「改善要求」欄位）。
+   範例：「經現場查核，發現丸子於製程作業期間大量掉落地面，顯示產品防護及製程作業衛生管理未落實，存在產品污染風險。」
+5. ${AI_TYPE_RULES}6. 立即管制措施、改善要求、複查及結案條件要具體（做什麼、在哪個作業點、頻率或判定標準、由哪個職務負責、用什麼紀錄或佐證確認），不可只寫「加強宣導」「加強管理」。
 7. 「待人工確認事項」列出判定等級或撰寫描述所缺的資訊，包含這五點中沒提供的：①哪裡（區域＋設備或作業點）②看到什麼 ③多少（大概的量就好，例如一點點、一大片；不要求精確數字）④當時狀態（作業中、清洗後或停機）⑤附近有沒有產品、包材或食品接觸面；以及產品是否已隔離、是否流入後續製程或出貨等影響等級的事項。
 8. 「建議改善期限」寫建議的天數或時限與理由（例：立即、24 小時內、7 天內），只供參考。
 缺失等級判定規則：
@@ -2214,9 +2218,11 @@ async function aiAnalyze(){
   }
   aiBusy = false; $('#aiGo').disabled = false;
 }
+/* 缺失描述只留到第一個句號（擁有者 2026-12-12：後面的句子太廢話） */
+function aiOneSentence(t){ t = String(t||'').trim(); const k = t.indexOf('。'); return k>=0 ? t.slice(0,k+1) : t; }
 function renderAI(j){
   const li = a => (Array.isArray(a)&&a.length) ? '<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>' : (typeof a==='string'&&a.trim() ? '<div>'+nl2br(a)+'</div>' : '<div class="muted small">（無）</div>');
-  const fact = j.fact || j.draft || '';
+  const fact = aiOneSentence(j.fact || j.draft || '');
   const lv = CAT[j.level] ? j.level : '';
   $('#draftBox').innerHTML = `<div class="subbox aires">
     <div class="small muted"><b>AI 分析建議（稽核老師角度）</b>：僅供參考，<b>不會自動儲存到案件</b>。缺失等級最終須由品管人員依工廠核定標準確認。</div>
@@ -6145,10 +6151,11 @@ function renderQuick(){
   $('#app').innerHTML = `<div id="qkPage">
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>📷 快速回報缺失</h1><span class="muted">拍照、點地圖、寫一句，送出就成為正式缺失</span></div>${SH.on?'<span class="lbadge">● 共用資料模式</span>':''}</div></div>
     ${guideBox('quick')}
-    ${QK.last && records.some(r=>r.id===QK.last) ? `<div class="notice ok">✅ 已送出 <b>${esc(QK.last)}</b>　<button class="lite" onclick="openRecord('${esc(QK.last)}')">打開這筆</button></div>` : ''}
+    ${QK.last && records.some(r=>r.id===QK.last) ? `<div class="notice ok">✅ 已送出 <b>${esc(QK.last)}</b>　<button class="lite" onclick="openRecord('${esc(QK.last)}')">打開這筆</button>${QK.lastAI ? `<div class="small">🤖 AI 判定類別：<b>${esc(typeName(QK.lastAI.t))}</b>${QK.lastAI.why?'（'+esc(QK.lastAI.why)+'）':''}　不對的話按「打開這筆」改。</div>` : ''}</div>` : ''}
     <div class="card qksec"><div class="qkh">① 照片 <span class="muted small">（${QK.photos.length}/10）</span></div>
       <div class="qkph">${QK.photos.map((p,i)=>`<div class="ph"><img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="照片${i+1}" onclick="lightbox(QK.photos,${i},'快速回報照片')"><button type="button" class="x" onclick="qkPhDel(${i})" title="刪除這張">✕</button></div>`).join('')}</div>
-      <div class="row qkbtns"><button class="primary" onclick="$('#qkCam').click()">📸 拍照</button><input type="file" id="qkCam" accept="image/*" capture="environment" hidden onchange="qkPhAdd(this)"><button onclick="$('#qkPick').click()">🖼 從相簿選</button><input type="file" id="qkPick" accept="image/*" multiple hidden onchange="qkPhAdd(this)"></div></div>
+      <div class="row qkbtns"><button class="primary" onclick="$('#qkCam').click()">📸 拍照</button><input type="file" id="qkCam" accept="image/*" capture="environment" hidden onchange="qkPhAdd(this)"><button onclick="$('#qkPick').click()">🖼 從相簿選</button><input type="file" id="qkPick" accept="image/*" multiple hidden onchange="qkPhAdd(this)"></div>
+      <div class="small muted">在 Claude App 裡按「拍照」如果跳出相簿：先用手機相機拍，再按「從相簿選」；或用手機瀏覽器（Chrome、Safari）打開 claude.ai 這個工具，「拍照」就會直接開相機。</div></div>
     <div class="card qksec"><div class="qkh">② 地點 <span class="qksel">${a ? `📍 <b>${esc(a.name)}</b>${l?' › '+esc((l.code+' '+(l.name||'')).trim()):''}` : '<span class="muted">點平面圖上的區域或位置</span>'}</span></div>
       ${MAPD.maps.length>1 ? `<div class="row qktabs">${MAPD.maps.map(m=>`<button class="${m.id===QK.mapId?'on':''}" onclick="QK.mapId='${m.id}';renderQuick()">${esc(m.name)}</button>`).join('')}</div>` : ''}
       ${qkMapHTML()}
@@ -6157,10 +6164,10 @@ function renderQuick(){
       ${a && a.unit ? `<div class="small muted">負責單位：${esc(a.unit)}（自動帶入）</div>` : ''}</div>
     <div class="card qksec"><div class="qkh">③ 描述</div>
       <textarea id="qkD" rows="2" placeholder="看到什麼、在哪裡（不寫人名）。例：地面積水、排水不良" oninput="QK.desc=this.value">${esc(QK.desc)}</textarea>
-      <div class="qkg"><div><label class="f req">缺失類別</label><select id="qkT" onchange="QK.defType=this.value"><option value="">請選擇</option>${TYPES.map(([k,n])=>`<option value="${k}" ${k===QK.defType?'selected':''}>${k} ${esc(n)}</option>`).join('')}</select></div>
+      <div class="qkg"><div><label class="f">缺失類別 <span class="muted small">（不用選，送出時 AI 判定）</span></label><select id="qkT" onchange="QK.defType=this.value"><option value="">🤖 讓 AI 判定</option>${TYPES.map(([k,n])=>`<option value="${k}" ${k===QK.defType?'selected':''}>${k} ${esc(n)}</option>`).join('')}</select></div>
         <div><label class="f req">缺失等級</label><div class="qkcat">${Object.entries(CAT).map(([k,t])=>`<button class="${k===QK.category?'on':''} c-${k}" onclick="QK.category='${k}';document.querySelectorAll('.qkcat button').forEach(b=>b.classList.toggle('on',b===this))">${esc(t.replace(/（.*$/,''))}</button>`).join('')}</div></div>
         <div><label class="f">發現人</label><input type="text" id="qkF" value="${esc(QK.finder)}" oninput="QK.finder=this.value"></div></div></div>
-    <button class="primary qkgo" onclick="qkSend()">📤 送出成為缺失</button>
+    <button class="primary qkgo" id="qkGo" onclick="qkSend()">📤 送出成為缺失</button>
   </div>`;
   hydrate($('#qkPage'));
   const m = MAPD.maps.find(x=>x.id===QK.mapId); if(m) phGet(m.img).then(u => { const im = $('#qkImg'); if(im) im.src = u || ''; });
@@ -6172,13 +6179,35 @@ async function qkPhAdd(inp){ const files = [...inp.files].filter(f=>/^image\//.t
   for(const f of files){ if(QK.photos.length>=10){ say('最多 10 張。'); break; } const id = await auditImg(f); if(id) QK.photos.push(id); }
   const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
 function qkPhDel(i){ QK.photos.splice(i,1); const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
+/* 快速回報：送出時由 AI 判定缺失類別（擁有者 2026-12-12 指定；只送描述與區域名稱，不送照片、不寫人名；等級由品管自己選） */
+let qkBusy = false;
+async function qkAIType(a, desc){
+  let sample = null;
+  try{ sample = (typeof claude!=='undefined' && claude && claude.use) ? await claude.use('sample') : null; }catch(e){}
+  if(!sample) return {err:'這個版本沒有 AI 判定（只有 claude.ai 版有）。'};
+  const q = `你是食品工廠衛生稽核助手。請判斷下面這筆衛生缺失的「缺失類別」。只根據提供的文字，不要推測。\n${AI_TYPE_RULES}\n缺失類別（後面是分類範圍）：\n${TYPES.map(t=>t[0]+' '+t[1]+'：'+t[2]).join('\n')}\n\n【缺失區域】${a.name}\n【缺失描述】${desc}\n\n只輸出 JSON，不要任何其他文字：{"type":"類別編號，例如 07","why":"15 字以內的理由"}`;
+  try{
+    const res = await sample(q, {cache:false, modelTier:'quick'});
+    const j = JSON.parse(res.text.replace(/```json|```/g,'').trim().replace(/^[^{]*/,'').replace(/[^}]*$/,''));
+    const t = String(j.type||'').replace(/\D/g,'').padStart(2,'0').slice(0,2);
+    if(!TYPES.some(x=>x[0]===t)) return {err:'AI 沒有給出正確的類別。'};
+    return {t, why:String(j.why||'').slice(0,40)};
+  }catch(e){ return {err: e && e.code==='not_granted' ? '你沒有允許使用 AI，所以無法自動判定類別。' : 'AI 判定失敗（'+((e&&(e.message||e.code))||'格式錯誤')+'）。'}; }
+}
 async function qkSend(){
   const a = qkArea(), miss = [];
   QK.desc = ($('#qkD')||{}).value || QK.desc; QK.finder = ($('#qkF')||{}).value || QK.finder;
-  if(!a) miss.push('地點（區域）'); if(!QK.desc.trim()) miss.push('描述'); if(!QK.defType) miss.push('缺失類別'); if(!QK.category) miss.push('缺失等級');
+  if(!a) miss.push('地點（區域）'); if(!QK.desc.trim()) miss.push('描述'); if(!QK.category) miss.push('缺失等級');
   if(miss.length){ say('請先填：' + miss.join('、')); return; }
+  if(PII_RE.test(QK.desc + ' ' + QK.finder)){ say('描述裡好像有電話或身分證字號，請先刪掉再送出。'); return; }
   if(!QK.photos.length && !(await ask('沒有照片，確定要送出嗎？'))) return;
-  const r = Object.assign(blankRecord(), { area:a.name, areaId:a.id, locId:QK.locId||'', rawDesc:QK.desc.trim(), defType:QK.defType, category:QK.category, photos:QK.photos.slice(), finder:QK.finder.trim() });
+  let type = QK.defType, ai = null;
+  if(!type){ if(qkBusy) return; qkBusy = true; const go = $('#qkGo'); if(go){ go.disabled = true; go.textContent = '🤖 AI 判定類別中…'; }
+    ai = await qkAIType(a, QK.desc.trim()); qkBusy = false; if(go){ go.disabled = false; go.textContent = '📤 送出成為缺失'; }
+    if(!ai.t){ say(ai.err + '\n請在「缺失類別」自己選一個，再按送出。'); return; }
+    type = ai.t; }
+  const r = Object.assign(blankRecord(), { area:a.name, areaId:a.id, locId:QK.locId||'', rawDesc:QK.desc.trim(), defType:type, category:QK.category, photos:QK.photos.slice(), finder:QK.finder.trim() });
+  if(ai) r.aiType = ai.why || '1';   /* 類別是 AI 判定的，缺失單上會提醒確認 */
   r.deadline = addDays(r.foundDate, dlDays(r.category));
   r.notifyTarget = notifyDefault(); r.ownerNote = areaOwnerDefault(r.area); r.ownerDept = areaDeptDefault(r.area) || a.unit || '';
   r.improveDept = r.ownerDept; r.improveNote = r.ownerNote; r.quick = true;
@@ -6187,7 +6216,7 @@ async function qkSend(){
   const back = records.slice(); records.push(r);
   if(!persist()){ records = back; say('送出失敗，請再試一次。'); return; }
   try{ localStorage.setItem(KEY+'_qkFinder', QK.finder); }catch(e){}
-  QK.last = r.id; QK.photos = []; QK.desc = ''; QK.locId = '';   /* 區域、類別、等級留著，連續回報同一區比較快 */
+  QK.last = r.id; QK.lastAI = ai ? {t:type, why:ai.why} : null; QK.photos = []; QK.desc = ''; QK.locId = ''; QK.defType = '';   /* 區域、等級留著，連續回報同一區比較快；類別每筆重新判定 */
   flash('已送出 ' + r.id); renderQuick(); window.scrollTo(0,0);
 }
 
@@ -7240,7 +7269,8 @@ async function dfExport(){
 /* 捲動超過一點點就把標題列縮小 */
 (function(){
   let on = false;
-  const tick = () => { const c = window.scrollY > 40; if(c!==on){ on = c; const h = document.querySelector('header.topbar'); if(h) h.classList.toggle('compact', c); } };
+  /* 縮小時頁面會往上縮一段，門檻要分開（往下超過 140 才縮、回到 8 以內才放大），手機上才不會一直閃 */
+  const tick = () => { const y = window.scrollY, c = on ? y > 8 : y > 140; if(c!==on){ on = c; const h = document.querySelector('header.topbar'); if(h) h.classList.toggle('compact', c); } };
   window.addEventListener('scroll', tick, {passive:true}); tick();
 })();
 (async function init(){
