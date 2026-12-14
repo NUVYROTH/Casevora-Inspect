@@ -398,6 +398,7 @@ tbody tr.click:hover{background:#f7f1e6}
 .pzone{margin-top:8px;padding:10px 12px;border:2px dashed var(--field);border-radius:8px;color:var(--muted);font-size:13.5px;text-align:center;cursor:pointer;background:var(--card)}
 .pzone:hover{border-color:var(--gold)}
 .pzone:focus,.pzone.over{outline:none;border-color:var(--gold);background:#fff4e0;color:#7a3d06}
+#qkPh.over{outline:2px dashed var(--gold);background:#fff4e0}
 .pzone:focus::after{content:'　✔ 已選取';font-weight:700}
 @media (hover:none){.pzone{display:none}}
 .photos .ph{position:relative}
@@ -1253,7 +1254,7 @@ const gStep = (n, t, mock, body) => `<div class="mg-step"><div class="gx">${mock
 const GUIDES = {
   quick: { t:'快速回報缺失怎麼用', steps:() => [
     gStep(1,'拍照', gC(gR(`${gB('📸 拍照',{dk:1,hl:1,n:1})}${gB('🖼 從相簿選')}`)),
-      `<p>手機按「📸 拍照」${gN(1)}直接開相機，可以連拍好幾張（最多 10 張）；也可以從相簿選。拍錯按照片右上角 ✕。</p><p>在 <b>Claude App</b> 裡按「拍照」可能只會跳出相簿（App 的限制）：先用手機相機拍，再按「從相簿選」；或用手機瀏覽器打開 claude.ai 的這個工具，「拍照」就會直接開相機。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
+      `<p>手機按「📸 拍照」${gN(1)}直接開相機，可以連拍好幾張（最多 10 張）；也可以從相簿選。拍錯按照片右上角 ✕。</p><p>💻 用電腦時，截圖後直接按 <b>Ctrl+V</b> 就貼進來（不用先點框），也可以把照片拖進「① 照片」那一格。</p><p>在 <b>Claude App</b> 裡按「拍照」可能只會跳出相簿（App 的限制）：先用手機相機拍，再按「從相簿選」；或用手機瀏覽器打開 claude.ai 的這個工具，「拍照」就會直接開相機。</p><p class="muted small">🔴 拍照避開人臉、名牌。</p>`),
     gStep(2,'點地圖選位置', gC(gR(`${gB('一樓',{dk:1})}${gB('二樓')}`)+gR(`<span class="gx-s" style="flex:1">📍 包裝區 › 金檢機</span>${gN(1)}`)),
       `<p>上方切換樓層，<b>點平面圖上的區域</b>就選好區域（變紅色），地圖會<b>自動放大到那一區</b>、出現那一區的<b>位置標籤</b>（按「🔍 看整張」縮回），再點位置（例：金檢機）就連位置一起選${gN(1)}，不點就是整個區域。點不到也可以用下面的選單選。負責單位會自動帶入地圖上這一區設定的單位。</p>`),
     gStep(3,'寫一句、選等級', gC(gR(gIn('地面積水、排水不良（假）',1))+gR(`${gB('一般',{dk:1,hl:1})}${gB('限期改善')}${gB('重大')}`)),
@@ -2007,15 +2008,17 @@ document.addEventListener('paste', e => {
   const imgs = clipImages(e.clipboardData); if(!imgs.length) return;
   const z = document.activeElement && document.activeElement.closest && document.activeElement.closest('.pzone');
   if(z && z.dataset.ref){ e.preventDefault(); const [k,id] = z.dataset.ref.split(':'); refPhotoFiles(k, id, imgs); flash('已貼上 '+imgs.length+' 張參考照片'); return; }
+  if($('#qkPage')){ e.preventDefault(); qkPhFiles(imgs.map((f,i) => new File([f], `貼上_${Date.now()}_${i}.png`, {type:f.type}))).then(n => { if(n) flash('已貼上 '+n+' 張照片'); }); return; }   /* 快速回報：不用先點框，直接 Ctrl+V */
   if(!cur) return;
   e.preventDefault();
   if(!z){ say('請先點一下「缺失照片」或「改善後照片」下方的貼上框，再按 Ctrl+V。'); return; }
   addPhotoFiles(z.dataset.pf, imgs.map((f,i) => new File([f], `貼上_${Date.now()}_${i}.png`, {type:f.type})));
   flash('已貼上 '+imgs.length+' 張照片');
 });
-document.addEventListener('dragover', e => { const z = e.target.closest && e.target.closest('.pzone'); if(z){ e.preventDefault(); z.classList.add('over'); } });
-document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('.pzone'); if(z) z.classList.remove('over'); });
+document.addEventListener('dragover', e => { const z = e.target.closest && e.target.closest('.pzone,#qkPh'); if(z){ e.preventDefault(); z.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('.pzone,#qkPh'); if(z) z.classList.remove('over'); });
 document.addEventListener('drop', e => {
+  const q = e.target.closest && e.target.closest('#qkPh'); if(q){ e.preventDefault(); q.classList.remove('over'); qkPhFiles([...e.dataTransfer.files]); return; }
   const z = e.target.closest && e.target.closest('.pzone'); if(!z) return;
   e.preventDefault(); z.classList.remove('over');
   if(z.dataset.ref){ const [k,id] = z.dataset.ref.split(':'); refPhotoFiles(k, id, [...e.dataTransfer.files]); return; }
@@ -6153,9 +6156,10 @@ function renderQuick(){
     <div class="hcard"><div class="hc-top"><div class="ptitle big"><h1>📷 快速回報缺失</h1><span class="muted">拍照、點地圖、寫一句，送出就成為正式缺失</span></div>${SH.on?'<span class="lbadge">● 共用資料模式</span>':''}</div></div>
     ${guideBox('quick')}
     ${QK.last && records.some(r=>r.id===QK.last) ? `<div class="notice ok">✅ 已送出 <b>${esc(QK.last)}</b>　<button class="lite" onclick="openRecord('${esc(QK.last)}')">打開這筆</button>${QK.lastAI && QK.lastAI.t ? `<div class="small">🤖 AI 判定類別：<b>${esc(typeName(QK.lastAI.t))}</b>${QK.lastAI.why?'（'+esc(QK.lastAI.why)+'）':''}</div>` : ''}${QK.lastAI && QK.lastAI.fact ? `<div class="small">🤖 缺失描述：${esc(QK.lastAI.fact)}</div>` : ''}${QK.lastAI && (QK.lastAI.t||QK.lastAI.fact) ? `<div class="small muted">不對的話按「打開這筆」改。</div>` : ''}</div>` : ''}
-    <div class="card qksec"><div class="qkh">① 照片 <span class="muted small">（${QK.photos.length}/10）</span></div>
+    <div class="card qksec" id="qkPh"><div class="qkh">① 照片 <span class="muted small">（${QK.photos.length}/10）</span></div>
       <div class="qkph">${QK.photos.map((p,i)=>`<div class="ph"><img src="${phSync(p)}" ${isRef(p)?`data-ph="${p}"`:''} alt="照片${i+1}" onclick="lightbox(QK.photos,${i},'快速回報照片')"><button type="button" class="x" onclick="qkPhDel(${i})" title="刪除這張">✕</button></div>`).join('')}</div>
       <div class="row qkbtns"><button class="primary" onclick="$('#qkCam').click()">📸 拍照</button><input type="file" id="qkCam" accept="image/*" capture="environment" hidden onchange="qkPhAdd(this)"><button onclick="$('#qkPick').click()">🖼 從相簿選</button><input type="file" id="qkPick" accept="image/*" multiple hidden onchange="qkPhAdd(this)"></div>
+      <div class="small muted">💻 電腦：截圖後直接按 <b>Ctrl+V</b> 貼上，或把照片拖進這一格。</div>
       <div class="small muted">在 Claude App 裡按「拍照」如果跳出相簿：先用手機相機拍，再按「從相簿選」；或用手機瀏覽器（Chrome、Safari）打開 claude.ai 這個工具，「拍照」就會直接開相機。</div></div>
     <div class="card qksec"><div class="qkh">② 地點 <span class="qksel">${a ? `📍 <b>${esc(a.name)}</b>${l?' › '+esc((l.code+' '+(l.name||'')).trim()):''}` : '<span class="muted">點平面圖上的區域或位置</span>'}</span></div>
       ${MAPD.maps.length>1 ? `<div class="row qktabs">${MAPD.maps.map(m=>`<button class="${m.id===QK.mapId?'on':''}" onclick="QK.mapId='${m.id}';renderQuick()">${esc(m.name)}</button>`).join('')}</div>` : ''}
@@ -6176,9 +6180,10 @@ function renderQuick(){
     if(t.dataset.ql){ const lo = locById(t.dataset.ql); if(lo) qkPickArea(lo.areaId, lo.id); } else qkPickArea(t.dataset.qa, ''); };
 }
 function qkPickArea(aid, lid){ if(aid && aid!==QK.areaId) QK.zoom = true; if(!aid) QK.zoom = false; QK.areaId = aid || ''; QK.locId = aid ? (lid||'') : ''; const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
-async function qkPhAdd(inp){ const files = [...inp.files].filter(f=>/^image\//.test(f.type)); inp.value = '';
-  for(const f of files){ if(QK.photos.length>=10){ say('最多 10 張。'); break; } const id = await auditImg(f); if(id) QK.photos.push(id); }
-  const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
+async function qkPhAdd(inp){ const files = [...inp.files]; inp.value = ''; await qkPhFiles(files); }
+async function qkPhFiles(list){ const files = [...list].filter(f=>/^image\//.test(f.type)); let n = 0;
+  for(const f of files){ if(QK.photos.length>=10){ say('最多 10 張。'); break; } const id = await auditImg(f); if(id){ QK.photos.push(id); n++; } }
+  if(!$('#qkPage')) return n; const y = window.scrollY; renderQuick(); window.scrollTo(0, y); return n; }
 function qkPhDel(i){ QK.photos.splice(i,1); const y = window.scrollY; renderQuick(); window.scrollTo(0, y); }
 /* 快速回報：送出時由 AI 判定缺失類別（擁有者 2026-12-12 指定；只送描述與區域名稱，不送照片、不寫人名；等級由品管自己選） */
 let qkBusy = false;
