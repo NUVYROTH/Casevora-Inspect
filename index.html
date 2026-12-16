@@ -708,7 +708,7 @@ main:has(.split){max-width:1320px}
 #busyBox{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:200;background:#16213a;color:#fffdf8;padding:18px 26px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);white-space:pre-line;text-align:center;font-size:16px;line-height:1.7;min-width:min(280px,calc(100vw - 32px));max-width:calc(100vw - 32px);box-sizing:border-box}
 #ntBox{border-left:4px solid #c0392b}.nt-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.nt-h .lite{margin-left:auto}
 .ntr{display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.ntr:hover{background:var(--brand-soft)}.ntd{flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ntk{font-size:12px;border-radius:10px;padding:1px 8px;color:#fff;background:#c0392b;white-space:nowrap}.ntk.rep{background:#2e7d4f}
+.ntk{font-size:12px;border-radius:10px;padding:1px 8px;color:#fff;background:#c0392b;white-space:nowrap}.ntk.rep{background:#2e7d4f}.ntk.ph{background:#1d4f91}.ntk.fail,.ntk.recur{background:#8e1b10}
 .ttbl .tml{width:100%;min-width:120px;box-sizing:border-box;border:1px solid var(--field);border-radius:6px;padding:6px 8px;background:#fff;font:inherit}.mlbox{max-width:520px!important}.mlbox a.btn{display:inline-flex;align-items:center;text-decoration:none;border-radius:6px;padding:7px 14px;background:var(--card);border:1px solid var(--field);color:var(--ink);cursor:pointer}.mlbox a.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.mlvia{justify-content:flex-end}
 #side .nb{margin-left:auto;background:#c0392b;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;min-width:8px}#side .nb:empty{display:none}
 body.sh-wait #side button[data-v]{display:none}
@@ -1320,7 +1320,7 @@ const GUIDES = {
     gStep(8,'備份（每兩週到一個月）', gC(gR(`${gB('下載備份',{dk:1,hl:1,n:1})}${gB('從備份還原',{n:2})}`)) + `<div class="gx-warn">⚠ 清除瀏覽資料、無痕視窗 → 資料會不見</div>`,
       `<p>按「下載備份」${gN(1)}會存成<b>一個檔案</b>（Casevoras_完整備份_日期.json），建議存到雲端硬碟。裡面有全部資料：</p><p>✔ 案件與照片（含「最近刪除」）<br>✔ 常用選項<br>✔ 廠區地圖所有圖層（缺失區域、清潔分區、易碎品、動線、病媒防治、平面圖與參考照片）<br>✔ 稽核紀錄、易碎品檢查紀錄<br>✔ 畫面設定（風險顏色、磁鐵、地圖高度…）</p><p>換電腦時用「從備份還原」${gN(2)}，<b>會取代目前的資料</b>（常用選項是合併）。網址版和 claude.ai 版的資料分開存，要各自下載備份。</p>${SH.on?'<p>☁️ <b>claude.ai 共用資料</b>：還原是把備份「加進共用資料」（同編號的案件會更新，不會刪掉共用資料裡其他的案件），照片會上傳到共用照片空間。畫面中間會顯示「案件 幾／幾、照片 幾／幾」，<b>照片多時要幾分鐘，過程中不要關閉或切換頁面</b>。中途斷掉了，再按一次「從備份還原」選同一個檔，會接著做，已上傳的照片不會重複上傳。</p>':''}`),
     ...(SH.on ? [gStep(9,'🔔 通知與 📧 Email', gC(`<div class="ntr" style="border:0"><span class="ntk">新缺失</span><b>QA-…-001</b><span class="ntd">包裝區（假）・地面積水</span></div>`)+gC(gR(`${gN(1)}${gB('不用通知')}${gB('複製內容')}${gB('📧 用 Gmail 寫信',{dk:1,hl:1})}`)),
-      `<p><b>🔔 通知</b>：左邊「缺失清單」旁的紅色數字，和清單最上面的「🔔 通知」列出還沒看過的事：<b>組長</b>看到品管開給自己單位的新缺失；<b>管理者、被授權者、品管人員</b>看到組長、管衛人員填好的改善情形。點一筆打開就算看過；也可以按「全部標為已讀」。只算開始使用這個功能之後的新事件，舊案件不會跳出來。</p><p><b>📧 寄信通知</b>${gN(1)}：在清單勾選要通知的案件（沒勾選就是清單上全部未結案的），按「📧 寄信通知」，<b>幾件都寫成一封信</b>，內容只寫「幾年幾月幾日缺失幾件尚未結案」，細節請對方打開工具看。品管人員寄給這些案件負責單位的組長；組長、管衛人員寄給管理者、被授權者、品管人員；收件人可以自己改。選「📧 用 Gmail 寫信」或「📧 用 Outlook 寫信」（看公司信箱是哪一種），會開新分頁、信件內容已經填好，<b>你自己按「傳送」才會寄</b>；不想通知就按「不用通知」。上次選的會記住、下次排在亮的按鈕。都打不開時按「複製內容」貼到信箱寄。收件人是「👥 人員設定」裡填的公司信箱。</p>`)] : [])
+      `<p><b>🔔 通知</b>：左邊「缺失清單」旁的紅色數字，和清單最上面的「🔔 通知」列出還沒看過的事：<b>組長</b>看到品管開給自己單位的新缺失；<b>組長、管衛人員</b>看到品管<b>複查未通過</b>（或缺失再次發生）、<b>補了照片</b>的缺失；<b>管理者、被授權者、品管人員</b>看到組長、管衛人員填好的改善情形。點一筆打開就算看過；也可以按「全部標為已讀」。只算開始使用這個功能之後的新事件，舊案件不會跳出來。</p><p><b>📧 寄信通知</b>${gN(1)}：在清單勾選要通知的案件（沒勾選就是清單上全部未結案的），按「📧 寄信通知」，<b>幾件都寫成一封信</b>，內容只寫「幾年幾月幾日缺失幾件尚未結案」，細節請對方打開工具看。品管人員寄給這些案件負責單位的組長；組長、管衛人員寄給管理者、被授權者、品管人員；收件人可以自己改。選「📧 用 Gmail 寫信」或「📧 用 Outlook 寫信」（看公司信箱是哪一種），會開新分頁、信件內容已經填好，<b>你自己按「傳送」才會寄</b>；不想通知就按「不用通知」。上次選的會記住、下次排在亮的按鈕。都打不開時按「複製內容」貼到信箱寄。收件人是「👥 人員設定」裡填的公司信箱。</p>`)] : [])
   ]},
   stats: { t:'統計分析使用說明', steps:() => [
     gStep(1,'選期間', gC(gR(`${gN(1)}<span class="gx-seg"><i>年度</i><i>每季</i><i class="on">每月</i></span>`)+gR(`${gN(2)}<span style="display:flex;gap:4px;align-items:center;box-shadow:0 0 0 2px var(--gold);border-radius:6px;padding:2px"><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">◀</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">2026 年 ▾</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">10 月 ▾</span><span style="border:1px solid #c9bda6;border-radius:6px;background:#fff;padding:3px 8px;font-size:12px;white-space:nowrap">▶</span></span>`)),
@@ -2359,7 +2359,11 @@ function saveRecord(silent){
   }
   const isNew = !r.id;
   if(SH.on){ if(isNew){ r.crAt = Date.now(); r.crBy = SH.uid; }
-    else if(isLim()){ const o = records.find(x=>x.id===r.id); if(o && IMP_F.some(f => JSON.stringify(o[f]||'') !== JSON.stringify(r[f]||''))){ r.impAt = Date.now(); r.impBy = SH.uid; } } }
+    else if(isLim()){ const o = records.find(x=>x.id===r.id); if(o && IMP_F.some(f => JSON.stringify(o[f]||'') !== JSON.stringify(r[f]||''))){ r.impAt = Date.now(); r.impBy = SH.uid; } }
+    else { const o = records.find(x=>x.id===r.id); if(o){   /* 品管這邊：複查未通過／再次發生、補了照片 → 通知組長、管衛人員 */
+      const rv = (r.reviews||[]).slice((o.reviews||[]).length).filter(x => x.result==='fail' || x.result==='recur');
+      const had = new Set([...(o.photos||[]), ...(o.improvePhotos||[])]), nph = [...(r.photos||[]), ...(r.improvePhotos||[])].filter(p => !had.has(p)).length;
+      if(rv.length || nph){ r.qnAt = Date.now(); r.qnBy = SH.uid; r.qnK = rv.length ? rv[rv.length-1].result : 'ph'; } } } }
   if(isNew){ r.id = genId(); r.createdAt = new Date().toLocaleString('zh-TW'); }
   r.updatedAt = new Date().toLocaleString('zh-TW');
   const backupList = records.slice();
@@ -6397,7 +6401,7 @@ const NT = { base:0, seen:{}, ready:false, t:0 };
 const IMP_F = ['riskControl','causeAnalysis','improveContent','prevention','improveDate','improveDept','improveNote','improveEvidence','improvePhotos'];
 function ntDoc(){ return SH.db.doc('data/users/'+SH.uid+'/ntc'); }
 async function ntLoad(){
-  if(!SH.on || !SH.uid || isHyg()) return;
+  if(!SH.on || !SH.uid) return;
   try{ const d = await ntDoc().get(); const v = (d.exists && d.data()) || {}; NT.base = v.base || 0; NT.seen = v.seen || {};
     if(!NT.base){ NT.base = Date.now(); await ntDoc().set({base:NT.base, seen:{}}); }
     NT.ready = true; }catch(e){}
@@ -6407,7 +6411,9 @@ function ntItems(){
   if(!NT.ready) return [];
   const sn = id => NT.seen[id] || 0, out = [];
   records.forEach(r => { if(r.deleted || r.closed) return;
-    if(isLead()){ if(r.crAt > NT.base && r.crBy !== SH.uid && r.crAt > sn(r.id)) out.push({r, k:'new', t:r.crAt}); }
+    if(isLim()){   /* 組長：新缺失；組長、管衛人員：品管複查未通過、補了照片 */
+      const q = r.qnAt > NT.base && r.qnBy !== SH.uid && r.qnAt > sn(r.id), n = isLead() && r.crAt > NT.base && r.crBy !== SH.uid && r.crAt > sn(r.id);
+      if(q && (!n || r.qnAt >= r.crAt)) out.push({r, k:r.qnK||'ph', t:r.qnAt}); else if(n) out.push({r, k:'new', t:r.crAt}); }
     else if(!isLim()){ if(r.impAt > NT.base && r.impBy !== SH.uid && r.impAt > sn(r.id)) out.push({r, k:'rep', t:r.impAt}); } });
   return out.sort((a,b) => b.t - a.t);
 }
@@ -6419,12 +6425,13 @@ function ntBadge(){
   let nb = b.querySelector('.nb'); if(!nb){ nb = document.createElement('b'); nb.className = 'nb'; b.appendChild(nb); }
   const n = ntItems().length; nb.textContent = n ? n : '';
 }
+const NT_K = { new:'新缺失', fail:'複查未通過', recur:'缺失再次發生', ph:'品管補了照片' };
 function ntWho(r){ const x = SH.roles[r.impBy]; return x && x.r==='hyg' ? '管衛人員' : (x && x.unit ? x.unit+'組長' : '組長'); }
 function ntHTML(){
   const L = ntItems(); if(!L.length) return '';
   const t = ms => { const d = new Date(ms); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
-  return `<div class="card ntbox" id="ntBox"><div class="nt-h"><b>🔔 通知（${L.length}）</b><span class="small muted">${isLead()?'品管開了你單位的新缺失，打開填「③ 實際改善情形」':'組長、管衛人員填好改善情形了，打開看看要不要複查'}</span><button class="lite" onclick="ntAll()">全部標為已讀</button></div>
-    ${L.slice(0,20).map(x => `<div class="ntr click" onclick="openRecord('${esc(x.r.id)}')"><span class="ntk ${x.k}">${x.k==='new'?'新缺失':esc(ntWho(x.r))+'已回覆'}</span><b>${esc(x.r.id)}</b><span class="ntd">${esc(x.r.area||'')}・${esc((x.r.rawDesc||'').slice(0,40))}</span><span class="small muted">${t(x.t)}</span></div>`).join('')}
+  return `<div class="card ntbox" id="ntBox"><div class="nt-h"><b>🔔 通知（${L.length}）</b><span class="small muted">${isLim()?(isLead()?'品管開了新缺失、複查未通過或補了照片':'品管複查未通過或補了照片')+'，打開看看並填「③ 實際改善情形」':'組長、管衛人員填好改善情形了，打開看看要不要複查'}</span><button class="lite" onclick="ntAll()">全部標為已讀</button></div>
+    ${L.slice(0,20).map(x => `<div class="ntr click" onclick="openRecord('${esc(x.r.id)}')"><span class="ntk ${x.k}">${NT_K[x.k] || esc(ntWho(x.r))+'已回覆'}</span><b>${esc(x.r.id)}</b><span class="ntd">${esc(x.r.area||'')}・${esc((x.r.rawDesc||'').slice(0,40))}</span><span class="small muted">${t(x.t)}</span></div>`).join('')}
     ${L.length>20?`<div class="small muted">還有 ${L.length-20} 筆…</div>`:''}</div>`;
 }
 
